@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import AppKit
 
 /// Rounds the corners of a card, and keeps SwiftUI from resizing the card’s window by itself.

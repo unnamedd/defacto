@@ -87,31 +87,20 @@ legacy_constructor:
   severity: error
 
 excluded:
-  - .build
+  - "**/.build/**"
   - "**/build/**"
 
 custom_rules:
-  no_abbreviation_id:
-    name: "No abbreviation id"
-    # Allows "id:" as an argument label, which SwiftUI requires.
-    regex: "((?<!\\(|, )\\bid\\b)|(\\w*Id\\W)|(\\w*ID\\W)"
-    match_kinds:
-      - argument
-      - identifier
-      - parameter
-      - typeidentifier
-    message: "Abbreviation 'id' is not used in this project. Use 'identifier' instead."
-    severity: warning
-
-  no_usage_ipad:
-    name: "No usage iPad"
-    regex: "(?i)(\\w*ipad\\W)"
-    match_kinds:
-      - argument
-      - identifier
-      - parameter
-      - typeidentifier
-    message: "Usage of 'iPad' word is forbidden. Use 'Pad' instead."
+  private_function_in_type:
+    name: "Private function in type"
+    # Allows "@objc", because Swift does not accept it in an extension of a generic class.
+    regex: "(?<!@objc\\s{1,20})\\bprivate\\s+(\\w+\\s+)*?func\\b"
+    excluded_match_kinds:
+      - comment
+      - comment.mark
+      - doccomment
+      - string
+    message: "Move private functions into a 'private extension' below the type."
     severity: error
 
   uppercased_acronym_json:
@@ -145,12 +134,6 @@ custom_rules:
       - parameter
       - typeidentifier
     message: "Acronym 'ISO' should be uppercased."
-    severity: error
-
-  no_date_constructor:
-    name: "No Date constructor"
-    regex: "(\\WDate\\(\\))"
-    message: "Constructor 'Date()' is forbidden. Use 'Date.current' instead."
     severity: error
 
   delegate_method_naming:

@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 /// Recognises the buttons of the default browser dialog, such as Use "Helium" and Keep "Safari".
 ///
 /// It works in every language because it looks only at the browser names. Both names must be there, on different

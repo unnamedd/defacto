@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import AppIntents
 import Core
 
@@ -26,7 +31,7 @@ public struct BrowserFocusFilter: SetFocusFilterIntent {
   }
 
   var rule: FocusRule? {
-    during.map { FocusRule(duringIdentifier: $0.identifier, outsideIdentifier: outside?.identifier) }
+    during.map { FocusRule(duringIdentifier: $0.id, outsideIdentifier: outside?.id) }
   }
 
   // MARK: - Initializer

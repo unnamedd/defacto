@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import SwiftUI
 
 /// Moves from side to side while nobody knows how long something takes.

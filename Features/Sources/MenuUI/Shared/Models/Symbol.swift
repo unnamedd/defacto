@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 /// Every SF Symbol the app uses, so that a view never spells out a symbol's name.
 enum Symbol: String, CaseIterable {
   case back = "chevron.left"

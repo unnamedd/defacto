@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import SwiftUI
 
 /// The material behind a card. It fills the card's window, so it grows and shrinks smoothly with it.

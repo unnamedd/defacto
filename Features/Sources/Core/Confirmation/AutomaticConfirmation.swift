@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import Observation
 
 /// Tells whether the app may answer the default browser dialog, and helps the user allow it.

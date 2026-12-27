@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import Core
 
 /// A pretend system that holds browsers and a default one.
@@ -24,12 +29,12 @@ final class SystemBrowsersMock: BrowserCatalog, DefaultBrowserReader, DefaultBro
   }
 
   func setDefaultBrowser(_ browser: Browser) async throws {
-    writes.append(browser.identifier)
+    writes.append(browser.id)
 
     if declinesChanges {
       throw Declined()
     }
 
-    defaultIdentifier = browser.identifier
+    defaultIdentifier = browser.id
   }
 }

@@ -23,19 +23,21 @@
 --emptybraces no-space
 --enumnamespaces always
 --enumthreshold 0
+--equatablemacro none
 --exponentcase lowercase
 --exponentgrouping disabled
 --extensionacl on-extension
 --extensionlength 0
 --extensionmark "MARK: - %t + %c"
+--filemacro "#file"
 --fractiongrouping disabled
 --fragment false
 --funcattributes prev-line
 --generictypes
 --groupblanklines true
---groupedextension "MARK: %c"
+--groupedextension "MARK: - %c"
 --guardelse next-line
---header strip
+--header "\nThis file is part of Defacto, open source under the MIT License.\nSPDX-License-Identifier: MIT\n"
 --hexgrouping 4,8
 --hexliteralcase uppercase
 --ifdef indent
@@ -65,6 +67,7 @@
 --organizetypes actor,class,enum,struct
 --patternlet hoist
 --preservedecls
+--preserveacronyms
 --preservedsymbols Package
 --propertytypes infer-locals-only
 --ranges spaced
@@ -75,6 +78,7 @@
 --smarttabs enabled
 --someany true
 --sortedpatterns
+--sortswiftuiprops none
 --storedvarattrs preserve
 --stripunusedargs always
 --structthreshold 0
@@ -102,17 +106,20 @@
 --wrapternary default
 --wraptypealiases preserve
 --xcodeindentation disabled
+--xctestsymbols
 --yodaswap always
 
 --enable acronyms
 --enable blankLineAfterSwitchCase
+--enable fileHeader
 --enable isEmpty
 --enable markTypes
 --enable redundantProperty
 --enable sortSwitchCases
---enable wrapGuardStatementBodies
---enable wrapIfStatementBodies
 --enable wrapEnumCases
+--enable wrapGuardStatementBodies
+--enable wrapIfExpressionBodies
+--enable wrapIfStatementBodies
 --enable wrapSwitchCases
 
 --disable assertionFailures

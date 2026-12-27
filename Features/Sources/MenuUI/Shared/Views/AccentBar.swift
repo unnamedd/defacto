@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import SwiftUI
 
 /// The colored part of a progress bar. `start` and `length` are fractions of the whole bar.

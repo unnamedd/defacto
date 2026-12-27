@@ -25,7 +25,7 @@ Each module has a folder for each feature, such as `Browser` or `Settings`. Insi
 - **Extensions** are named after the type and what they add: `Browser+Initial.swift`.
 - **View models** belong to their view: `BrowserPanel+ViewModel.swift` holds `BrowserPanel.ViewModel`.
 - **Tests** follow the same feature folders.
-- **Private functions** go into a `private extension` below the type, in the same file. Only an `@objc` function of a generic class has to stay inside, because Swift does not allow it in an extension.
+- **Private functions** go into a `private extension` below the type, in the same file. Only an `@objc` function of a generic class has to stay inside, because Swift does not allow it in an extension. SwiftLint checks this.
 
 ### Sections
 

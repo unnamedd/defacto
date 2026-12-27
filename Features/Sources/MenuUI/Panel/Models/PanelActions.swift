@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 /// What the panel asks the app to do.
 public struct PanelActions {
   let checkForUpdates: () -> Void

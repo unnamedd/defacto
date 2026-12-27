@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import SwiftUI
 
 /// Shows the right card, or nothing. One card dissolves into the next.

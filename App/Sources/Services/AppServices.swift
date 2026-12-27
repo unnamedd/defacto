@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import AppKit
 import Core
 import Focus
@@ -30,7 +35,7 @@ final class AppServices {
     let defaultBrowser = WorkspaceDefaultBrowser()
     let writer = ConfirmingBrowserWriter(writer: defaultBrowser, permission: permission) {
       let identifier = defaultBrowser.defaultBrowserIdentifier()
-      return catalog.installedBrowsers().first { $0.identifier == identifier }?.name
+      return catalog.installedBrowsers().first { $0.id == identifier }?.name
     }
     let switcher = BrowserSwitcher(catalog: catalog, reader: defaultBrowser, writer: writer)
 

@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import AppKit
 @testable import MenuUI
 import SwiftUI
@@ -26,7 +31,7 @@ struct BrowserCollectionTests {
 
 private extension BrowserCollectionTests {
   func height(count: Int, layout: BrowserLayout, offered: CGFloat) -> CGFloat {
-    let items = (0 ..< count).map { BrowserItem(identifier: "\($0)", name: "\($0)", icon: nil, isDefault: false) {} }
+    let items = (0 ..< count).map { BrowserItem(id: "\($0)", name: "\($0)", icon: nil, isDefault: false) {} }
     let view = BrowserCollection(items: items, layout: layout).frame(width: 282)
     return NSHostingController(rootView: view).sizeThatFits(in: CGSize(width: 282, height: offered)).height
   }

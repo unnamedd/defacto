@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 /// Switches the default browser when a Focus starts or ends.
 @MainActor
 public final class FocusSwitcher {

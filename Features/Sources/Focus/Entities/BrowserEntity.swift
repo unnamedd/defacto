@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import AppIntents
 import Core
 
@@ -8,13 +13,8 @@ public struct BrowserEntity: AppEntity {
   public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Browser"
   public static let defaultQuery = BrowserEntityQuery()
 
-  let identifier: String
+  public let id: String
   let name: String
-
-  // swiftlint:disable:next no_abbreviation_id
-  public var id: String {
-    identifier
-  }
 
   public var displayRepresentation: DisplayRepresentation {
     DisplayRepresentation(title: "\(name)")
@@ -23,6 +23,6 @@ public struct BrowserEntity: AppEntity {
 
 extension BrowserEntity {
   init(_ browser: Browser) {
-    self.init(identifier: browser.identifier, name: browser.name)
+    self.init(id: browser.id, name: browser.name)
   }
 }

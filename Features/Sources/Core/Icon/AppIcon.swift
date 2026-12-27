@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import Observation
 
 /// Holds the chosen icon and keeps the app in step with it.

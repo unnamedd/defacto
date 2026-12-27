@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import SwiftUI
 
 struct BrowserList: View {
@@ -5,7 +10,7 @@ struct BrowserList: View {
 
   var body: some View {
     VStack(spacing: 2) {
-      ForEach(items, id: \.identifier) { item in
+      ForEach(items) { item in
         BrowserRow(item: item)
       }
     }

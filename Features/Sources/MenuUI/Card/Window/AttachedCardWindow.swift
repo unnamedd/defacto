@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import AppKit
 
 /// A window that never takes the focus, because the menu bar panel closes when it loses it.

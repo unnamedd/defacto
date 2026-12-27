@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import SwiftUI
 
 /// The scrolling content of a long card. It reaches the card's edges, and the content keeps the usual padding.

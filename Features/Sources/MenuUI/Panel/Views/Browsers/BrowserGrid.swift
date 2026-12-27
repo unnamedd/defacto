@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import SwiftUI
 
 struct BrowserGrid: View {
@@ -7,7 +12,7 @@ struct BrowserGrid: View {
 
   var body: some View {
     LazyVGrid(columns: Self.columns, spacing: 6) {
-      ForEach(items, id: \.identifier) { item in
+      ForEach(items) { item in
         BrowserTile(item: item)
       }
     }

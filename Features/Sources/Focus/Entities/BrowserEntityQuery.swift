@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import AppIntents
 import Core
 
@@ -16,7 +21,7 @@ public struct BrowserEntityQuery: EntityQuery {
 
   @MainActor
   public func entities(for identifiers: [String]) async throws -> [BrowserEntity] {
-    try await suggestedEntities().filter { identifiers.contains($0.identifier) }
+    try await suggestedEntities().filter { identifiers.contains($0.id) }
   }
 
   @MainActor

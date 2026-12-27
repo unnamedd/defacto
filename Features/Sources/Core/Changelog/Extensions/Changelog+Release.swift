@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 public extension Changelog {
   struct Release: Equatable, Sendable {
     public let title: String

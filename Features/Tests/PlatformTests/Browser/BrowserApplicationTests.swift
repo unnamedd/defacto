@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import Core
 import Foundation
 @testable import Platform
@@ -15,7 +20,7 @@ struct BrowserApplicationTests {
     )
 
     #expect(application.browser?.name == "Firefox")
-    #expect(application.browser?.identifier == "org.mozilla.firefox")
+    #expect(application.browser?.id == "org.mozilla.firefox")
   }
 
   @Test
@@ -51,6 +56,6 @@ struct BrowserApplicationTests {
   @Test
   @MainActor
   func `finds Safari on a real Mac`() {
-    #expect(WorkspaceBrowserCatalog().installedBrowsers().contains { $0.identifier == "com.apple.Safari" })
+    #expect(WorkspaceBrowserCatalog().installedBrowsers().contains { $0.id == "com.apple.Safari" })
   }
 }

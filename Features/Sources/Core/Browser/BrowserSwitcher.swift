@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import Foundation
 import Observation
 import OSLog
@@ -42,7 +47,7 @@ public final class BrowserSwitcher {
   // MARK: - Methods
 
   public func isDefault(_ browser: Browser) -> Bool {
-    browser.identifier == defaultIdentifier
+    browser.id == defaultIdentifier
   }
 
   /// Reads the browsers and the default one from the system again.
@@ -63,7 +68,7 @@ public final class BrowserSwitcher {
   public func switchDefault(toBrowserWith identifier: String) async {
     refresh()
 
-    if let browser = browsers.first(where: { $0.identifier == identifier }) {
+    if let browser = browsers.first(where: { $0.id == identifier }) {
       await switchDefault(to: browser)
     }
   }

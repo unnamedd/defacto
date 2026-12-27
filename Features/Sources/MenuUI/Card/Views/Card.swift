@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 import SwiftUI
 
 /// What every card below the panel is made of: a header and content, as wide as the panel. `CardSurface` is behind it.

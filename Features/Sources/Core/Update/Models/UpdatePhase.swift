@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 /// The steps of checking for and installing a new version.
 public enum UpdatePhase: Equatable, Sendable {
   case idle

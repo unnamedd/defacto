@@ -1,3 +1,8 @@
+//
+// This file is part of Defacto, open source under the MIT License.
+// SPDX-License-Identifier: MIT
+//
+
 @testable import Core
 import Foundation
 import Testing
@@ -24,7 +29,7 @@ struct BrowserSwitcherTests {
 
     await switcher.switchDefault(to: firefox)
 
-    #expect(system.writes == [firefox.identifier])
+    #expect(system.writes == [firefox.id])
     #expect(switcher.isDefault(firefox))
     #expect(switcher.isDefault(safari) == false)
   }
@@ -52,7 +57,7 @@ struct BrowserSwitcherTests {
   func `refresh picks up changes made outside the app`() {
     let (switcher, system) = makeSwitcher()
     system.browsers = [firefox]
-    system.defaultIdentifier = firefox.identifier
+    system.defaultIdentifier = firefox.id
 
     switcher.refresh()
 
@@ -74,7 +79,7 @@ struct BrowserSwitcherTests {
 
 private extension BrowserSwitcherTests {
   func makeSwitcher() -> (BrowserSwitcher, SystemBrowsersMock) {
-    let system = SystemBrowsersMock(browsers: [firefox, safari], defaultIdentifier: safari.identifier)
+    let system = SystemBrowsersMock(browsers: [firefox, safari], defaultIdentifier: safari.id)
     return (BrowserSwitcher(catalog: system, reader: system, writer: system), system)
   }
 }
