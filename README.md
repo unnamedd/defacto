@@ -27,7 +27,12 @@ Defacto puts that choice in your menu bar. Click it, pick a browser, and every l
 
 ## Get Defacto
 
-Defacto needs macOS 27 or later. The first release is on its way, and it will appear on the [Releases page](https://github.com/unnamedd/defacto/releases).
+Defacto needs macOS 27 or later.
+
+1. Download the zip file from the [latest release](https://github.com/unnamedd/defacto/releases/latest) and open it.
+2. Move **Defacto** to your **Applications** folder and open it. It appears in the menu bar.
+
+Defacto checks for new versions by itself and shows them below the panel.
 
 ## Change browsers with a Focus
 

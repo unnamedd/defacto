@@ -62,6 +62,8 @@ Text that isn't a `LocalizedStringKey` needs `String(localized:)`. The changelog
 
 ## Before you open a pull request
 
+SwiftFormat and SwiftLint come from Homebrew: `brew install swiftformat swiftlint`.
+
 ```sh
 swiftformat --lint .
 swiftlint --strict
