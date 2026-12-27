@@ -1,0 +1,17 @@
+name: I have an idea
+description: Suggest something new, or something that could be better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Defacto to do?
+      description: You can drop a sketch or a screenshot here.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: When would it help you?
+      description: Tell about the moment you missed it. That often leads to the best solution.

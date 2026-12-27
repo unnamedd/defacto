@@ -1,0 +1,160 @@
+opt_in_rules:
+  - explicit_init
+  - force_unwrapping
+  - force_try
+  - force_cast
+  - toggle_bool
+  - trailing_closure
+  - weak_delegate
+  - overridden_super_call
+
+disabled_rules:
+  - statement_position
+  - trailing_newline
+  - trailing_whitespace
+  - function_name_whitespace
+  - type_name
+  - opening_brace
+  - trailing_comma
+
+file_length:
+  warning: 450
+  error: 550
+
+type_body_length:
+  warning: 250
+  error: 500
+
+function_body_length:
+  warning: 250
+  error: 300
+
+line_length:
+  ignores_comments: true
+  warning: 180
+  error: 200
+
+weak_delegate:
+  severity: error
+
+vertical_whitespace:
+  severity: error
+
+force_unwrapping:
+  severity: error
+
+overridden_super_call:
+  severity: error
+
+superfluous_disable_command:
+  severity: error
+
+leading_whitespace:
+  severity: error
+
+trailing_closure:
+  severity: error
+
+multiple_closures_with_trailing_closure:
+  severity: error
+
+computed_accessors_order:
+  severity: error
+
+class_delegate_protocol:
+  severity: error
+
+nesting:
+  type_level: 3
+
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  max_length:
+    warning: 50
+    error: 60
+
+cyclomatic_complexity:
+  warning: 20
+  error: 25
+
+function_parameter_count:
+  warning: 10
+  error: 15
+
+legacy_constructor:
+  severity: error
+
+excluded:
+  - .build
+  - "**/build/**"
+
+custom_rules:
+  no_abbreviation_id:
+    name: "No abbreviation id"
+    # Allows "id:" as an argument label, which SwiftUI requires.
+    regex: "((?<!\\(|, )\\bid\\b)|(\\w*Id\\W)|(\\w*ID\\W)"
+    match_kinds:
+      - argument
+      - identifier
+      - parameter
+      - typeidentifier
+    message: "Abbreviation 'id' is not used in this project. Use 'identifier' instead."
+    severity: warning
+
+  no_usage_ipad:
+    name: "No usage iPad"
+    regex: "(?i)(\\w*ipad\\W)"
+    match_kinds:
+      - argument
+      - identifier
+      - parameter
+      - typeidentifier
+    message: "Usage of 'iPad' word is forbidden. Use 'Pad' instead."
+    severity: error
+
+  uppercased_acronym_json:
+    name: "Uppercased acronym JSON"
+    regex: "(\\w*Json\\W)|(\\w*Json[A-Z0-9])"
+    match_kinds:
+      - argument
+      - identifier
+      - parameter
+      - typeidentifier
+    message: "Acronym 'JSON' should be uppercased."
+    severity: error
+
+  uppercased_acronym_url:
+    name: "Uppercased acronym URL"
+    regex: "(\\w*Url\\W)|(\\w*Url[A-Z0-9])"
+    match_kinds:
+      - argument
+      - identifier
+      - parameter
+      - typeidentifier
+    message: "Acronym 'URL' should be uppercased."
+    severity: error
+
+  uppercased_acronym_iso:
+    name: "Uppercased acronym ISO"
+    regex: "(\\w*Iso\\W)|(\\w*Iso[A-Z0-9])"
+    match_kinds:
+      - argument
+      - identifier
+      - parameter
+      - typeidentifier
+    message: "Acronym 'ISO' should be uppercased."
+    severity: error
+
+  no_date_constructor:
+    name: "No Date constructor"
+    regex: "(\\WDate\\(\\))"
+    message: "Constructor 'Date()' is forbidden. Use 'Date.current' instead."
+    severity: error
+
+  delegate_method_naming:
+    name: "Delegate method naming"
+    regex: "(func did[A-Z0-9])|(func will[A-Z0-9])"
+    message: "Delegate method naming should match the following pattern: classNameDidDoSomething(_ className: ClassName) or classNameWillDoSomething(_ className: ClassName)."
+    severity: error

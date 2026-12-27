@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+
+jobs:
+  release:
+    runs-on: xcode-27
+    environment: release
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the version's notes
+        run: python3 scripts/changelog notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+
+      - name: Test
+        run: xcrun swift test --package-path Features
+
+      - name: Import the Developer ID certificate
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.DEVELOPER_ID_CERTIFICATE_BASE64 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          keychain_password="$(uuidgen)"
+          base64 --decode <<< "$CERTIFICATE_BASE64" > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$keychain_password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          rm "$RUNNER_TEMP/certificate.p12"
+
+      - name: Build and sign
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcodebuild archive \
+            -workspace Defacto.xcworkspace -scheme Defacto -configuration Release \
+            -destination 'generic/platform=macOS' -archivePath "$RUNNER_TEMP/Defacto.xcarchive" \
+            MARKETING_VERSION="${GITHUB_REF_NAME#v}" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Developer ID Application" OTHER_CODE_SIGN_FLAGS="--timestamp" \
+            CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData"
+          # Exporting signs Sparkle's helper programs again, which notarization needs.
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Defacto.xcarchive" -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist .github/ExportOptions.plist
+          codesign --verify --strict --deep "$RUNNER_TEMP/export/Defacto.app"
+
+      - name: Notarize
+        env:
+          API_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
+          API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+        run: |
+          app="$RUNNER_TEMP/export/Defacto.app"
+          key="$RUNNER_TEMP/api_key.p8"
+          printf '%s' "$API_KEY" > "$key"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/upload.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/upload.zip" --wait --timeout 30m \
+            --key "$key" --key-id "$API_KEY_ID" --issuer "$API_ISSUER_ID"
+          rm "$key"
+          xcrun stapler staple "$app"
+          spctl --assess --type execute --verbose "$app"
+          mkdir -p release
+          ditto -c -k --keepParent "$app" "release/Defacto-${GITHUB_REF_NAME#v}.zip"
+
+      - name: Sign the update feed
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          tools="$RUNNER_TEMP/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin"
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | "$tools/generate_appcast" --ed-key-file - \
+            --download-url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/" \
+            --link "https://github.com/$GITHUB_REPOSITORY" release
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release
+          archive="Defacto-${GITHUB_REF_NAME#v}.zip"
+          shasum -a 256 "$archive" > "$archive.sha256"
+          gh release create "$GITHUB_REF_NAME" "$archive" "$archive.sha256" appcast.xml --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

@@ -1,0 +1,49 @@
+name: Something doesn’t work
+description: Tell what went wrong, so that it can be fixed.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for taking the time! If you came here from Defacto, both versions are already filled in.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Also tell what you expected instead. You can drop a screenshot or a video here.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated?
+      placeholder: |
+        1. Open the panel
+        2. Click …
+        3. …
+
+  - type: input
+    id: version
+    attributes:
+      label: Defacto version
+      description: You find it in Defacto’s settings.
+      placeholder: 0.1.0 (1)
+    validations:
+      required: true
+
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: You find it in the Apple menu, under About This Mac.
+      placeholder: "27.3"
+    validations:
+      required: true
+
+  - type: input
+    id: browsers
+    attributes:
+      label: Browsers
+      description: If it’s about certain browsers, which ones?
+      placeholder: Safari, Firefox

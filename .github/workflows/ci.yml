@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+
+jobs:
+  lint:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install swiftlint
+      - run: swiftformat --lint .
+      - run: swiftlint --strict
+      - run: python3 -m unittest discover -s scripts/changelog
+
+  test:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - run: xcrun swift test --package-path Features
+
+  build:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the app without signing
+        run: |
+          xcodebuild build \
+            -workspace Defacto.xcworkspace -scheme Defacto -configuration Release \
+            -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
