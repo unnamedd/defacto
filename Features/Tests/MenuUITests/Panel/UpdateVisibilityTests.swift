@@ -5,8 +5,13 @@ import Testing
 
 @MainActor
 struct UpdateVisibilityTests {
+
+  // MARK: - Private Properties
+
   private let update = SoftwareUpdate()
   private let panel: BrowserPanel.ViewModel
+
+  // MARK: - Initializer
 
   init() throws {
     let update = update
@@ -16,6 +21,8 @@ struct UpdateVisibilityTests {
     )
     panel.toggleUpdate()
   }
+
+  // MARK: - Tests
 
   @Test
   func `a result goes away when the user opens another card`() {

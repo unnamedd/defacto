@@ -4,7 +4,12 @@ import Foundation
 import Testing
 
 struct FeedbackTests {
+
+  // MARK: - Private Properties
+
   private let info: AboutInfo
+
+  // MARK: - Initializer
 
   init() throws {
     info = try AboutInfo(
@@ -17,6 +22,8 @@ struct FeedbackTests {
       changelog: Changelog(markdown: ""),
     )
   }
+
+  // MARK: - Tests
 
   @Test
   func `opens the page to choose a form, with both versions`() {

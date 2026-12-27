@@ -1,5 +1,7 @@
 import Observation
 
+// MARK: - PanelCards
+
 /// Knows which card the user opened below the panel, and which one they came from.
 @MainActor
 @Observable
@@ -39,8 +41,12 @@ final class PanelCards {
   func close() {
     show(nil, previous: nil)
   }
+}
 
-  private func show(_ card: PanelCard?, previous: PanelCard?) {
+// MARK: - Private Methods
+
+private extension PanelCards {
+  func show(_ card: PanelCard?, previous: PanelCard?) {
     opened = card
     self.previous = previous
     staysOpen = false

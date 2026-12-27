@@ -1,6 +1,8 @@
 import Core
 import SwiftUI
 
+// MARK: - UpdateActionButton
+
 struct UpdateActionButton: View {
   let action: UpdateAction
   let update: SoftwareUpdate
@@ -14,8 +16,12 @@ struct UpdateActionButton: View {
   private var tint: Color? {
     action == .cancel ? nil : .accentColor
   }
+}
 
-  private func perform() {
+// MARK: - Private Methods
+
+private extension UpdateActionButton {
+  func perform() {
     switch action {
     case .cancel: update.declineStep()
     case .install: update.acceptStep()

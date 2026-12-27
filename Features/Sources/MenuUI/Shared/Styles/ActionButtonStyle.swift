@@ -1,5 +1,7 @@
 import SwiftUI
 
+// MARK: - ActionButtonStyle
+
 /// Draws an `ActionButton`. It is a little smaller where the control size is small.
 struct ActionButtonStyle: ButtonStyle {
   let tint: Color?
@@ -21,8 +23,12 @@ struct ActionButtonStyle: ButtonStyle {
   private var isSmall: Bool {
     controlSize == .small
   }
+}
 
-  private func background(isPressed: Bool) -> Color {
+// MARK: - Private Methods
+
+private extension ActionButtonStyle {
+  func background(isPressed: Bool) -> Color {
     if let tint {
       return tint.opacity(isPressed ? 0.46 : isHovered ? 0.36 : 0.22)
     }

@@ -4,18 +4,29 @@ import Observation
 @MainActor
 @Observable
 public final class AutomaticConfirmation {
+
+  // MARK: - Properties
+
   public private(set) var isAllowed: Bool
 
+  // MARK: - Private Properties
+
   private let permission: any DialogPermission
+
+  // MARK: - Computed Properties
+
+  public var dialogOwnerPath: String {
+    permission.dialogOwnerPath
+  }
+
+  // MARK: - Initializer
 
   public init(permission: any DialogPermission) {
     self.permission = permission
     isAllowed = permission.isGranted
   }
 
-  public var dialogOwnerPath: String {
-    permission.dialogOwnerPath
-  }
+  // MARK: - Methods
 
   public func refresh() {
     let isGranted = permission.isGranted

@@ -25,6 +25,16 @@ Each module has a folder for each feature, such as `Browser` or `Settings`. Insi
 - **Extensions** are named after the type and what they add: `Browser+Initial.swift`.
 - **View models** belong to their view: `BrowserPanel+ViewModel.swift` holds `BrowserPanel.ViewModel`.
 - **Tests** follow the same feature folders.
+- **Private functions** go into a `private extension` below the type, in the same file. Only an `@objc` function of a generic class has to stay inside, because Swift does not allow it in an extension.
+
+### Sections
+
+`// MARK: -` divides a file, so that Xcode's jump bar shows what is in it:
+
+- **Extensions** each get one. A type's own private extension is `// MARK: - Private Methods`, and one of another type is named after it: `// MARK: - Bundle Extension`.
+- **Types with properties, an initializer and methods** have these sections, in this order: `Properties`, `Private Properties`, `Computed Properties`, `Initializer`, `Methods`. Leave out the ones that would be empty.
+- **Long types** can name sections after what they do, such as `Downloading` and `Installing`.
+- **Small types**, such as most views, need none.
 
 ## Shared views
 

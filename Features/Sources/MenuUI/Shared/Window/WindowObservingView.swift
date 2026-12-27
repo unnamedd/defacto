@@ -1,7 +1,12 @@
 import AppKit
 
 final class WindowObservingView: NSView {
+
+  // MARK: - Private Properties
+
   private let windowChanged: (NSWindow?) -> Void
+
+  // MARK: - Initializer
 
   init(windowChanged: @escaping (NSWindow?) -> Void) {
     self.windowChanged = windowChanged
@@ -12,6 +17,8 @@ final class WindowObservingView: NSView {
   required init?(coder: NSCoder) {
     nil
   }
+
+  // MARK: - Methods
 
   override func viewDidMoveToWindow() {
     super.viewDidMoveToWindow()

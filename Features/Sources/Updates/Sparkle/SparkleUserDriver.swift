@@ -5,14 +5,19 @@ import Sparkle
 /// Replaces Sparkle's own windows: every step goes to `SoftwareUpdate`, which the app's views show.
 @MainActor
 final class SparkleUserDriver: NSObject, SPUUserDriver {
+
+  // MARK: - Private Properties
+
   private let update: SoftwareUpdate
   private var download = DownloadProgress()
+
+  // MARK: - Initializer
 
   init(update: SoftwareUpdate) {
     self.update = update
   }
 
-  // MARK: Checking
+  // MARK: - Checking
 
   func show(_ request: SPUUpdatePermissionRequest, reply: @escaping (SUUpdatePermissionResponse) -> Void) {
     reply(SUUpdatePermissionResponse(automaticUpdateChecks: true, sendSystemProfile: false))
@@ -44,14 +49,14 @@ final class SparkleUserDriver: NSObject, SPUUserDriver {
     acknowledgement()
   }
 
-  // MARK: Release notes
+  // MARK: - Release Notes
 
   /// Release notes are read on GitHub.
   func showUpdateReleaseNotes(with downloadData: SPUDownloadData) {}
 
   func showUpdateReleaseNotesFailedToDownloadWithError(_ error: any Error) {}
 
-  // MARK: Downloading
+  // MARK: - Downloading
 
   func showDownloadInitiated(cancellation: @escaping () -> Void) {
     download = DownloadProgress()
@@ -73,7 +78,7 @@ final class SparkleUserDriver: NSObject, SPUUserDriver {
 
   func showExtractionReceivedProgress(_ progress: Double) {}
 
-  // MARK: Installing
+  // MARK: - Installing
 
   /// The user already agreed to update, so this does not ask again.
   func showReady(toInstallAndRelaunch reply: @escaping (SPUUserUpdateChoice) -> Void) {

@@ -18,6 +18,8 @@ public extension Changelog {
   }
 }
 
+// MARK: - Changelog.Release Extension
+
 private extension Changelog.Release {
   mutating func read(_ line: Substring) {
     if let title = line.text(after: "### ") {
@@ -35,6 +37,8 @@ private extension Changelog.Release {
     }
   }
 }
+
+// MARK: - Substring Extension
 
 private extension Substring {
   func text(after prefix: String) -> String? {

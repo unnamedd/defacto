@@ -33,6 +33,9 @@ private struct GrowingStub: View {
 
 @MainActor
 struct AttachedCardPresenterTests {
+
+  // MARK: - Private Properties
+
   private let presenter = AttachedCardPresenter(content: CardStub(), gap: 8) { .full }
   private let panel = NSWindow(
     contentRect: CGRect(x: 200, y: 400, width: 100, height: 200),
@@ -41,10 +44,7 @@ struct AttachedCardPresenterTests {
     defer: false,
   )
 
-  /// Longer than any of the card's movements.
-  private func settle() async throws {
-    try await Task.sleep(for: .milliseconds(600))
-  }
+  // MARK: - Initializer
 
   init() {
     panel.isReleasedWhenClosed = false
@@ -52,6 +52,8 @@ struct AttachedCardPresenterTests {
     presenter.attach(to: panel)
     presenter.show(CardStub(), isPresented: true)
   }
+
+  // MARK: - Tests
 
   @Test
   func `sits below the panel and follows its height`() async throws {
@@ -161,5 +163,14 @@ struct AttachedCardPresenterTests {
   func `never takes the focus from the panel`() {
     #expect(presenter.window.canBecomeKey == false)
     panel.close()
+  }
+}
+
+// MARK: - Private Methods
+
+private extension AttachedCardPresenterTests {
+  /// Longer than any of the card's movements.
+  func settle() async throws {
+    try await Task.sleep(for: .milliseconds(600))
   }
 }

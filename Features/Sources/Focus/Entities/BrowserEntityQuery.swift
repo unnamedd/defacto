@@ -3,9 +3,16 @@ import Core
 
 /// Offers the installed browsers in the Focus settings.
 public struct BrowserEntityQuery: EntityQuery {
+
+  // MARK: - Private Properties
+
   @Dependency private var switcher: BrowserSwitcher
 
+  // MARK: - Initializer
+
   public init() {}
+
+  // MARK: - Methods
 
   @MainActor
   public func entities(for identifiers: [String]) async throws -> [BrowserEntity] {

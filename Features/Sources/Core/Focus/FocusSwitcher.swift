@@ -1,13 +1,20 @@
 /// Switches the default browser when a Focus starts or ends.
 @MainActor
 public final class FocusSwitcher {
+
+  // MARK: - Private Properties
+
   private let switcher: BrowserSwitcher
   private let store: any FocusRuleStore
+
+  // MARK: - Initializer
 
   public init(switcher: BrowserSwitcher, store: any FocusRuleStore) {
     self.switcher = switcher
     self.store = store
   }
+
+  // MARK: - Methods
 
   /// Pass `nil` when no Focus with a rule is active.
   ///

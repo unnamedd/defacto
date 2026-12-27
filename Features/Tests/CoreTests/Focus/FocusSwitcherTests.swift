@@ -4,10 +4,15 @@ import Testing
 
 @MainActor
 struct FocusSwitcherTests {
+
+  // MARK: - Private Properties
+
   private let system: SystemBrowsersMock
   private let store = FocusRuleStoreMock()
   private let switcher: BrowserSwitcher
   private let focusSwitcher: FocusSwitcher
+
+  // MARK: - Initializer
 
   init() {
     let browsers = ["crest", "helium", "safari"].map {
@@ -18,6 +23,8 @@ struct FocusSwitcherTests {
     switcher = BrowserSwitcher(catalog: system, reader: system, writer: system)
     focusSwitcher = FocusSwitcher(switcher: switcher, store: store)
   }
+
+  // MARK: - Tests
 
   @Test
   func `uses one browser during the Focus and the other after it`() async {

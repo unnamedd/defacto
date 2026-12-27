@@ -1,5 +1,7 @@
 import SwiftUI
 
+// MARK: - SelectionButtonStyle
+
 /// Highlights the selected choice, and the one under the pointer.
 struct SelectionButtonStyle: ButtonStyle {
   let isSelected: Bool
@@ -14,8 +16,12 @@ struct SelectionButtonStyle: ButtonStyle {
       .onHover { isHovered = $0 }
       .accessibilityAddTraits(isSelected ? .isSelected : [])
   }
+}
 
-  private func background(isPressed: Bool) -> Color {
+// MARK: - Private Methods
+
+private extension SelectionButtonStyle {
+  func background(isPressed: Bool) -> Color {
     if isSelected {
       return .accentColor.opacity(isPressed ? 0.35 : 0.22)
     }

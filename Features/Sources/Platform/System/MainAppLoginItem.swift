@@ -3,13 +3,22 @@ import ServiceManagement
 
 /// Registers the running app as a login item.
 public struct MainAppLoginItem: LoginItem {
+
+  // MARK: - Private Properties
+
   private let service = SMAppService.mainApp
 
-  public init() {}
+  // MARK: - Computed Properties
 
   public var isEnabled: Bool {
     service.status == .enabled
   }
+
+  // MARK: - Initializer
+
+  public init() {}
+
+  // MARK: - Methods
 
   /// If the user turned the app off in System Settings, only they can turn it on again, so this opens that page.
   public func enable() throws {

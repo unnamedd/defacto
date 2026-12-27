@@ -9,12 +9,18 @@ struct SparkleUserDriverTests {
     let errorDescription: String? = "No connection"
   }
 
+  // MARK: - Private Properties
+
   private let update = SoftwareUpdate()
   private let driver: SparkleUserDriver
+
+  // MARK: - Initializer
 
   init() {
     driver = SparkleUserDriver(update: update)
   }
+
+  // MARK: - Tests
 
   @Test
   func `the result of a check stays visible after Sparkle finishes`() {

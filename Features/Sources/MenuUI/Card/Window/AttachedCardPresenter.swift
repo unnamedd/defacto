@@ -1,12 +1,19 @@
 import AppKit
 import SwiftUI
 
+// MARK: - AttachedCardPresenter
+
 /// Keeps a card right below another window: it moves and disappears together with it.
 ///
 /// The card slides out from under that window, and changes its height smoothly when its content does.
 @MainActor
 final class AttachedCardPresenter<Content: View>: NSObject {
+
+  // MARK: - Properties
+
   let window = AttachedCardWindow()
+
+  // MARK: - Private Properties
 
   private let changes = [NSWindow.didResizeNotification, NSWindow.didMoveNotification, NSWindow.didBecomeKeyNotification]
   private let gap: CGFloat
@@ -20,6 +27,8 @@ final class AttachedCardPresenter<Content: View>: NSObject {
   /// Where the card is, or where it is moving to. There is none while the card is closed or closing.
   private var target: CGRect?
 
+  // MARK: - Initializer
+
   init(content: Content, gap: CGFloat, motion: @escaping () -> CardMotion = { .preferred }) {
     preferredMotion = motion
     self.content = content
@@ -29,6 +38,8 @@ final class AttachedCardPresenter<Content: View>: NSObject {
     host.sizingOptions = []
     window.contentView = CardContainerView(content: host.view)
   }
+
+  // MARK: - Methods
 
   func attach(to parent: NSWindow?) {
     guard parent !== self.parent
@@ -68,11 +79,20 @@ final class AttachedCardPresenter<Content: View>: NSObject {
     update(isAnimated: true)
   }
 
+  // MARK: - Notifications
+
   @objc private func followParent() {
     update(isAnimated: false)
   }
+}
 
-  private func update(isAnimated: Bool) {
+// MARK: - Private Methods
+
+private extension AttachedCardPresenter {
+
+  // MARK: - Placement
+
+  func update(isAnimated: Bool) {
     guard isPresented
     else {
       return close()
@@ -93,7 +113,7 @@ final class AttachedCardPresenter<Content: View>: NSObject {
   }
 
   /// A child window closes with its parent, so a card that stays open is not one.
-  private func order(with parent: NSWindow) {
+  func order(with parent: NSWindow) {
     window.level = parent.level
 
     if staysOpen {
@@ -105,7 +125,19 @@ final class AttachedCardPresenter<Content: View>: NSObject {
     }
   }
 
-  private func move(to frame: CGRect, isAnimated: Bool) {
+  func frame(below parent: NSWindow) -> CGRect {
+    let size = host.sizeThatFits(in: .zero)
+    return CGRect(
+      x: parent.frame.midX - size.width / 2,
+      y: parent.frame.minY - gap - size.height,
+      width: size.width,
+      height: size.height,
+    )
+  }
+
+  // MARK: - Motion
+
+  func move(to frame: CGRect, isAnimated: Bool) {
     guard frame != target
     else {
       return
@@ -131,7 +163,7 @@ final class AttachedCardPresenter<Content: View>: NSObject {
 
   /// Moves the card at once. An animation that is still running would put it back, so a new one without a duration
   /// takes its place.
-  private func place(at frame: CGRect) {
+  func place(at frame: CGRect) {
     NSAnimationContext.runAnimationGroup { context in
       context.duration = 0
       window.animator().setFrame(frame, display: true)
@@ -139,7 +171,7 @@ final class AttachedCardPresenter<Content: View>: NSObject {
     window.setFrame(frame, display: true)
   }
 
-  private func close() {
+  func close() {
     guard target != nil
     else {
       return
@@ -156,14 +188,14 @@ final class AttachedCardPresenter<Content: View>: NSObject {
     )
   }
 
-  private func hide() {
+  func hide() {
     target = nil
     host.rootView = nil
     window.parent?.removeChildWindow(window)
     window.orderOut(nil)
   }
 
-  private func animate(to frame: CGRect, alpha: CGFloat, duration: TimeInterval, curve: CAMediaTimingFunction) {
+  func animate(to frame: CGRect, alpha: CGFloat, duration: TimeInterval, curve: CAMediaTimingFunction) {
     NSAnimationContext.runAnimationGroup { context in
       context.duration = duration
       context.timingFunction = curve
@@ -176,20 +208,10 @@ final class AttachedCardPresenter<Content: View>: NSObject {
     }
   }
 
-  private func finishClosing() {
+  func finishClosing() {
     // It may have been opened again in the meantime.
     if target == nil {
       hide()
     }
-  }
-
-  private func frame(below parent: NSWindow) -> CGRect {
-    let size = host.sizeThatFits(in: .zero)
-    return CGRect(
-      x: parent.frame.midX - size.width / 2,
-      y: parent.frame.minY - gap - size.height,
-      width: size.width,
-      height: size.height,
-    )
   }
 }

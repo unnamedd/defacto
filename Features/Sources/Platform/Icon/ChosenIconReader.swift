@@ -1,5 +1,7 @@
 import AppKit
 
+// MARK: - ChosenIconReader
+
 /// Finds the icon the user chose inside another app.
 ///
 /// macOS has no shared place for that choice. Some apps, such as Crest, save the name of the chosen image in a setting
@@ -23,8 +25,12 @@ struct ChosenIconReader {
       .compactMap { $0.value as? String }
       .filter { $0.isEmpty == false }
   }
+}
 
-  private func settings(for identifier: String) -> [String: Any] {
+// MARK: - Private Methods
+
+private extension ChosenIconReader {
+  func settings(for identifier: String) -> [String: Any] {
     CFPreferencesAppSynchronize(identifier as CFString)
 
     return CFPreferencesCopyMultiple(

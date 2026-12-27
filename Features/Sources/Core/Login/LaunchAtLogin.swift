@@ -6,15 +6,24 @@ import OSLog
 @MainActor
 @Observable
 public final class LaunchAtLogin {
+
+  // MARK: - Properties
+
   public private(set) var isEnabled: Bool
+
+  // MARK: - Private Properties
 
   private let loginItem: any LoginItem
   private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Core", category: "LaunchAtLogin")
+
+  // MARK: - Initializer
 
   public init(loginItem: any LoginItem) {
     self.loginItem = loginItem
     isEnabled = loginItem.isEnabled
   }
+
+  // MARK: - Methods
 
   /// Reads the setting again, because the user can also change it in System Settings.
   public func refresh() {

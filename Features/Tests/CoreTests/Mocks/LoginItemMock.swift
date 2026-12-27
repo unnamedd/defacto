@@ -1,5 +1,7 @@
 import Core
 
+// MARK: - LoginItemMock
+
 @MainActor
 final class LoginItemMock: LoginItem {
   struct Refused: Error {}
@@ -14,8 +16,12 @@ final class LoginItemMock: LoginItem {
   func disable() throws {
     try change(to: false)
   }
+}
 
-  private func change(to isEnabled: Bool) throws {
+// MARK: - Private Methods
+
+private extension LoginItemMock {
+  func change(to isEnabled: Bool) throws {
     if refusesChanges {
       throw Refused()
     }

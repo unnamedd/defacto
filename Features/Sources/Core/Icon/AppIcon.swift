@@ -4,16 +4,25 @@ import Observation
 @MainActor
 @Observable
 public final class AppIcon {
+
+  // MARK: - Properties
+
   public private(set) var style: IconStyle
+
+  // MARK: - Private Properties
 
   private let store: any IconStyleStore
   private let changer: any AppIconChanger
+
+  // MARK: - Initializer
 
   public init(store: any IconStyleStore, changer: any AppIconChanger) {
     self.store = store
     self.changer = changer
     style = store.style
   }
+
+  // MARK: - Methods
 
   public func choose(_ style: IconStyle) {
     self.style = style

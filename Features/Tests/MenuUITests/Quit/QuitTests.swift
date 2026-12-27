@@ -2,6 +2,8 @@ import Core
 @testable import MenuUI
 import Testing
 
+// MARK: - QuitTests
+
 @MainActor
 struct QuitTests {
   private final class Counter {
@@ -10,17 +12,6 @@ struct QuitTests {
 
   private let counter = Counter()
   private let store = QuitConfirmationStoreMock()
-
-  private func panel() throws -> BrowserPanel.ViewModel {
-    try .mock(
-      quitStore: store,
-      actions: PanelActions(checkForUpdates: {}, openFocusSettings: {}, quit: { counter.quits += 1 }),
-    )
-  }
-
-  private func card(cards: PanelCards = PanelCards()) -> QuitCard.ViewModel {
-    QuitCard.ViewModel(cards: cards, confirmation: QuitConfirmation(store: store)) { counter.quits += 1 }
-  }
 
   @Test
   func `asks before it quits`() throws {
@@ -59,5 +50,20 @@ struct QuitTests {
 
     card.quit()
     #expect(store.isQuitConfirmationNeeded == false)
+  }
+}
+
+// MARK: - Private Methods
+
+private extension QuitTests {
+  func panel() throws -> BrowserPanel.ViewModel {
+    try .mock(
+      quitStore: store,
+      actions: PanelActions(checkForUpdates: {}, openFocusSettings: {}, quit: { counter.quits += 1 }),
+    )
+  }
+
+  func card(cards: PanelCards = PanelCards()) -> QuitCard.ViewModel {
+    QuitCard.ViewModel(cards: cards, confirmation: QuitConfirmation(store: store)) { counter.quits += 1 }
   }
 }

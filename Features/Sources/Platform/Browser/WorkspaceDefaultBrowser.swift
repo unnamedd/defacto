@@ -3,11 +3,18 @@ import Core
 
 /// Reads and changes the default browser through `NSWorkspace`.
 public struct WorkspaceDefaultBrowser: DefaultBrowserReader, DefaultBrowserWriter {
+
+  // MARK: - Private Properties
+
   private let workspace: NSWorkspace
+
+  // MARK: - Initializer
 
   public init(workspace: NSWorkspace = .shared) {
     self.workspace = workspace
   }
+
+  // MARK: - Methods
 
   public func defaultBrowserIdentifier() -> String? {
     URL(string: "https://example.com")

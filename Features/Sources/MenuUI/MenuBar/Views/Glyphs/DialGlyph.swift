@@ -1,5 +1,7 @@
 import SwiftUI
 
+// MARK: - DialGlyph
+
 struct DialGlyph: View {
   private static let center = CGPoint(x: 9, y: 11)
   private static let selectedAngle = 40.0
@@ -22,13 +24,17 @@ struct DialGlyph: View {
       path.addLine(to: point(angle: selectedAngle, distance: 3.4))
     }
   }
+}
 
-  private static func point(angle: Double, distance: Double) -> CGPoint {
+// MARK: - Private Methods
+
+private extension DialGlyph {
+  static func point(angle: Double, distance: Double) -> CGPoint {
     let radians = angle * .pi / 180
     return CGPoint(x: center.x + distance * sin(radians), y: center.y - distance * cos(radians))
   }
 
-  private static func circle(at center: CGPoint, radius: Double) -> Path {
+  static func circle(at center: CGPoint, radius: Double) -> Path {
     Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
   }
 }

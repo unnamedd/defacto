@@ -3,6 +3,9 @@ import Core
 /// The objects the panel shows.
 @MainActor
 public struct PanelModels {
+
+  // MARK: - Properties
+
   public let switcher: BrowserSwitcher
   let icons: any BrowserIconProvider
   public let appIcon: AppIcon
@@ -10,6 +13,8 @@ public struct PanelModels {
   let confirmation: AutomaticConfirmation
   let update: SoftwareUpdate
   let quitConfirmation: QuitConfirmation
+
+  // MARK: - Initializer
 
   public init(
     switcher: BrowserSwitcher,
@@ -28,6 +33,8 @@ public struct PanelModels {
     self.update = update
     self.quitConfirmation = quitConfirmation
   }
+
+  // MARK: - Methods
 
   /// Reads everything that can change outside the app again.
   public func refresh() {

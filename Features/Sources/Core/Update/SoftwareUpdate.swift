@@ -1,10 +1,17 @@
 import Observation
 
+// MARK: - SoftwareUpdate
+
 /// Holds the current update step, and passes the user's answers back to whoever reported it.
 @MainActor
 @Observable
 public final class SoftwareUpdate {
+
+  // MARK: - Properties
+
   public private(set) var phase: UpdatePhase = .idle
+
+  // MARK: - Private Properties
 
   /// Whether the user is waiting for the result of a check.
   private var isFollowed = false
@@ -12,7 +19,7 @@ public final class SoftwareUpdate {
   @ObservationIgnored private var accept: (() -> Void)?
   @ObservationIgnored private var decline: (() -> Void)?
 
-  public init() {}
+  // MARK: - Computed Properties
 
   /// Whether there is something to show. A check that the user left goes on quietly.
   public var isVisible: Bool {
@@ -22,6 +29,12 @@ public final class SoftwareUpdate {
     default: true
     }
   }
+
+  // MARK: - Initializer
+
+  public init() {}
+
+  // MARK: - Methods
 
   /// The user wants to see what happens.
   public func follow() {
@@ -59,8 +72,12 @@ public final class SoftwareUpdate {
     phase = .idle
     answer(with: decline)
   }
+}
 
-  private func answer(with action: (() -> Void)?) {
+// MARK: - Private Methods
+
+private extension SoftwareUpdate {
+  func answer(with action: (() -> Void)?) {
     accept = nil
     decline = nil
     action?()

@@ -1,8 +1,13 @@
 import Core
 import Foundation
 
+// MARK: - ConfirmingBrowserWriter
+
 /// Changes the default browser and, when the user allowed it, answers the system's confirmation dialog.
 public struct ConfirmingBrowserWriter: DefaultBrowserWriter {
+
+  // MARK: - Private Properties
+
   private static let attempts = 100
   private static let pause = Duration.milliseconds(50)
 
@@ -10,6 +15,8 @@ public struct ConfirmingBrowserWriter: DefaultBrowserWriter {
   private let permission: any DialogPermission
   private let currentName: () -> String?
   private let dialog = ConfirmationDialog()
+
+  // MARK: - Initializer
 
   public init(
     writer: any DefaultBrowserWriter,
@@ -20,6 +27,8 @@ public struct ConfirmingBrowserWriter: DefaultBrowserWriter {
     self.permission = permission
     self.currentName = currentName
   }
+
+  // MARK: - Methods
 
   public func setDefaultBrowser(_ browser: Browser) async throws {
     guard permission.isGranted, let currentName = currentName()
@@ -33,9 +42,13 @@ public struct ConfirmingBrowserWriter: DefaultBrowserWriter {
 
     try await writer.setDefaultBrowser(browser)
   }
+}
 
+// MARK: - Private Methods
+
+private extension ConfirmingBrowserWriter {
   /// Waits for the dialog to appear. If it never matches, it stays open for the user to answer.
-  private func confirm(_ buttons: ConfirmationButtons) async {
+  func confirm(_ buttons: ConfirmationButtons) async {
     for _ in 0 ..< Self.attempts where Task.isCancelled == false {
       if dialog.press(buttons) {
         return

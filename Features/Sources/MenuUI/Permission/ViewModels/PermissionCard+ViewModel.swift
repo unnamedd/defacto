@@ -7,19 +7,30 @@ extension PermissionCard {
   @MainActor
   @Observable
   final class ViewModel {
+
+    // MARK: - Properties
+
     private(set) var scope = PermissionScope.preferred
+    let cards: PanelCards
+
+    // MARK: - Private Properties
 
     private let confirmation: AutomaticConfirmation
-    let cards: PanelCards
+
+    // MARK: - Computed Properties
+
+    var isAllowed: Bool {
+      confirmation.isAllowed
+    }
+
+    // MARK: - Initializer
 
     init(confirmation: AutomaticConfirmation, cards: PanelCards) {
       self.confirmation = confirmation
       self.cards = cards
     }
 
-    var isAllowed: Bool {
-      confirmation.isAllowed
-    }
+    // MARK: - Methods
 
     func watchPermission() async {
       while Task.isCancelled == false {

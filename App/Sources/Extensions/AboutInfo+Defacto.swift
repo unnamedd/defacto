@@ -14,6 +14,8 @@ extension AboutInfo {
   )
 }
 
+// MARK: - Bundle Extension
+
 private extension Bundle {
   func text(for key: String) -> String {
     object(forInfoDictionaryKey: key) as? String ?? ""

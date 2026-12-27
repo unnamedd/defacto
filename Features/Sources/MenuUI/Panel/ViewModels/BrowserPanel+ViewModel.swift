@@ -6,17 +6,18 @@ public extension BrowserPanel {
   @MainActor
   @Observable
   final class ViewModel {
+
+    // MARK: - Properties
+
     let info: AboutInfo
     let models: PanelModels
     let cards = PanelCards()
 
+    // MARK: - Private Properties
+
     private let actions: PanelActions
 
-    public init(info: AboutInfo, models: PanelModels, actions: PanelActions) {
-      self.info = info
-      self.models = models
-      self.actions = actions
-    }
+    // MARK: - Computed Properties
 
     var browserName: String? {
       models.switcher.defaultBrowser?.name
@@ -39,6 +40,16 @@ public extension BrowserPanel {
         openFocusSettings: actions.openFocusSettings,
       )
     }
+
+    // MARK: - Initializer
+
+    public init(info: AboutInfo, models: PanelModels, actions: PanelActions) {
+      self.info = info
+      self.models = models
+      self.actions = actions
+    }
+
+    // MARK: - Methods
 
     /// Opens or closes a card.
     func toggle(_ card: PanelCard) {

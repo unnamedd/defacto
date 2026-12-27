@@ -1,5 +1,7 @@
 import SwiftUI
 
+// MARK: - FooterButton
+
 /// An icon that lights up under the pointer and reports itself, so that the footer can show its name.
 struct FooterButton: View {
   let item: FooterItem
@@ -19,9 +21,13 @@ struct FooterButton: View {
       }
       .onHover(perform: report)
   }
+}
 
+// MARK: - Private Methods
+
+private extension FooterButton {
   /// The next icon can report before this one is left, so this only clears itself.
-  private func report(isHovered: Bool) {
+  func report(isHovered: Bool) {
     if isHovered {
       hoveredItem = item
     }

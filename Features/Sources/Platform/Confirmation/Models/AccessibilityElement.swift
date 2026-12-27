@@ -1,10 +1,31 @@
 import ApplicationServices
 
+// MARK: - AccessibilityElement
+
 /// A small wrapper around the C accessibility API.
 struct AccessibilityElement {
+
+  // MARK: - Private Properties
+
   private static let maximumDepth = 6
 
   private let element: AXUIElement
+
+  // MARK: - Computed Properties
+
+  var windows: [AccessibilityElement] {
+    elements(for: kAXWindowsAttribute)
+  }
+
+  var title: String {
+    value(for: kAXTitleAttribute) as? String ?? ""
+  }
+
+  private var role: String? {
+    value(for: kAXRoleAttribute) as? String
+  }
+
+  // MARK: - Initializer
 
   init(processIdentifier: pid_t) {
     element = AXUIElementCreateApplication(processIdentifier)
@@ -14,13 +35,7 @@ struct AccessibilityElement {
     self.element = element
   }
 
-  var windows: [AccessibilityElement] {
-    elements(for: kAXWindowsAttribute)
-  }
-
-  var title: String {
-    value(for: kAXTitleAttribute) as? String ?? ""
-  }
+  // MARK: - Methods
 
   func press() -> Bool {
     AXUIElementPerformAction(element, kAXPressAction as CFString) == .success
@@ -36,16 +51,16 @@ struct AccessibilityElement {
       child.role == role ? [child] : child.descendants(withRole: role, depth: depth + 1)
     }
   }
+}
 
-  private var role: String? {
-    value(for: kAXRoleAttribute) as? String
-  }
+// MARK: - Private Methods
 
-  private func elements(for attribute: String) -> [AccessibilityElement] {
+private extension AccessibilityElement {
+  func elements(for attribute: String) -> [AccessibilityElement] {
     (value(for: attribute) as? [AXUIElement] ?? []).map { AccessibilityElement($0) }
   }
 
-  private func value(for attribute: String) -> CFTypeRef? {
+  func value(for attribute: String) -> CFTypeRef? {
     var value: CFTypeRef?
     AXUIElementCopyAttributeValue(element, attribute as CFString, &value)
     return value

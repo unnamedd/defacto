@@ -5,14 +5,23 @@ import MenuUI
 import Platform
 import Updates
 
+// MARK: - AppServices
+
 /// Creates the app's objects and connects them.
 @MainActor
 final class AppServices {
+
+  // MARK: - Properties
+
   let models: PanelModels
   let panelViewModel: BrowserPanel.ViewModel
 
+  // MARK: - Private Properties
+
   private let focusSwitcher: FocusSwitcher
   private let updateChecker: SparkleUpdateChecker
+
+  // MARK: - Initializer
 
   init() {
     let update = SoftwareUpdate()
@@ -35,8 +44,10 @@ final class AppServices {
       quitConfirmation: QuitConfirmation(store: DefaultsQuitConfirmationStore()),
     )
     focusSwitcher = FocusSwitcher(switcher: switcher, store: DefaultsFocusRuleStore())
+
     let updateChecker = SparkleUpdateChecker(update: update)
     self.updateChecker = updateChecker
+
     panelViewModel = BrowserPanel.ViewModel(
       info: .defacto,
       models: models,
@@ -48,9 +59,7 @@ final class AppServices {
     )
   }
 
-  private static func quit() {
-    NSApplication.shared.terminate(nil)
-  }
+  // MARK: - Methods
 
   func start() {
     FocusIntents.register(switcher: models.switcher, focusSwitcher: focusSwitcher)
@@ -64,5 +73,13 @@ final class AppServices {
     Task {
       await SystemChanges().observe(models.refresh)
     }
+  }
+}
+
+// MARK: - Private Methods
+
+private extension AppServices {
+  static func quit() {
+    NSApplication.shared.terminate(nil)
   }
 }

@@ -4,11 +4,18 @@ extension TipsCard {
   /// Knows which tips the user already follows, and takes them to the right place for the others.
   @MainActor
   struct ViewModel {
+
+    // MARK: - Properties
+
     let cards: PanelCards
+
+    // MARK: - Private Properties
 
     private let confirmation: AutomaticConfirmation
     private let launchAtLogin: LaunchAtLogin
     private let openFocusSettings: () -> Void
+
+    // MARK: - Initializer
 
     init(
       cards: PanelCards,
@@ -21,6 +28,8 @@ extension TipsCard {
       self.launchAtLogin = launchAtLogin
       self.openFocusSettings = openFocusSettings
     }
+
+    // MARK: - Methods
 
     func status(of tip: Tip) -> TipStatus {
       switch tip {

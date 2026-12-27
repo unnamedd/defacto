@@ -3,11 +3,18 @@ import Core
 
 /// Finds the installed browsers through `NSWorkspace`.
 public struct WorkspaceBrowserCatalog: BrowserCatalog {
+
+  // MARK: - Private Properties
+
   private let workspace: NSWorkspace
+
+  // MARK: - Initializer
 
   public init(workspace: NSWorkspace = .shared) {
     self.workspace = workspace
   }
+
+  // MARK: - Methods
 
   public func installedBrowsers() -> [Browser] {
     guard let link = URL(string: "https://example.com")

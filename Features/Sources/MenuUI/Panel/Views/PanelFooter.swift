@@ -1,5 +1,7 @@
 import SwiftUI
 
+// MARK: - PanelFooter
+
 struct PanelFooter: View {
   @AppStorage("hasSeenTips") private var hasSeenTips = false
   @State private var hoveredItem: FooterItem?
@@ -42,8 +44,12 @@ struct PanelFooter: View {
     .padding(.horizontal, -6)
     .padding(.vertical, -4)
   }
+}
 
-  private func toggleTips() {
+// MARK: - Private Methods
+
+private extension PanelFooter {
+  func toggleTips() {
     hasSeenTips = true
     viewModel.toggle(.tips)
   }

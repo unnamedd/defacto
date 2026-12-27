@@ -6,7 +6,12 @@ import OSLog
 @MainActor
 @Observable
 public final class BrowserSwitcher {
+
+  // MARK: - Properties
+
   public private(set) var browsers: [Browser] = []
+
+  // MARK: - Private Properties
 
   private var defaultIdentifier: String?
 
@@ -14,6 +19,14 @@ public final class BrowserSwitcher {
   private let reader: any DefaultBrowserReader
   private let writer: any DefaultBrowserWriter
   private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Core", category: "BrowserSwitcher")
+
+  // MARK: - Computed Properties
+
+  public var defaultBrowser: Browser? {
+    browsers.first(where: isDefault)
+  }
+
+  // MARK: - Initializer
 
   public init(
     catalog: any BrowserCatalog,
@@ -26,9 +39,7 @@ public final class BrowserSwitcher {
     refresh()
   }
 
-  public var defaultBrowser: Browser? {
-    browsers.first(where: isDefault)
-  }
+  // MARK: - Methods
 
   public func isDefault(_ browser: Browser) -> Bool {
     browser.identifier == defaultIdentifier

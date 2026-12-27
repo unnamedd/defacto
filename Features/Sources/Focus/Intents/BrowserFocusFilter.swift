@@ -3,6 +3,9 @@ import Core
 
 /// The filter shown in System Settings > Focus. macOS runs it when a Focus starts or ends.
 public struct BrowserFocusFilter: SetFocusFilterIntent {
+
+  // MARK: - Properties
+
   public static let title: LocalizedStringResource = "Set Default Browser"
   public static let description: IntentDescription? = "Changes the default browser when this Focus turns on or off."
 
@@ -12,9 +15,11 @@ public struct BrowserFocusFilter: SetFocusFilterIntent {
   @Parameter(title: "Outside this Focus")
   public var outside: BrowserEntity?
 
+  // MARK: - Private Properties
+
   @Dependency private var focusSwitcher: FocusSwitcher
 
-  public init() {}
+  // MARK: - Computed Properties
 
   public var displayRepresentation: DisplayRepresentation {
     DisplayRepresentation(title: "Default Browser", subtitle: during.map { "\($0.name)" } ?? "Not set")
@@ -23,6 +28,12 @@ public struct BrowserFocusFilter: SetFocusFilterIntent {
   var rule: FocusRule? {
     during.map { FocusRule(duringIdentifier: $0.identifier, outsideIdentifier: outside?.identifier) }
   }
+
+  // MARK: - Initializer
+
+  public init() {}
+
+  // MARK: - Methods
 
   @MainActor
   public func perform() async throws -> some IntentResult {

@@ -2,15 +2,12 @@
 import Foundation
 import Testing
 
+// MARK: - BrowserSwitcherTests
+
 @MainActor
 struct BrowserSwitcherTests {
   private let safari = Browser(identifier: "safari", name: "Safari", applicationURL: URL(filePath: "/Safari.app"))
   private let firefox = Browser(identifier: "firefox", name: "Firefox", applicationURL: URL(filePath: "/Firefox.app"))
-
-  private func makeSwitcher() -> (BrowserSwitcher, SystemBrowsersMock) {
-    let system = SystemBrowsersMock(browsers: [firefox, safari], defaultIdentifier: safari.identifier)
-    return (BrowserSwitcher(catalog: system, reader: system, writer: system), system)
-  }
 
   @Test
   func `starts with the system's browsers and default`() {
@@ -70,5 +67,14 @@ struct BrowserSwitcherTests {
 
     await switcher.switchDefault(to: firefox)
     #expect(switcher.defaultBrowser?.initial == "F")
+  }
+}
+
+// MARK: - Private Methods
+
+private extension BrowserSwitcherTests {
+  func makeSwitcher() -> (BrowserSwitcher, SystemBrowsersMock) {
+    let system = SystemBrowsersMock(browsers: [firefox, safari], defaultIdentifier: safari.identifier)
+    return (BrowserSwitcher(catalog: system, reader: system, writer: system), system)
   }
 }

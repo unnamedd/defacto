@@ -1,5 +1,7 @@
 import SwiftUI
 
+// MARK: - FooterHint
+
 /// The name of the icon under the pointer.
 ///
 /// Every name is always in its own place, and only its opacity changes. One text with changing words would move while
@@ -21,9 +23,13 @@ struct FooterHint: View {
     .allowsHitTesting(false)
     .accessibilityHidden(true)
   }
+}
 
+// MARK: - Private Methods
+
+private extension FooterHint {
   /// The old name leaves first, so that the two are not readable on top of each other.
-  private func animation(isAppearing: Bool) -> Animation {
+  func animation(isAppearing: Bool) -> Animation {
     isAppearing ? .easeOut(duration: 0.2).delay(0.08) : .easeOut(duration: 0.12)
   }
 }
