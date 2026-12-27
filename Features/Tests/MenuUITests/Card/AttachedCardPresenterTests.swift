@@ -62,7 +62,7 @@ struct AttachedCardPresenterTests {
 
   @Test
   func `sits below the panel and follows its height`() async throws {
-    try await settle()
+    try await settle { presenter.window.frame.maxY == panel.frame.minY - 8 }
     #expect(presenter.window.frame.maxY == panel.frame.minY - 8)
     #expect(presenter.window.frame.midX == panel.frame.midX)
 
@@ -81,7 +81,7 @@ struct AttachedCardPresenterTests {
     presenter.show(GrowingStub(size: size), isPresented: true)
 
     size.width = 300
-    try await settle()
+    try await settle { presenter.window.frame.width == 300 }
 
     #expect(presenter.window.frame.width == 300)
     #expect(presenter.window.frame.midX == panel.frame.midX)
@@ -103,9 +103,9 @@ struct AttachedCardPresenterTests {
 
   @Test
   func `disappears when there is nothing to show`() async throws {
-    try await settle()
+    try await settle { presenter.window.frame.maxY == panel.frame.minY - 8 }
     presenter.show(CardStub(), isPresented: false)
-    try await settle()
+    try await settle { presenter.window.isVisible == false }
 
     #expect(presenter.window.isVisible == false)
     panel.close()
@@ -113,10 +113,10 @@ struct AttachedCardPresenterTests {
 
   @Test
   func `stays away when its content changes after the panel closed`() async throws {
-    try await settle()
+    try await settle { presenter.window.frame.maxY == panel.frame.minY - 8 }
     panel.orderOut(nil)
     presenter.show(CardStub(), isPresented: true)
-    try await settle()
+    try await settle { presenter.window.isVisible == false }
 
     #expect(presenter.window.isVisible == false)
     panel.close()
@@ -127,22 +127,22 @@ struct AttachedCardPresenterTests {
     let presenter = AttachedCardPresenter(content: CardStub(), gap: 8) { reducesMotion ? .reduced : .full }
     presenter.attach(to: panel)
     presenter.show(CardStub(), isPresented: true, staysOpen: true)
-    try await settle()
+    try await settle { presenter.window.frame.maxY == panel.frame.minY - 8 }
     #expect(presenter.window.frame.maxY == panel.frame.minY - 8)
 
     panel.orderOut(nil)
     panelChanged()
-    try await settle()
+    try await settle { presenter.window.frame.maxY == panel.frame.maxY }
     #expect(presenter.window.isVisible)
     #expect(presenter.window.frame.maxY == panel.frame.maxY)
 
     panel.orderFront(nil)
     panelChanged()
-    try await settle()
+    try await settle { presenter.window.frame.maxY == panel.frame.minY - 8 }
     #expect(presenter.window.frame.maxY == panel.frame.minY - 8)
 
     presenter.show(CardStub(), isPresented: false)
-    try await settle()
+    try await settle { presenter.window.isVisible == false }
     #expect(presenter.window.isVisible == false)
     presenter.detach()
     panel.close()
@@ -153,7 +153,7 @@ struct AttachedCardPresenterTests {
     #expect(presenter.window.alphaValue < 1)
     #expect(presenter.window.frame.maxY > panel.frame.minY - 8)
 
-    try await settle()
+    try await settle { presenter.window.alphaValue == 1 && presenter.window.frame.maxY == panel.frame.minY - 8 }
     #expect(presenter.window.alphaValue == 1)
     #expect(presenter.window.frame.maxY == panel.frame.minY - 8)
     panel.close()
@@ -167,7 +167,7 @@ struct AttachedCardPresenterTests {
     try await Task.sleep(for: .milliseconds(50))
 
     panel.setFrame(CGRect(x: 260, y: 300, width: 100, height: 300), display: false)
-    try await settle()
+    try await settle { presenter.window.alphaValue == 1 && presenter.window.frame.maxY == 292 }
 
     #expect(presenter.window.frame.maxY == 292)
     #expect(presenter.window.frame.midX == panel.frame.midX)
@@ -178,10 +178,10 @@ struct AttachedCardPresenterTests {
 
   @Test
   func `stays when it is opened again while it closes`() async throws {
-    try await settle()
+    try await settle { presenter.window.frame.maxY == panel.frame.minY - 8 }
     presenter.show(CardStub(), isPresented: false)
     presenter.show(CardStub(), isPresented: true)
-    try await settle()
+    try await settle { presenter.window.alphaValue == 1 && presenter.window.frame.maxY == panel.frame.minY - 8 }
 
     #expect(presenter.window.isVisible)
     #expect(presenter.window.alphaValue == 1)
@@ -203,8 +203,14 @@ private extension AttachedCardPresenterTests {
     NotificationCenter.default.post(name: NSWindow.didChangeOcclusionStateNotification, object: panel)
   }
 
-  /// Longer than any of the card's movements.
-  func settle() async throws {
+  /// Waits longer than any of the card's movements, and then until it is where it belongs: a busy machine, such as
+  /// GitHub's, needs more time.
+  func settle(until isDone: () -> Bool) async throws {
     try await Task.sleep(for: .milliseconds(600))
+    let deadline = ContinuousClock.now + .seconds(5)
+
+    while isDone() == false, ContinuousClock.now < deadline {
+      try await Task.sleep(for: .milliseconds(50))
+    }
   }
 }
