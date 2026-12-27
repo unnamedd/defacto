@@ -10,6 +10,7 @@ import SwiftUI
 /// The window never has the focus, so the content is told to look active. Otherwise its controls would be grey.
 struct CardSurface<Content: View>: View {
   let content: Content
+  let placement: CardPlacement
   let sizeChanged: () -> Void
 
   var body: some View {
@@ -19,5 +20,6 @@ struct CardSurface<Content: View>: View {
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
       .background(.regularMaterial)
       .environment(\.appearsActive, true)
+      .environment(placement)
   }
 }

@@ -43,6 +43,9 @@ struct UpdateCard: View {
         }
       }
     }
+    .task(id: update.phase) {
+      await update.leaveWhenUpToDate(after: .reading)
+    }
   }
 
   private var close: (() -> Void)? {

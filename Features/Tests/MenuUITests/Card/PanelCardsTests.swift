@@ -20,16 +20,6 @@ struct PanelCardsTests {
   }
 
   @Test
-  func `only the card that asked for it stays open`() {
-    cards.open(.permission)
-    cards.keepOpen()
-    #expect(cards.staysOpen)
-
-    cards.open(.settings)
-    #expect(cards.staysOpen == false)
-  }
-
-  @Test
   func `a card opened from another one leads back to it`() {
     cards.open(.settings)
     cards.push(.changelog)
@@ -38,6 +28,16 @@ struct PanelCardsTests {
     cards.goBack()
     #expect(cards.opened == .settings)
     #expect(cards.previous == nil)
+  }
+
+  @Test
+  func `only the card that asked for it stays open`() {
+    cards.open(.permission)
+    cards.keepOpen()
+    #expect(cards.staysOpen)
+
+    cards.open(.settings)
+    #expect(cards.staysOpen == false)
   }
 
   @Test

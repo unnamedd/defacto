@@ -21,7 +21,8 @@ struct TipsCardViewModelTests {
 
     #expect(Tip.allCases.first == .focus)
     #expect(isOpened)
-    #expect(cards.opened == .tips)
+    #expect(cards.opened == .focusGuide)
+    #expect(cards.previous == .tips)
     #expect(cards.staysOpen)
   }
 

@@ -112,14 +112,39 @@ struct AttachedCardPresenterTests {
   }
 
   @Test
-  func `can stay open when the panel closes`() async throws {
-    presenter.show(CardStub(), isPresented: true, staysOpen: true)
+  func `stays away when its content changes after the panel closed`() async throws {
+    try await settle()
     panel.orderOut(nil)
+    presenter.show(CardStub(), isPresented: true)
+    try await settle()
+
+    #expect(presenter.window.isVisible == false)
+    panel.close()
+  }
+
+  @Test(arguments: [false, true])
+  func `a card that stays open takes the place of the panel until it is back`(reducesMotion: Bool) async throws {
+    let presenter = AttachedCardPresenter(content: CardStub(), gap: 8) { reducesMotion ? .reduced : .full }
+    presenter.attach(to: panel)
+    presenter.show(CardStub(), isPresented: true, staysOpen: true)
+    try await settle()
+    #expect(presenter.window.frame.maxY == panel.frame.minY - 8)
+
+    panel.orderOut(nil)
+    panelChanged()
+    try await settle()
     #expect(presenter.window.isVisible)
+    #expect(presenter.window.frame.maxY == panel.frame.maxY)
+
+    panel.orderFront(nil)
+    panelChanged()
+    try await settle()
+    #expect(presenter.window.frame.maxY == panel.frame.minY - 8)
 
     presenter.show(CardStub(), isPresented: false)
     try await settle()
     #expect(presenter.window.isVisible == false)
+    presenter.detach()
     panel.close()
   }
 
@@ -174,6 +199,10 @@ struct AttachedCardPresenterTests {
 // MARK: - Private Methods
 
 private extension AttachedCardPresenterTests {
+  func panelChanged() {
+    NotificationCenter.default.post(name: NSWindow.didChangeOcclusionStateNotification, object: panel)
+  }
+
   /// Longer than any of the card's movements.
   func settle() async throws {
     try await Task.sleep(for: .milliseconds(600))

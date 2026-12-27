@@ -10,6 +10,8 @@ import SwiftUI
 
 /// Keeps a card right below another window: it moves and disappears together with it.
 ///
+/// A card that stays open moves up into the place of that window when it closes, and back below it when it opens.
+///
 /// The card slides out from under that window, and changes its height smoothly when its content does.
 @MainActor
 final class AttachedCardPresenter<Content: View>: NSObject {
@@ -20,8 +22,16 @@ final class AttachedCardPresenter<Content: View>: NSObject {
 
   // MARK: - Private Properties
 
-  private let changes = [NSWindow.didResizeNotification, NSWindow.didMoveNotification, NSWindow.didBecomeKeyNotification]
+  /// The menu bar panel closes when it loses the focus. Its occlusion state also tells, but only a moment later.
+  private let changes = [
+    NSWindow.didResizeNotification,
+    NSWindow.didMoveNotification,
+    NSWindow.didBecomeKeyNotification,
+    NSWindow.didResignKeyNotification,
+    NSWindow.didChangeOcclusionStateNotification,
+  ]
   private let gap: CGFloat
+  private let placement = CardPlacement()
   private let preferredMotion: () -> CardMotion
   private let host: NSHostingController<CardSurface<Content>?>
   private var content: Content
@@ -78,7 +88,7 @@ final class AttachedCardPresenter<Content: View>: NSObject {
 
     // A card that closes keeps its content until it is gone.
     if isPresented {
-      host.rootView = CardSurface(content: content) { [weak self] in self?.update(isAnimated: true) }
+      host.rootView = CardSurface(content: content, placement: placement) { [weak self] in self?.update(isAnimated: true) }
     }
 
     update(isAnimated: true)
@@ -113,7 +123,11 @@ private extension AttachedCardPresenter {
       return
     }
 
-    move(to: frame(below: parent), isAnimated: isAnimated)
+    let isAlone = parent.isVisible == false
+    let changesPlace = window.isVisible && isAlone != placement.isAlone
+    placement.isAlone = isAlone
+
+    move(to: isAlone ? frame(replacing: parent) : frame(below: parent), isAnimated: isAnimated || changesPlace)
     order(with: parent)
   }
 
@@ -121,23 +135,34 @@ private extension AttachedCardPresenter {
   func order(with parent: NSWindow) {
     window.level = parent.level
 
-    if staysOpen {
-      window.parent?.removeChildWindow(window)
-      window.orderFront(nil)
+    if staysOpen == false {
+      if window.parent == nil {
+        parent.addChildWindow(window, ordered: .below)
+      }
+      return
     }
-    else if window.parent == nil {
-      parent.addChildWindow(window, ordered: .below)
+
+    window.parent?.removeChildWindow(window)
+
+    if parent.isVisible {
+      window.order(.below, relativeTo: parent.windowNumber)
+    }
+    else {
+      window.orderFront(nil)
     }
   }
 
   func frame(below parent: NSWindow) -> CGRect {
+    frame(centeredOn: parent, top: parent.frame.minY - gap)
+  }
+
+  func frame(replacing parent: NSWindow) -> CGRect {
+    frame(centeredOn: parent, top: parent.frame.maxY)
+  }
+
+  func frame(centeredOn parent: NSWindow, top: CGFloat) -> CGRect {
     let size = host.sizeThatFits(in: .zero)
-    return CGRect(
-      x: parent.frame.midX - size.width / 2,
-      y: parent.frame.minY - gap - size.height,
-      width: size.width,
-      height: size.height,
-    )
+    return CGRect(x: parent.frame.midX - size.width / 2, y: top - size.height, width: size.width, height: size.height)
   }
 
   // MARK: - Motion

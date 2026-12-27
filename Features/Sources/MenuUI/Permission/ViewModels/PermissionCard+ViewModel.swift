@@ -7,8 +7,10 @@ import AppKit
 import Core
 import Observation
 
+// MARK: - PermissionCard.ViewModel
+
 extension PermissionCard {
-  /// Leads the user through the permission, and notices when it is given.
+  /// Leads the user through the permission, and closes the card once it is given.
   @MainActor
   @Observable
   final class ViewModel {
@@ -21,6 +23,7 @@ extension PermissionCard {
     // MARK: - Private Properties
 
     private let confirmation: AutomaticConfirmation
+    private let readingTime: Duration
 
     // MARK: - Computed Properties
 
@@ -30,18 +33,27 @@ extension PermissionCard {
 
     // MARK: - Initializer
 
-    init(confirmation: AutomaticConfirmation, cards: PanelCards) {
+    init(confirmation: AutomaticConfirmation, cards: PanelCards, readingTime: Duration = .reading) {
       self.confirmation = confirmation
       self.cards = cards
+      self.readingTime = readingTime
     }
 
     // MARK: - Methods
 
     func watchPermission() async {
-      while Task.isCancelled == false {
+      confirmation.refresh()
+
+      while isAllowed == false {
+        guard await (try? Task.sleep(for: .seconds(1))) != nil
+        else {
+          return
+        }
+
         confirmation.refresh()
-        try? await Task.sleep(for: .seconds(1))
       }
+
+      await closeWhenRead()
     }
 
     func switchScope() {
@@ -58,6 +70,16 @@ extension PermissionCard {
       cards.keepOpen()
       confirmation.request()
       confirmation.openSettings()
+    }
+  }
+}
+
+// MARK: - Private Methods
+
+private extension PermissionCard.ViewModel {
+  func closeWhenRead() async {
+    if await (try? Task.sleep(for: readingTime)) != nil, cards.opened == .permission {
+      cards.close()
     }
   }
 }

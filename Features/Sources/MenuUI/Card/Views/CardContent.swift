@@ -25,6 +25,9 @@ struct CardContent: View {
     case .changelog:
       ChangelogCard(changelog: viewModel.info.changelog, cards: viewModel.cards)
 
+    case .focusGuide:
+      FocusGuideCard(viewModel: viewModel.tips)
+
     case .permission:
       PermissionCard(confirmation: viewModel.models.confirmation, cards: viewModel.cards)
 

@@ -52,9 +52,8 @@ extension TipsCard {
         cards.push(.permission)
 
       case .focus:
-        // The steps stay on screen while the user follows them.
-        cards.keepOpen()
-        openFocusSettings()
+        cards.push(.focusGuide)
+        showFocusSettings()
 
       case .icon:
         cards.push(.settings)
@@ -65,6 +64,12 @@ extension TipsCard {
       case .login:
         launchAtLogin.toggle()
       }
+    }
+
+    /// The steps stay on screen while the user follows them. Nothing tells the app when they are done.
+    func showFocusSettings() {
+      cards.keepOpen()
+      openFocusSettings()
     }
   }
 }

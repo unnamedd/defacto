@@ -15,6 +15,8 @@ final class AttachedCardWindow: NSPanel {
     isReleasedWhenClosed = false
     hidesOnDeactivate = false
     animationBehavior = .none
+    // System Settings can open in another space, and a guide has to be there too.
+    collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
   }
 
   override var canBecomeKey: Bool {

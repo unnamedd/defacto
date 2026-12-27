@@ -14,7 +14,7 @@ final class PanelCards {
   private(set) var opened: PanelCard?
   private(set) var previous: PanelCard?
 
-  /// Whether the card stays on screen when the panel closes, for example while the user is in System Settings.
+  /// Whether the card stays on screen when the panel closes, because it guides the user through System Settings.
   private(set) var staysOpen = false
 
   func open(_ card: PanelCard) {

@@ -55,6 +55,16 @@ public final class SoftwareUpdate {
     isFollowed = false
   }
 
+  /// Puts “You’re all set” away once the user had time to read it. Every other step waits for the user.
+  public func leaveWhenUpToDate(after delay: Duration) async {
+    guard phase == .upToDate, await (try? Task.sleep(for: delay)) != nil, phase == .upToDate
+    else {
+      return
+    }
+
+    leave()
+  }
+
   /// Shows a step. `accept` and `decline` run at most once, when the user answers.
   public func show(_ phase: UpdatePhase, accept: (() -> Void)? = nil, decline: (() -> Void)? = nil) {
     // “You’re all set” is only an answer for someone who is still waiting for it.

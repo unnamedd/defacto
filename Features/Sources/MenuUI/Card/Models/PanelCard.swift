@@ -6,6 +6,7 @@
 /// What the card below the panel can show.
 enum PanelCard {
   case changelog
+  case focusGuide
   case permission
   case quit
   case settings

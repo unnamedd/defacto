@@ -10,6 +10,8 @@ struct CardHeader: View {
   /// Stays the same as long as the card is there, so that the arrow doesn’t vanish while the card is leaving.
   @State private var goBack: (() -> Void)?
 
+  @Environment(CardPlacement.self) private var placement: CardPlacement?
+
   private let title: LocalizedStringKey
   private let close: (() -> Void)?
 
@@ -21,7 +23,7 @@ struct CardHeader: View {
 
   var body: some View {
     HStack(spacing: 2) {
-      if let goBack {
+      if let goBack, canGoBack {
         IconButton(title: "Back", symbol: .back, side: 24, action: goBack)
           .fontWeight(.semibold)
           .padding(.leading, -7)
@@ -39,5 +41,10 @@ struct CardHeader: View {
       }
     }
     .frame(height: 16)
+  }
+
+  /// The other cards need the panel, so there is no way back while it is closed.
+  private var canGoBack: Bool {
+    placement?.isAlone != true
   }
 }
