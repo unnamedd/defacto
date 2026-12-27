@@ -1,8 +1,10 @@
 name: Release
 
+# A tag publishes a release. Starting it by hand is a test run: everything but the publishing.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,8 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Find the version
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="$(sed -n 's/^MARKETING_VERSION *= *//p' App/Configs/Project.xcconfig)"
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
       - name: Read the version's notes
-        run: python3 scripts/changelog notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+        run: python3 scripts/changelog notes "v$VERSION" > "$RUNNER_TEMP/notes.md"
 
       - name: Test
         run: xcrun swift test --package-path Features
@@ -46,7 +57,7 @@ jobs:
           xcodebuild archive \
             -workspace Defacto.xcworkspace -scheme Defacto -configuration Release \
             -destination 'generic/platform=macOS' -archivePath "$RUNNER_TEMP/Defacto.xcarchive" \
-            MARKETING_VERSION="${GITHUB_REF_NAME#v}" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="Developer ID Application" OTHER_CODE_SIGN_FLAGS="--timestamp" \
             CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
@@ -73,7 +84,7 @@ jobs:
           xcrun stapler staple "$app"
           spctl --assess --type execute --verbose "$app"
           mkdir -p release
-          ditto -c -k --keepParent "$app" "release/Defacto-${GITHUB_REF_NAME#v}.zip"
+          ditto -c -k --keepParent "$app" "release/Defacto-$VERSION.zip"
 
       - name: Sign the update feed
         env:
@@ -81,15 +92,25 @@ jobs:
         run: |
           tools="$RUNNER_TEMP/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin"
           printf '%s' "$SPARKLE_PRIVATE_KEY" | "$tools/generate_appcast" --ed-key-file - \
-            --download-url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/" \
+            --download-url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/" \
             --link "https://github.com/$GITHUB_REPOSITORY" release
 
+      - name: Keep the app from a test run
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Defacto-test-run
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Publish the release
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd release
-          archive="Defacto-${GITHUB_REF_NAME#v}.zip"
+          archive="Defacto-$VERSION.zip"
           shasum -a 256 "$archive" > "$archive.sha256"
           gh release create "$GITHUB_REF_NAME" "$archive" "$archive.sha256" appcast.xml --verify-tag \
             --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
