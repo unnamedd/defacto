@@ -9,6 +9,7 @@ let package = Package(
   ],
   products: [
     .library(name: "Core", targets: ["Core"]),
+    .library(name: "Platform", targets: ["Platform"]),
     .library(name: "MenuUI", targets: ["MenuUI"]),
     .library(name: "Focus", targets: ["Focus"]),
   ],
@@ -16,8 +17,11 @@ let package = Package(
   ],
   targets: [
     .target(name: "Core"),
+    .target(name: "Platform", dependencies: ["Core"]),
     .target(name: "MenuUI", dependencies: ["Core"], resources: [.process("Resources")]),
     .target(name: "Focus", dependencies: ["Core"]),
+    .testTarget(name: "CoreTests", dependencies: ["Core"]),
+    .testTarget(name: "PlatformTests", dependencies: ["Platform"]),
     .testTarget(name: "MenuUITests", dependencies: ["MenuUI"]),
   ],
 )
