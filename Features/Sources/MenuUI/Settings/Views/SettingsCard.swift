@@ -1,0 +1,21 @@
+import Core
+import SwiftUI
+
+struct SettingsCard: View {
+  let viewModel: BrowserPanel.ViewModel
+
+  var body: some View {
+    let models = viewModel.models
+    let cards = viewModel.cards
+
+    Card(title: "Settings", cards: cards) {
+      IconPicker(appIcon: models.appIcon)
+      Divider()
+      LaunchAtLoginToggle(launchAtLogin: models.launchAtLogin)
+      QuitConfirmationToggle(confirmation: models.quitConfirmation)
+      ConfirmationRow(confirmation: models.confirmation) { cards.push(.permission) }
+      Divider()
+      AboutSection(info: viewModel.info, style: models.appIcon.style) { cards.push(.changelog) }
+    }
+  }
+}

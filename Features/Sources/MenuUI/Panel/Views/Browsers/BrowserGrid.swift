@@ -1,0 +1,15 @@
+import SwiftUI
+
+struct BrowserGrid: View {
+  private static let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 3)
+
+  let items: [BrowserItem]
+
+  var body: some View {
+    LazyVGrid(columns: Self.columns, spacing: 6) {
+      ForEach(items, id: \.identifier) { item in
+        BrowserTile(item: item)
+      }
+    }
+  }
+}

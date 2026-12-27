@@ -1,0 +1,9 @@
+/// What the card below the panel can show.
+enum PanelCard {
+  case changelog
+  case permission
+  case quit
+  case settings
+  case tips
+  case update
+}

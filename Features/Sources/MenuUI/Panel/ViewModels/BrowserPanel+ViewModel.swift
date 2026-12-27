@@ -1,0 +1,89 @@
+import Core
+import Observation
+
+public extension BrowserPanel {
+  /// Decides what the panel and the card below it show.
+  @MainActor
+  @Observable
+  final class ViewModel {
+    let info: AboutInfo
+    let models: PanelModels
+    let cards = PanelCards()
+
+    private let actions: PanelActions
+
+    public init(info: AboutInfo, models: PanelModels, actions: PanelActions) {
+      self.info = info
+      self.models = models
+      self.actions = actions
+    }
+
+    var browserName: String? {
+      models.switcher.defaultBrowser?.name
+    }
+
+    var items: [BrowserItem] {
+      models.switcher.browsers.map { BrowserItem($0, switcher: models.switcher, icons: models.icons) }
+    }
+
+    /// A card the user opened comes first. An update waits behind it.
+    var card: PanelCard? {
+      cards.opened ?? (models.update.isVisible ? .update : nil)
+    }
+
+    var tips: TipsCard.ViewModel {
+      TipsCard.ViewModel(
+        cards: cards,
+        confirmation: models.confirmation,
+        launchAtLogin: models.launchAtLogin,
+        openFocusSettings: actions.openFocusSettings,
+      )
+    }
+
+    /// Opens or closes a card.
+    func toggle(_ card: PanelCard) {
+      models.update.leave()
+      cards.toggle(card)
+    }
+
+    /// Checks for updates, or shows the update that is already going on. Another click puts a result away.
+    func toggleUpdate() {
+      if card == .update {
+        models.update.leave()
+        return
+      }
+
+      cards.close()
+
+      if models.update.phase == .idle {
+        checkForUpdates()
+      }
+      else {
+        models.update.follow()
+      }
+    }
+
+    func checkForUpdates() {
+      models.update.follow()
+      actions.checkForUpdates()
+    }
+
+    func panelClosed() {
+      models.update.leave()
+    }
+
+    /// Quits right away if the user chose not to be asked.
+    func requestQuit() {
+      if models.quitConfirmation.isNeeded {
+        toggle(.quit)
+      }
+      else {
+        quit()
+      }
+    }
+
+    func quit() {
+      actions.quit()
+    }
+  }
+}

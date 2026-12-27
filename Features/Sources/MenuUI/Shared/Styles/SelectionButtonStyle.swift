@@ -1,0 +1,25 @@
+import SwiftUI
+
+/// Highlights the selected choice, and the one under the pointer.
+struct SelectionButtonStyle: ButtonStyle {
+  let isSelected: Bool
+  var cornerRadius: CGFloat = 12
+
+  @State private var isHovered = false
+
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .contentShape(.rect)
+      .background(background(isPressed: configuration.isPressed), in: .rect(cornerRadius: cornerRadius))
+      .onHover { isHovered = $0 }
+      .accessibilityAddTraits(isSelected ? .isSelected : [])
+  }
+
+  private func background(isPressed: Bool) -> Color {
+    if isSelected {
+      return .accentColor.opacity(isPressed ? 0.35 : 0.22)
+    }
+
+    return .primary.opacity(isPressed ? 0.14 : isHovered ? 0.07 : 0)
+  }
+}

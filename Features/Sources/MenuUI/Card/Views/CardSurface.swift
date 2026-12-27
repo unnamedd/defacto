@@ -1,0 +1,18 @@
+import SwiftUI
+
+/// The material behind a card. It fills the card's window, so it grows and shrinks smoothly with it.
+///
+/// The window never has the focus, so the content is told to look active. Otherwise its controls would be grey.
+struct CardSurface<Content: View>: View {
+  let content: Content
+  let sizeChanged: () -> Void
+
+  var body: some View {
+    content
+      .fixedSize()
+      .onGeometryChange(for: CGSize.self, of: \.size) { _ in sizeChanged() }
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+      .background(.regularMaterial)
+      .environment(\.appearsActive, true)
+  }
+}

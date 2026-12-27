@@ -1,0 +1,29 @@
+import SwiftUI
+
+/// The name of the icon under the pointer.
+///
+/// Every name is always in its own place, and only its opacity changes. One text with changing words would move while
+/// it fades, because the names are not equally wide.
+struct FooterHint: View {
+  let item: FooterItem?
+
+  var body: some View {
+    ZStack {
+      ForEach(FooterItem.allCases, id: \.self) { candidate in
+        Text(candidate.title)
+          .opacity(candidate == item ? 1 : 0)
+          .animation(animation(isAppearing: candidate == item), value: item)
+      }
+    }
+    .font(.callout)
+    .foregroundStyle(.secondary)
+    .lineLimit(1)
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+
+  /// The old name leaves first, so that the two are not readable on top of each other.
+  private func animation(isAppearing: Bool) -> Animation {
+    isAppearing ? .easeOut(duration: 0.2).delay(0.08) : .easeOut(duration: 0.12)
+  }
+}

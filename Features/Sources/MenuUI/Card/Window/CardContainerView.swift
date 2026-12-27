@@ -1,0 +1,22 @@
+import AppKit
+
+/// Rounds the corners of a card, and keeps SwiftUI from resizing the card’s window by itself.
+///
+/// SwiftUI does that, without moving smoothly, when its view is the window’s content view. It also animates rounded
+/// corners along with the content, so for a moment they would be square.
+final class CardContainerView: NSView {
+  init(content: NSView) {
+    super.init(frame: .zero)
+    wantsLayer = true
+    layer?.cornerRadius = 16
+    layer?.cornerCurve = .continuous
+    layer?.masksToBounds = true
+    content.autoresizingMask = [.width, .height]
+    addSubview(content)
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) {
+    nil
+  }
+}

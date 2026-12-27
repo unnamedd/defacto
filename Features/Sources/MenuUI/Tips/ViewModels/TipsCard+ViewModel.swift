@@ -1,0 +1,56 @@
+import Core
+
+extension TipsCard {
+  /// Knows which tips the user already follows, and takes them to the right place for the others.
+  @MainActor
+  struct ViewModel {
+    let cards: PanelCards
+
+    private let confirmation: AutomaticConfirmation
+    private let launchAtLogin: LaunchAtLogin
+    private let openFocusSettings: () -> Void
+
+    init(
+      cards: PanelCards,
+      confirmation: AutomaticConfirmation,
+      launchAtLogin: LaunchAtLogin,
+      openFocusSettings: @escaping () -> Void,
+    ) {
+      self.cards = cards
+      self.confirmation = confirmation
+      self.launchAtLogin = launchAtLogin
+      self.openFocusSettings = openFocusSettings
+    }
+
+    func status(of tip: Tip) -> TipStatus {
+      switch tip {
+      case .confirmation: confirmation.isAllowed ? .done : .action("Set Up…", .sliders)
+      case .focus: .action("Open Focus Settings", .openElsewhere)
+      case .icon: .action("Choose Icon", .brush)
+      case .letter: .nothingToDo
+      case .login: launchAtLogin.isEnabled ? .done : .action("Turn On", .power)
+      }
+    }
+
+    func follow(_ tip: Tip) {
+      switch tip {
+      case .confirmation:
+        cards.push(.permission)
+
+      case .focus:
+        // The steps stay on screen while the user follows them.
+        cards.keepOpen()
+        openFocusSettings()
+
+      case .icon:
+        cards.push(.settings)
+
+      case .letter:
+        break
+
+      case .login:
+        launchAtLogin.toggle()
+      }
+    }
+  }
+}

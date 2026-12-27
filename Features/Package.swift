@@ -9,12 +9,15 @@ let package = Package(
   ],
   products: [
     .library(name: "Core", targets: ["Core"]),
+    .library(name: "MenuUI", targets: ["MenuUI"]),
     .library(name: "Focus", targets: ["Focus"]),
   ],
   dependencies: [
   ],
   targets: [
     .target(name: "Core"),
+    .target(name: "MenuUI", dependencies: ["Core"], resources: [.process("Resources")]),
     .target(name: "Focus", dependencies: ["Core"]),
+    .testTarget(name: "MenuUITests", dependencies: ["MenuUI"]),
   ],
 )
