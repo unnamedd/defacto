@@ -4,6 +4,19 @@ What changed in each version of Defacto, newest first. You can read it in the ap
 
 `python3 scripts/changelog write` adds a section from the merged pull requests, to edit as you like. A release on GitHub takes its section as its notes.
 
+## v0.1.1
+
+### Improved
+
+- Follow the steps for System Settings without losing them. They stay on screen, right below the menu bar, until you're done.
+- See only the steps you need when you set up a Focus, in a card of their own.
+- The guide for the automatic confirmation closes by itself once you've given the permission.
+- "You're all set" goes away by itself when there is no update.
+
+### Fixed
+
+- Cards no longer hang below an empty space after the panel closes.
+
 ## v0.1.0
 
 The first version.
