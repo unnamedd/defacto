@@ -1,0 +1,68 @@
+import AppKit
+import Core
+import Focus
+import MenuUI
+import Platform
+import Updates
+
+/// Creates the app's objects and connects them.
+@MainActor
+final class AppServices {
+  let models: PanelModels
+  let panelViewModel: BrowserPanel.ViewModel
+
+  private let focusSwitcher: FocusSwitcher
+  private let updateChecker: SparkleUpdateChecker
+
+  init() {
+    let update = SoftwareUpdate()
+    let permission = AccessibilityDialogPermission()
+    let catalog = WorkspaceBrowserCatalog()
+    let defaultBrowser = WorkspaceDefaultBrowser()
+    let writer = ConfirmingBrowserWriter(writer: defaultBrowser, permission: permission) {
+      let identifier = defaultBrowser.defaultBrowserIdentifier()
+      return catalog.installedBrowsers().first { $0.identifier == identifier }?.name
+    }
+    let switcher = BrowserSwitcher(catalog: catalog, reader: defaultBrowser, writer: writer)
+
+    models = PanelModels(
+      switcher: switcher,
+      icons: WorkspaceIconProvider(),
+      appIcon: AppIcon(store: DefaultsIconStyleStore(), changer: BundleIconChanger()),
+      launchAtLogin: LaunchAtLogin(loginItem: MainAppLoginItem()),
+      confirmation: AutomaticConfirmation(permission: permission),
+      update: update,
+      quitConfirmation: QuitConfirmation(store: DefaultsQuitConfirmationStore()),
+    )
+    focusSwitcher = FocusSwitcher(switcher: switcher, store: DefaultsFocusRuleStore())
+    let updateChecker = SparkleUpdateChecker(update: update)
+    self.updateChecker = updateChecker
+    panelViewModel = BrowserPanel.ViewModel(
+      info: .defacto,
+      models: models,
+      actions: PanelActions(
+        checkForUpdates: updateChecker.checkForUpdates,
+        openFocusSettings: FocusSettings().open,
+        quit: AppServices.quit,
+      ),
+    )
+  }
+
+  private static func quit() {
+    NSApplication.shared.terminate(nil)
+  }
+
+  func start() {
+    FocusIntents.register(switcher: models.switcher, focusSwitcher: focusSwitcher)
+    models.appIcon.restore()
+    updateChecker.start()
+
+    Task {
+      await FocusIntents.catchUp(focusSwitcher)
+    }
+
+    Task {
+      await SystemChanges().observe(models.refresh)
+    }
+  }
+}

@@ -1,0 +1,17 @@
+PRODUCT_NAME = Defacto
+PRODUCT_BUNDLE_IDENTIFIER = com.tholanda.Defacto
+CODE_SIGN_STYLE = Automatic
+ENABLE_HARDENED_RUNTIME = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
+
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES
+
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_FILE = Configs/Info.plist
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
+INFOPLIST_KEY_LSUIElement = YES
+INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026 Thiago Holanda. MIT License.
+
+// The public half of the key that signs updates. Empty means the app does not check for updates.
+SPARKLE_PUBLIC_KEY = Yr/gy9iqDlMCdevcP2d6MIM/ON8z/Dyy0wb62Ll8RfE=

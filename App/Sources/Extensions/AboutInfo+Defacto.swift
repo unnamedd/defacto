@@ -1,0 +1,25 @@
+import Core
+import Foundation
+import MenuUI
+
+extension AboutInfo {
+  static let defacto = AboutInfo(
+    name: "Defacto",
+    version: Bundle.main.text(for: "CFBundleShortVersionString"),
+    build: Bundle.main.text(for: "CFBundleVersion"),
+    systemVersion: ProcessInfo.processInfo.systemVersion,
+    copyright: Bundle.main.text(for: "NSHumanReadableCopyright"),
+    repositoryURL: URL(string: "https://github.com/unnamedd/defacto") ?? Bundle.main.bundleURL,
+    changelog: Changelog(markdown: Bundle.main.contents(of: "CHANGELOG.md")),
+  )
+}
+
+private extension Bundle {
+  func text(for key: String) -> String {
+    object(forInfoDictionaryKey: key) as? String ?? ""
+  }
+
+  func contents(of file: String) -> String {
+    url(forResource: file, withExtension: nil).flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+  }
+}
