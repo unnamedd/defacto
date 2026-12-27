@@ -1,0 +1,28 @@
+import Observation
+
+/// Holds the chosen icon and keeps the app in step with it.
+@MainActor
+@Observable
+public final class AppIcon {
+  public private(set) var style: IconStyle
+
+  private let store: any IconStyleStore
+  private let changer: any AppIconChanger
+
+  public init(store: any IconStyleStore, changer: any AppIconChanger) {
+    self.store = store
+    self.changer = changer
+    style = store.style
+  }
+
+  public func choose(_ style: IconStyle) {
+    self.style = style
+    store.style = style
+    changer.apply(style)
+  }
+
+  /// Installing an update restores the original icon, so this puts the chosen one back.
+  public func restore() {
+    changer.apply(style)
+  }
+}

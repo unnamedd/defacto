@@ -1,0 +1,68 @@
+import Observation
+
+/// Holds the current update step, and passes the user's answers back to whoever reported it.
+@MainActor
+@Observable
+public final class SoftwareUpdate {
+  public private(set) var phase: UpdatePhase = .idle
+
+  /// Whether the user is waiting for the result of a check.
+  private var isFollowed = false
+
+  @ObservationIgnored private var accept: (() -> Void)?
+  @ObservationIgnored private var decline: (() -> Void)?
+
+  public init() {}
+
+  /// Whether there is something to show. A check that the user left goes on quietly.
+  public var isVisible: Bool {
+    switch phase {
+    case .idle: false
+    case .checking: isFollowed
+    default: true
+    }
+  }
+
+  /// The user wants to see what happens.
+  public func follow() {
+    isFollowed = true
+  }
+
+  /// The user looks at something else. A result they have seen goes away, while everything else continues.
+  public func leave() {
+    if phase.isResult {
+      declineStep()
+    }
+
+    isFollowed = false
+  }
+
+  /// Shows a step. `accept` and `decline` run at most once, when the user answers.
+  public func show(_ phase: UpdatePhase, accept: (() -> Void)? = nil, decline: (() -> Void)? = nil) {
+    // “You’re all set” is only an answer for someone who is still waiting for it.
+    self.phase = phase == .upToDate && isFollowed == false ? .idle : phase
+    self.accept = accept
+    self.decline = decline
+  }
+
+  /// Updates the current step without changing how the user can answer it.
+  public func advance(to phase: UpdatePhase) {
+    self.phase = phase
+  }
+
+  public func acceptStep() {
+    answer(with: accept)
+  }
+
+  public func declineStep() {
+    let decline = decline
+    phase = .idle
+    answer(with: decline)
+  }
+
+  private func answer(with action: (() -> Void)?) {
+    accept = nil
+    decline = nil
+    action?()
+  }
+}
