@@ -13,12 +13,14 @@
 		DE70EDBBC9DB64B4F5DC9C99 /* Focus in Frameworks */ = {isa = PBXBuildFile; productRef = D08BCB53A75738F1BA30383C /* Focus */; };
 		E2967852588AC6128D9679BE /* MenuUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2BA92F164913E22F1935D809 /* MenuUI */; };
 		A1C4E0D27B3F4A5E9D10C002 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = A1C4E0D27B3F4A5E9D10C001 /* CHANGELOG.md */; };
+		A1C4E0D27B3F4A5E9D10C004 /* ACKNOWLEDGMENTS.md in Resources */ = {isa = PBXBuildFile; fileRef = A1C4E0D27B3F4A5E9D10C003 /* ACKNOWLEDGMENTS.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		221C6686E35BF7DE0B089D65 /* Defacto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Defacto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C535449C0C241D4BE5BFFE5A /* Features */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Features; path = ../Features; sourceTree = SOURCE_ROOT; };
 		A1C4E0D27B3F4A5E9D10C001 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = CHANGELOG.md; path = ../CHANGELOG.md; sourceTree = SOURCE_ROOT; };
+		A1C4E0D27B3F4A5E9D10C003 /* ACKNOWLEDGMENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = ACKNOWLEDGMENTS.md; path = ../ACKNOWLEDGMENTS.md; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -87,6 +89,7 @@
 			isa = PBXGroup;
 			children = (
 				A1C4E0D27B3F4A5E9D10C001 /* CHANGELOG.md */,
+				A1C4E0D27B3F4A5E9D10C003 /* ACKNOWLEDGMENTS.md */,
 				F05382977A27D6F67DE1716B /* Configs */,
 				CF12F81AF3BA797DF68C65A5 /* Packages */,
 				6C527E37175E1A51EF7817EC /* Resources */,
@@ -174,6 +177,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1C4E0D27B3F4A5E9D10C002 /* CHANGELOG.md in Resources */,
+				A1C4E0D27B3F4A5E9D10C004 /* ACKNOWLEDGMENTS.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

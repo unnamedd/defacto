@@ -85,4 +85,4 @@ Run the tests with `xcrun swift test --package-path Features`.
 
 ## License
 
-Defacto is free and open source (without having to pay 6$ for any other 😉), under the [MIT License](LICENSE).
+Defacto is free and open source (no need to pay $6 for another one 😉), under the [MIT License](LICENSE). [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) has the licenses of the software it includes.
