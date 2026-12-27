@@ -37,11 +37,25 @@ Look in `MenuUI/Card` and `MenuUI/Shared` before you write a new view:
 
 Colors follow the user's accent color. Only a permission that is on is green.
 
+## Translations
+
+Every text is in `App/Resources/Localizable.xcstrings`, for the whole app. Open it in Xcode to improve a translation or to add a language. Names from System Settings, such as **Add Filter**, need the exact words macOS uses in that language.
+
+When you add or change a text in the code, add it to the catalog too, with its translations. Xcode doesn't do that by itself, because the views are in a package. This tells you what is missing:
+
+```sh
+xcodebuild build -workspace Defacto.xcworkspace -scheme Defacto -derivedDataPath .build/app
+python3 scripts/translations.py .build/app
+```
+
+Text that isn't a `LocalizedStringKey` needs `String(localized:)`. The changelog stays in English.
+
 ## Before you open a pull request
 
 ```sh
 swiftformat --lint .
 swiftlint --strict
 xcrun swift test --package-path Features
+python3 -m unittest discover -s scripts
 python3 -m unittest discover -s scripts/changelog
 ```

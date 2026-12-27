@@ -33,7 +33,7 @@ private struct GrowingStub: View {
 
 @MainActor
 struct AttachedCardPresenterTests {
-  private let presenter = AttachedCardPresenter(content: CardStub(), gap: 8)
+  private let presenter = AttachedCardPresenter(content: CardStub(), gap: 8) { .full }
   private let panel = NSWindow(
     contentRect: CGRect(x: 200, y: 400, width: 100, height: 200),
     styleMask: .borderless,
@@ -64,10 +64,12 @@ struct AttachedCardPresenterTests {
     panel.close()
   }
 
-  @Test
-  func `stays centered when its content grows by itself`() async throws {
+  @Test(arguments: [false, true])
+  func `stays centered when its content grows by itself`(reducesMotion: Bool) async throws {
     let size = Size()
-    let presenter = AttachedCardPresenter(content: GrowingStub(size: size), gap: 8)
+    let presenter = AttachedCardPresenter(content: GrowingStub(size: size), gap: 8) {
+      reducesMotion ? .reduced : .full
+    }
     presenter.attach(to: panel)
     presenter.show(GrowingStub(size: size), isPresented: true)
 
@@ -122,6 +124,23 @@ struct AttachedCardPresenterTests {
     try await settle()
     #expect(presenter.window.alphaValue == 1)
     #expect(presenter.window.frame.maxY == panel.frame.minY - 8)
+    panel.close()
+  }
+
+  @Test(arguments: [false, true])
+  func `follows the panel when it moves while the card opens`(reducesMotion: Bool) async throws {
+    let presenter = AttachedCardPresenter(content: CardStub(), gap: 8) { reducesMotion ? .reduced : .full }
+    presenter.attach(to: panel)
+    presenter.show(CardStub(), isPresented: true)
+    try await Task.sleep(for: .milliseconds(50))
+
+    panel.setFrame(CGRect(x: 260, y: 300, width: 100, height: 300), display: false)
+    try await settle()
+
+    #expect(presenter.window.frame.maxY == 292)
+    #expect(presenter.window.frame.midX == panel.frame.midX)
+    #expect(presenter.window.alphaValue == 1)
+    presenter.detach()
     panel.close()
   }
 

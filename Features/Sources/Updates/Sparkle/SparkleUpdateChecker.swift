@@ -41,7 +41,7 @@ public final class SparkleUpdateChecker {
   public func checkForUpdates() {
     guard isRunning
     else {
-      update.show(.failed(message: "This build can’t check for updates."))
+      update.show(.failed(message: String(localized: "This build can’t check for updates.")))
       return
     }
 

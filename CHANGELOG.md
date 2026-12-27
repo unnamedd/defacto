@@ -22,3 +22,4 @@ The first version.
 - Find tips in the app for the things that are easy to miss, such as Focus.
 - Read what changed in each version, right in the app.
 - Send feedback from the settings, with the versions of Defacto and macOS already filled in.
+- Use Defacto in English, Portuguese (Brazil and Portugal), Spanish, French, German or Dutch.

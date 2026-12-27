@@ -22,6 +22,7 @@ Defacto puts that choice in your menu bar. Click it, pick a browser, and every l
 - **A browser for each Focus.** Turn on Work and your work browser takes over. Turn it off and your own browser comes back.
 - **A look you choose.** Pick from three icons, for the app and the menu bar. The original one follows light and dark mode.
 - **No extra clicks, if you like.** Give it permission once, and Defacto answers the macOS confirmation for you.
+- **In your language.** Defacto speaks English, Portuguese (Brazil and Portugal), Spanish, French, German and Dutch.
 - **Nothing to set up.** Defacto finds your browsers by itself, and it doesn't collect any data.
 
 ## Get Defacto

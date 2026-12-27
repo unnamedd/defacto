@@ -17,7 +17,7 @@ public struct BrowserFocusFilter: SetFocusFilterIntent {
   public init() {}
 
   public var displayRepresentation: DisplayRepresentation {
-    DisplayRepresentation(title: "Default Browser", subtitle: "\(during?.name ?? "Not set")")
+    DisplayRepresentation(title: "Default Browser", subtitle: during.map { "\($0.name)" } ?? "Not set")
   }
 
   var rule: FocusRule? {

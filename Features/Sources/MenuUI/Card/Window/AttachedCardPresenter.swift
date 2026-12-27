@@ -10,6 +10,7 @@ final class AttachedCardPresenter<Content: View>: NSObject {
 
   private let changes = [NSWindow.didResizeNotification, NSWindow.didMoveNotification, NSWindow.didBecomeKeyNotification]
   private let gap: CGFloat
+  private let preferredMotion: () -> CardMotion
   private let host: NSHostingController<CardSurface<Content>?>
   private var content: Content
   private weak var parent: NSWindow?
@@ -19,7 +20,8 @@ final class AttachedCardPresenter<Content: View>: NSObject {
   /// Where the card is, or where it is moving to. There is none while the card is closed or closing.
   private var target: CGRect?
 
-  init(content: Content, gap: CGFloat) {
+  init(content: Content, gap: CGFloat, motion: @escaping () -> CardMotion = { .preferred }) {
+    preferredMotion = motion
     self.content = content
     self.gap = gap
     host = NSHostingController(rootView: nil)
@@ -109,23 +111,32 @@ final class AttachedCardPresenter<Content: View>: NSObject {
       return
     }
 
-    let motion = CardMotion.preferred
+    let motion = preferredMotion()
     let isOpening = target == nil
     target = frame
 
     if isOpening, window.isVisible == false {
       window.alphaValue = 0
-      window.setFrame(frame.offsetBy(dx: 0, dy: motion.slide), display: true)
+      place(at: frame.offsetBy(dx: 0, dy: motion.slide))
     }
 
     guard isOpening || (isAnimated && motion.resizes)
     else {
-      window.alphaValue = 1
-      window.setFrame(frame, display: true)
+      place(at: frame)
       return
     }
 
     animate(to: frame, alpha: 1, duration: motion.openingDuration, curve: motion.openingCurve)
+  }
+
+  /// Moves the card at once. An animation that is still running would put it back, so a new one without a duration
+  /// takes its place.
+  private func place(at frame: CGRect) {
+    NSAnimationContext.runAnimationGroup { context in
+      context.duration = 0
+      window.animator().setFrame(frame, display: true)
+    }
+    window.setFrame(frame, display: true)
   }
 
   private func close() {
@@ -134,7 +145,7 @@ final class AttachedCardPresenter<Content: View>: NSObject {
       return
     }
 
-    let motion = CardMotion.preferred
+    let motion = preferredMotion()
     target = nil
 
     animate(
@@ -153,18 +164,22 @@ final class AttachedCardPresenter<Content: View>: NSObject {
   }
 
   private func animate(to frame: CGRect, alpha: CGFloat, duration: TimeInterval, curve: CAMediaTimingFunction) {
-    Task {
-      await NSAnimationContext.runAnimationGroup { context in
-        context.duration = duration
-        context.timingFunction = curve
-        window.animator().setFrame(frame, display: true)
-        window.animator().alphaValue = alpha
+    NSAnimationContext.runAnimationGroup { context in
+      context.duration = duration
+      context.timingFunction = curve
+      window.animator().setFrame(frame, display: true)
+      window.animator().alphaValue = alpha
+    } completionHandler: { [weak self] in
+      MainActor.assumeIsolated {
+        self?.finishClosing()
       }
+    }
+  }
 
-      // It may have been opened again in the meantime.
-      if target == nil {
-        hide()
-      }
+  private func finishClosing() {
+    // It may have been opened again in the meantime.
+    if target == nil {
+      hide()
     }
   }
 
