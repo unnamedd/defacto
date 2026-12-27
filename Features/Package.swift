@@ -9,10 +9,12 @@ let package = Package(
   ],
   products: [
     .library(name: "Core", targets: ["Core"]),
+    .library(name: "Focus", targets: ["Focus"]),
   ],
   dependencies: [
   ],
   targets: [
     .target(name: "Core"),
+    .target(name: "Focus", dependencies: ["Core"]),
   ],
 )
