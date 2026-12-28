@@ -35,7 +35,7 @@ struct PanelFooter: View {
         action: viewModel.toggleUpdate,
       )
 
-      FooterHint(appName: viewModel.info.name, item: hoveredItem)
+      FooterHint(appName: viewModel.info.name, nameAnimator: viewModel.nameAnimator, item: hoveredItem)
         .frame(maxWidth: .infinity)
 
       FooterButton(

@@ -17,6 +17,7 @@ public extension BrowserPanel {
     let info: AboutInfo
     let models: PanelModels
     let cards = PanelCards()
+    let nameAnimator = NameAnimator()
 
     // MARK: - Private Properties
 
@@ -26,6 +27,10 @@ public extension BrowserPanel {
 
     var items: [BrowserItem] {
       models.switcher.browsers.map { BrowserItem($0, switcher: models.switcher, icons: models.icons) }
+    }
+
+    var defaultBrowser: Browser? {
+      models.switcher.defaultBrowser
     }
 
     /// A card the user opened comes first. An update waits behind it.
@@ -83,10 +88,18 @@ public extension BrowserPanel {
     func panelChanged(isVisible: Bool) {
       if isVisible {
         cards.keep()
+        nameAnimator.panelOpened()
       }
       else {
         models.update.leave()
         cards.closeLater()
+        nameAnimator.panelClosed()
+      }
+    }
+
+    func defaultBrowserChanged() {
+      if let name = defaultBrowser?.name {
+        nameAnimator.browserChanged(to: name)
       }
     }
 

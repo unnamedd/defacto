@@ -28,6 +28,7 @@ final class WindowVisibilityCoordinator: NSObject {
 
   // MARK: - Methods
 
+  /// The panel is already open when SwiftUI first creates its views, so that counts as opening too.
   func observe(_ window: NSWindow?) {
     if let previous = self.window {
       NotificationCenter.default.removeObserver(self, name: Self.change, object: previous)
@@ -38,6 +39,10 @@ final class WindowVisibilityCoordinator: NSObject {
 
     if let window {
       NotificationCenter.default.addObserver(self, selector: #selector(visibilityChanged), name: Self.change, object: window)
+    }
+
+    if isVisible {
+      action(true)
     }
   }
 }

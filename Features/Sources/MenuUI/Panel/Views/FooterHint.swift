@@ -13,27 +13,29 @@ import SwiftUI
 /// it fades, because the names are not equally wide.
 struct FooterHint: View {
   let appName: String
+  let nameAnimator: NameAnimator
   let item: FooterItem?
 
   var body: some View {
     ZStack {
-      Text(appName)
+      AnimatedName(name: appName, animator: nameAnimator)
+        .contentShape(.rect.inset(by: -4))
+        .onTapGesture(perform: nameAnimator.nameClicked)
         .fontWeight(.semibold)
         .opacity(item == nil ? 1 : 0)
         .animation(animation(isAppearing: item == nil), value: item)
-        .accessibilityAddTraits(.isHeader)
 
       ForEach(FooterItem.allCases, id: \.self) { candidate in
         Text(candidate.title)
           .opacity(candidate == item ? 1 : 0)
           .animation(animation(isAppearing: candidate == item), value: item)
           .accessibilityHidden(true)
+          .allowsHitTesting(false)
       }
     }
     .font(.callout)
     .foregroundStyle(.secondary)
     .lineLimit(1)
-    .allowsHitTesting(false)
   }
 }
 

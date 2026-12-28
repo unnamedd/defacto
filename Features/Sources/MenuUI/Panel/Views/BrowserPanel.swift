@@ -21,10 +21,15 @@ public struct BrowserPanel: View {
       BrowserCollection(items: viewModel.items)
       Divider()
       PanelFooter(viewModel: viewModel)
+
+      #if DEBUG
+        NameAnimationBar(animator: viewModel.nameAnimator)
+      #endif
     }
     .padding(Self.padding)
     .frame(width: Self.width)
     .onWindowVisibilityChange(perform: viewModel.panelChanged)
+    .onChange(of: viewModel.defaultBrowser, viewModel.defaultBrowserChanged)
     .attachedCard(isPresented: viewModel.card != nil, staysOpen: viewModel.cards.staysOpen) {
       CardContent(card: viewModel.card, viewModel: viewModel)
     }
