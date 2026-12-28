@@ -19,6 +19,7 @@ public struct BrowserPanel: View {
   public var body: some View {
     VStack(spacing: 12) {
       BrowserCollection(items: viewModel.items)
+        .simultaneousGesture(TapGesture().onEnded(viewModel.panelClicked))
       Divider()
       PanelFooter(viewModel: viewModel)
 
@@ -28,6 +29,8 @@ public struct BrowserPanel: View {
     }
     .padding(Self.padding)
     .frame(width: Self.width)
+    .contentShape(.rect)
+    .onTapGesture(perform: viewModel.panelClicked)
     .onWindowVisibilityChange(perform: viewModel.panelChanged)
     .onChange(of: viewModel.defaultBrowser, viewModel.defaultBrowserChanged)
     .attachedCard(isPresented: viewModel.card != nil, staysOpen: viewModel.cards.staysOpen) {

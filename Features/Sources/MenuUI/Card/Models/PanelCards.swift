@@ -63,6 +63,13 @@ final class PanelCards {
     show(nil, previous: nil)
   }
 
+  /// The user is done with the card. The steps for System Settings stay, because they are still needed there.
+  func closeUnlessGuiding() {
+    if staysOpen == false {
+      close()
+    }
+  }
+
   /// The panel closed. Someone who comes back soon finds the card again, and later only the browsers.
   func closeLater() {
     closing?.cancel()
@@ -70,7 +77,7 @@ final class PanelCards {
       try? await Task.sleep(for: memory)
 
       if Task.isCancelled == false {
-        self?.closeForgotten()
+        self?.closeUnlessGuiding()
       }
     }
   }
@@ -84,13 +91,6 @@ final class PanelCards {
 // MARK: - Private Methods
 
 private extension PanelCards {
-  /// The steps for System Settings are still on screen without the panel.
-  func closeForgotten() {
-    if staysOpen == false {
-      close()
-    }
-  }
-
   func show(_ card: PanelCard?, previous: PanelCard?) {
     opened = card
     self.previous = previous

@@ -72,6 +72,12 @@ public extension BrowserPanel {
       cards.toggle(card)
     }
 
+    /// A click next to the card puts it away. An update that is not over still waits for the user.
+    func panelClicked() {
+      models.update.leave()
+      cards.closeUnlessGuiding()
+    }
+
     /// Checks for updates, or shows the update that is already going on. Another click puts a result away.
     func toggleUpdate() {
       if card == .update {

@@ -49,6 +49,13 @@ struct UpdateVisibilityTests {
     #expect(panel.card == nil)
   }
 
+  @Test(arguments: [UpdatePhase.checking, .upToDate, .failed(message: "No connection")])
+  func `a click in the panel puts a check and its result away`(phase: UpdatePhase) {
+    update.show(phase)
+    panel.panelClicked()
+    #expect(panel.card == nil)
+  }
+
   @Test
   func `a second click puts a result away, and a third one checks again`() {
     update.show(.upToDate)
@@ -75,6 +82,7 @@ struct UpdateVisibilityTests {
     update.show(phase)
     panel.toggle(.settings)
     panel.toggle(.settings)
+    panel.panelClicked()
     panel.panelChanged(isVisible: false)
 
     #expect(panel.card == .update)
