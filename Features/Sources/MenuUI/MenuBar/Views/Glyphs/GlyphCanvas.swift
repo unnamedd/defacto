@@ -7,20 +7,28 @@ import SwiftUI
 
 // MARK: - GlyphCanvas
 
-/// Draws a one-colour symbol on an 18 by 18 grid, the size of a menu bar icon.
+/// Draws a one-colour symbol as tall as the other menu bar icons, with a letter over its bottom right corner.
 struct GlyphCanvas: View {
-  static let side: CGFloat = 18
+  static let size = CGSize(width: 20, height: 18)
 
+  let letter: String?
   let draw: (inout GraphicsContext) -> Void
 
   var body: some View {
-    Canvas { context, size in
-      context.scaleBy(x: size.width / Self.side, y: size.height / Self.side)
-      context.drawLayer { draw(&$0) }
+    Canvas { context, _ in
+      context.drawLayer { layer in
+        draw(&layer)
+
+        if let letter {
+          layer.drawLetter(letter, in: Self.size)
+        }
+      }
     }
-    .aspectRatio(1, contentMode: .fit)
+    .frame(width: Self.size.width, height: Self.size.height)
   }
 }
+
+// MARK: - GraphicsContext Extension
 
 extension GraphicsContext {
   /// Removes `path` from what is already drawn.
@@ -38,6 +46,6 @@ extension GraphicsContext {
     path.addEllipse(in: bounds.insetBy(dx: radius * 0.55, dy: 0))
     path.move(to: CGPoint(x: bounds.minX, y: center.y))
     path.addLine(to: CGPoint(x: bounds.maxX, y: center.y))
-    stroke(path, with: .foreground, lineWidth: 1.25)
+    stroke(path, with: .foreground, lineWidth: 1.3)
   }
 }

@@ -8,25 +8,32 @@ import SwiftUI
 // MARK: - DialGlyph
 
 struct DialGlyph: View {
-  private static let center = CGPoint(x: 9, y: 11)
+  private static let center = CGPoint(x: 8.8, y: 11.3)
   private static let selectedAngle = 40.0
 
+  let letter: String?
+
   var body: some View {
-    GlyphCanvas { context in
-      for angle in stride(from: -80.0, through: 80, by: 40) {
-        let radius = angle == Self.selectedAngle ? 1.45 : 0.85
-        context.fill(Self.circle(at: Self.point(angle: angle, distance: 7.3), radius: radius), with: .foreground)
+    GlyphCanvas(letter: letter) { context in
+      for angle in angles {
+        let radius = angle == Self.selectedAngle ? 1.65 : 1
+        context.fill(Self.circle(at: Self.point(angle: angle, distance: 7.8), radius: radius), with: .foreground)
       }
 
-      context.fill(Self.circle(at: Self.center, radius: 4.9), with: .foreground)
+      context.fill(Self.circle(at: Self.center, radius: 5.4), with: .foreground)
       context.cut(Self.notch, lineWidth: 1.5)
     }
   }
 
+  /// The letter takes the place of the last dot.
+  private var angles: [Double] {
+    [-80, -40, 0, 40] + (letter == nil ? [80] : [])
+  }
+
   private static var notch: Path {
     Path { path in
-      path.move(to: point(angle: selectedAngle, distance: 1.6))
-      path.addLine(to: point(angle: selectedAngle, distance: 3.4))
+      path.move(to: point(angle: selectedAngle, distance: 1.8))
+      path.addLine(to: point(angle: selectedAngle, distance: 3.8))
     }
   }
 }
