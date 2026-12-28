@@ -5,8 +5,13 @@
 
 import SwiftUI
 
+// MARK: - ApplicationIcon
+
+/// An app's icon, drawn with exactly as many pixels as it gets on this display.
 struct ApplicationIcon: View {
-  let image: CGImage?
+  @Environment(\.displayScale) private var displayScale
+
+  let image: (_ pixels: Int) -> CGImage?
   let side: CGFloat
 
   var body: some View {
@@ -16,8 +21,13 @@ struct ApplicationIcon: View {
       .frame(width: side, height: side)
       .accessibilityHidden(true)
   }
+}
 
-  private var icon: Image {
-    image.map { Image(decorative: $0, scale: 1) } ?? Image(symbol: .globe)
+// MARK: - Private Methods
+
+private extension ApplicationIcon {
+  var icon: Image {
+    image(Int((side * displayScale).rounded())).map { Image(decorative: $0, scale: displayScale) }
+      ?? Image(symbol: .globe)
   }
 }

@@ -28,7 +28,7 @@ final class SystemMock: BrowserCatalog, DefaultBrowserReader, DefaultBrowserWrit
 
   func setDefaultBrowser(_: Browser) async throws {}
 
-  func icon(for _: Browser) -> CGImage? {
+  func icon(for _: Browser, pixels _: Int) -> CGImage? {
     nil
   }
 

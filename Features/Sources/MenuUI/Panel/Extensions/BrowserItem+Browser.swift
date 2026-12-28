@@ -11,7 +11,7 @@ extension BrowserItem {
     self.init(
       id: browser.id,
       name: browser.name,
-      icon: models.icons.icon(for: browser),
+      icon: { models.icons.icon(for: browser, pixels: $0) },
       isDefault: models.switcher.isDefault(browser),
       select: {
         Task {

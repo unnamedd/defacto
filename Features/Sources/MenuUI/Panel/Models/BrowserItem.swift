@@ -9,7 +9,7 @@ import CoreGraphics
 struct BrowserItem: Identifiable {
   let id: String
   let name: String
-  let icon: CGImage?
+  let icon: (_ pixels: Int) -> CGImage?
   let isDefault: Bool
   let select: () -> Void
   let open: () -> Void

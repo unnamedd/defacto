@@ -8,5 +8,6 @@ import CoreGraphics
 /// Supplies the icon of a browser.
 @MainActor
 public protocol BrowserIconProvider {
-  func icon(for browser: Browser) -> CGImage?
+  /// - Parameter pixels: The width and height on screen, so that the icon is as sharp as it can be.
+  func icon(for browser: Browser, pixels: Int) -> CGImage?
 }

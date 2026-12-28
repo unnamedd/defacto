@@ -22,10 +22,10 @@ public struct WorkspaceIconProvider: BrowserIconProvider {
 
   // MARK: - Methods
 
-  public func icon(for browser: Browser) -> CGImage? {
+  public func icon(for browser: Browser, pixels: Int) -> CGImage? {
     let icon = chosenIcons.icon(forApplicationAt: browser.applicationURL)
       ?? workspace.icon(forFile: browser.applicationURL.path(percentEncoded: false))
 
-    return icon.largestImage
+    return icon.drawn(pixels: pixels)
   }
 }
