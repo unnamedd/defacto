@@ -4,7 +4,6 @@
 //
 
 #if DEBUG
-  import AppKit
   import SwiftUI
 
   // MARK: - NameAnimationBar
@@ -13,7 +12,7 @@
   /// not translated.
   struct NameAnimationBar: View {
     @State private var index = 0
-    @State private var isOptionPressed = false
+    @Environment(\.isOptionPressed) private var isOptionPressed
 
     let animator: NameAnimator
 
@@ -33,8 +32,6 @@
       .animation(.resize, value: isOptionPressed)
       .smoothHeight()
       .clipped()
-      .onModifierKeysChanged(mask: .option) { _, keys in isOptionPressed = keys.contains(.option) }
-      .onWindowVisibilityChange { _ in isOptionPressed = NSEvent.modifierFlags.contains(.option) }
     }
   }
 

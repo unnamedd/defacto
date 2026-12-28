@@ -29,7 +29,7 @@ public extension BrowserPanel {
     var items: [BrowserItem] {
       models.switcher.browsers
         .filter { models.hiddenBrowsers.contains($0) == false || models.switcher.isDefault($0) }
-        .map { BrowserItem($0, models: models) }
+        .map { BrowserItem($0, models: models, selected: panelClicked) }
     }
 
     var hiddenItems: [HiddenBrowserItem] {

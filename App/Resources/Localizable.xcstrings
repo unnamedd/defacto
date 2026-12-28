@@ -172,6 +172,7 @@
       }
     },
     "Ask Before Quitting" : {
+      "comment" : "The switch in Settings, and the checkbox in the question before the app quits. Both are the same setting.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -210,8 +211,7 @@
             "value" : "Perguntar ao encerrar"
           }
         }
-      },
-      "comment" : "The switch in Settings, and the checkbox in the question before the app quits. Both are the same setting."
+      }
     },
     "Back" : {
       "extractionState" : "manual",
@@ -418,47 +418,6 @@
         }
       }
     },
-    "Choose Icon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Symbol auswählen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elegir icono"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisir une icône"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kies symbool"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolher Ícone"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolher ícone"
-          }
-        }
-      }
-    },
     "Choose between three icons. The menu bar follows your choice." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -496,6 +455,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha entre três ícones. A barra de menus acompanha a sua escolha."
+          }
+        }
+      }
+    },
+    "Choose Icon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbol auswählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir icono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir une icône"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies symbool"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher Ícone"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher ícone"
           }
         }
       }
@@ -1037,47 +1037,6 @@
         }
       }
     },
-    "Default Browser" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standardbrowser"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navegador por omisión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navigateur par défaut"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standaardbrowser"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navegador Padrão"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navegador predefinido"
-          }
-        }
-      }
-    },
     "Default browser" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1109,6 +1068,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Navegador padrão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegador predefinido"
+          }
+        }
+      }
+    },
+    "Default Browser" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardbrowser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegador por omisión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navigateur par défaut"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standaardbrowser"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegador Padrão"
           }
         },
         "pt-PT" : {
@@ -1698,6 +1698,88 @@
         }
       }
     },
+    "macOS asks before every switch, also when a Focus makes it. Defacto can answer for you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS fragt vor jedem Wechsel nach, auch wenn ein Fokus ihn auslöst. Defacto kann für dich antworten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS pregunta antes de cada cambio, también cuando lo hace un modo de concentración. Defacto puede responder por ti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS demande confirmation avant chaque changement, même s’il vient d’un mode de concentration. Defacto peut répondre à votre place."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS vraagt het voor elke wissel, ook als die door een focus komt. Defacto kan voor je antwoorden."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pergunta antes de cada troca, mesmo quando ela vem de um Foco. O Defacto pode responder por você."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pergunta antes de cada mudança, mesmo quando vem de um modo de concentração. O Defacto pode responder por si."
+          }
+        }
+      }
+    },
+    "macOS shows five warnings, but it’s one permission, so you can’t pick only some of them. Defacto uses it only to press the button in the default browser dialog. It never reads your messages, photos or passwords." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS zeigt fünf Warnungen, aber es ist eine einzige Berechtigung. Du kannst also nicht nur einige davon auswählen. Defacto nutzt sie nur, um im Dialog zum Standardbrowser auf die Taste zu klicken. Es liest nie deine Nachrichten, Fotos oder Passwörter."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS muestra cinco avisos, pero es un solo permiso, así que no puedes elegir solo algunos. Defacto lo usa únicamente para pulsar el botón del diálogo del navegador por omisión. Nunca lee tus mensajes, fotos ni contraseñas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS affiche cinq avertissements, mais il s’agit d’une seule autorisation : vous ne pouvez pas en choisir une partie. Defacto s’en sert uniquement pour cliquer sur le bouton de la fenêtre du navigateur par défaut. Il ne lit jamais vos messages, vos photos ni vos mots de passe."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS toont vijf waarschuwingen, maar het is één toestemming, dus je kunt er niet een paar uitkiezen. Defacto gebruikt die alleen om op de knop in het venster over de standaardbrowser te klikken. Je berichten, foto’s en wachtwoorden worden nooit gelezen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS mostra cinco avisos, mas é uma única permissão, então não dá para escolher só alguns. O Defacto a usa apenas para clicar no botão da janela do navegador padrão. Ele nunca lê suas mensagens, fotos ou senhas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS mostra cinco avisos, mas é uma única permissão, por isso não é possível escolher só alguns. O Defacto usa‑a apenas para clicar no botão da janela do navegador predefinido. Nunca lê as suas mensagens, fotografias ou palavras‑passe."
+          }
+        }
+      }
+    },
     "Make it yours" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2030,6 +2112,48 @@
         }
       }
     },
+    "Open at Login" : {
+      "comment" : "macOS has this text too. Use the same words.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei der Anmeldung öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir al iniciar sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir avec la session"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open bij inloggen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir no Início da Sessão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ao iniciar sessão"
+          }
+        }
+      }
+    },
     "Open Defacto at login, so that it’s there when a Focus starts." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2278,48 +2402,6 @@
         }
       }
     },
-    "Open at Login" : {
-      "comment" : "macOS has this text too. Use the same words.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei der Anmeldung öffnen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir al iniciar sesión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir avec la session"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open bij inloggen"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir no Início da Sessão"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir ao iniciar sessão"
-          }
-        }
-      }
-    },
     "Outside this Focus" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2527,44 +2609,44 @@
         }
       }
     },
-    "Right-click a browser to open it, show it in the Finder, or hide it. Settings brings hidden ones back." : {
+    "Right-click a browser to open it, show it in the Finder, or hide it. An Option-click hides it right away, and Settings brings it back." : {
       "comment" : "Text of a tip.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klicke mit der rechten Maustaste auf einen Browser, um ihn zu öffnen, im Finder anzuzeigen oder auszublenden. In den Einstellungen holst du ausgeblendete zurück."
+            "value" : "Klicke mit der rechten Maustaste auf einen Browser, um ihn zu öffnen, im Finder anzuzeigen oder auszublenden. Ein Klick bei gedrückter Wahltaste blendet ihn sofort aus, und in den Einstellungen holst du ihn zurück."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haz clic derecho en un navegador para abrirlo, mostrarlo en el Finder u ocultarlo. En Ajustes puedes recuperar los ocultos."
+            "value" : "Haz clic derecho en un navegador para abrirlo, mostrarlo en el Finder u ocultarlo. Con Opción + clic se oculta al instante, y en Ajustes puedes recuperarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faites un clic droit sur un navigateur pour l’ouvrir, l’afficher dans le Finder ou le masquer. Les Réglages permettent de réafficher les navigateurs masqués."
+            "value" : "Faites un clic droit sur un navigateur pour l’ouvrir, l’afficher dans le Finder ou le masquer. Option + clic le masque aussitôt, et les Réglages permettent de le réafficher."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klik met de rechtermuisknop op een browser om hem te openen, in de Finder te tonen of te verbergen. Via Instellingen haal je verborgen browsers terug."
+            "value" : "Klik met de rechtermuisknop op een browser om hem te openen, in de Finder te tonen of te verbergen. Met Option-klik verberg je hem meteen, en via Instellingen haal je hem terug."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clique com o botão direito em um navegador para abri-lo, mostrá-lo no Finder ou ocultá-lo. Os Ajustes trazem os ocultos de volta."
+            "value" : "Clique com o botão direito em um navegador para abri-lo, mostrá-lo no Finder ou ocultá-lo. Option + clique o oculta na hora, e os Ajustes o trazem de volta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clique com o botão direito num navegador para o abrir, mostrar no Finder ou ocultar. As Definições trazem os ocultos de volta."
+            "value" : "Clique com o botão direito num navegador para o abrir, mostrar no Finder ou ocultar. Option + clique oculta-o de imediato, e as Definições trazem-no de volta."
           }
         }
       }
@@ -2651,88 +2733,6 @@
         }
       }
     },
-    "Set Default Browser" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standardbrowser festlegen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Definir navegador por omisión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Définir le navigateur par défaut"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stel standaardbrowser in"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Definir Navegador Padrão"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Definir navegador predefinido"
-          }
-        }
-      }
-    },
-    "Set Up…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einrichten …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configurar…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configurer…"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stel in…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configurar…"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configurar…"
-          }
-        }
-      }
-    },
     "Set as Default" : {
       "comment" : "Menu item: makes the browser the default one. As in macOS.",
       "extractionState" : "manual",
@@ -2775,6 +2775,47 @@
         }
       }
     },
+    "Set Default Browser" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardbrowser festlegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir navegador por omisión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définir le navigateur par défaut"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel standaardbrowser in"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir Navegador Padrão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir navegador predefinido"
+          }
+        }
+      }
+    },
     "Set it to **Always**, not **Ask First**." : {
       "comment" : "The bold words are names in System Settings. Use the same words as macOS.",
       "extractionState" : "manual",
@@ -2813,6 +2854,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Defina como **Sempre**, não como **Perguntar sempre**."
+          }
+        }
+      }
+    },
+    "Set Up…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichten …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurer…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel in…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar…"
           }
         }
       }
@@ -3121,7 +3203,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Código fuente"
+            "value" : "Código Fuente"
           }
         },
         "fr" : {
@@ -3139,13 +3221,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Código-fonte"
+            "value" : "Código Fonte"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Código‑fonte"
+            "value" : "Código Fonte"
           }
         }
       }
@@ -3437,47 +3519,6 @@
         }
       }
     },
-    "Turn On" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einschalten"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activer"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zet aan"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ativar"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ativar"
-          }
-        }
-      }
-    },
     "Turn it on, and enter your password." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3515,6 +3556,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ative‑o e introduza a sua palavra‑passe."
+          }
+        }
+      }
+    },
+    "Turn On" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einschalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet aan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar"
           }
         }
       }
@@ -3966,88 +4048,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Está tudo pronto. Escolha um navegador para experimentar."
-          }
-        }
-      }
-    },
-    "macOS asks before every switch, also when a Focus makes it. Defacto can answer for you." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS fragt vor jedem Wechsel nach, auch wenn ein Fokus ihn auslöst. Defacto kann für dich antworten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS pregunta antes de cada cambio, también cuando lo hace un modo de concentración. Defacto puede responder por ti."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS demande confirmation avant chaque changement, même s’il vient d’un mode de concentration. Defacto peut répondre à votre place."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS vraagt het voor elke wissel, ook als die door een focus komt. Defacto kan voor je antwoorden."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O macOS pergunta antes de cada troca, mesmo quando ela vem de um Foco. O Defacto pode responder por você."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O macOS pergunta antes de cada mudança, mesmo quando vem de um modo de concentração. O Defacto pode responder por si."
-          }
-        }
-      }
-    },
-    "macOS shows five warnings, but it’s one permission, so you can’t pick only some of them. Defacto uses it only to press the button in the default browser dialog. It never reads your messages, photos or passwords." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS zeigt fünf Warnungen, aber es ist eine einzige Berechtigung. Du kannst also nicht nur einige davon auswählen. Defacto nutzt sie nur, um im Dialog zum Standardbrowser auf die Taste zu klicken. Es liest nie deine Nachrichten, Fotos oder Passwörter."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS muestra cinco avisos, pero es un solo permiso, así que no puedes elegir solo algunos. Defacto lo usa únicamente para pulsar el botón del diálogo del navegador por omisión. Nunca lee tus mensajes, fotos ni contraseñas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS affiche cinq avertissements, mais il s’agit d’une seule autorisation : vous ne pouvez pas en choisir une partie. Defacto s’en sert uniquement pour cliquer sur le bouton de la fenêtre du navigateur par défaut. Il ne lit jamais vos messages, vos photos ni vos mots de passe."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS toont vijf waarschuwingen, maar het is één toestemming, dus je kunt er niet een paar uitkiezen. Defacto gebruikt die alleen om op de knop in het venster over de standaardbrowser te klikken. Je berichten, foto’s en wachtwoorden worden nooit gelezen."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O macOS mostra cinco avisos, mas é uma única permissão, então não dá para escolher só alguns. O Defacto a usa apenas para clicar no botão da janela do navegador padrão. Ele nunca lê suas mensagens, fotos ou senhas."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O macOS mostra cinco avisos, mas é uma única permissão, por isso não é possível escolher só alguns. O Defacto usa‑a apenas para clicar no botão da janela do navegador predefinido. Nunca lê as suas mensagens, fotografias ou palavras‑passe."
           }
         }
       }

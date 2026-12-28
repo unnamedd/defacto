@@ -7,7 +7,7 @@ import Core
 
 @MainActor
 extension BrowserItem {
-  init(_ browser: Browser, models: PanelModels) {
+  init(_ browser: Browser, models: PanelModels, selected: @escaping () -> Void) {
     self.init(
       id: browser.id,
       name: browser.name,
@@ -15,6 +15,8 @@ extension BrowserItem {
       isDefault: models.switcher.isDefault(browser),
       isHidden: models.hiddenBrowsers.contains(browser),
       select: {
+        selected()
+
         Task {
           await models.switcher.switchDefault(to: browser)
         }

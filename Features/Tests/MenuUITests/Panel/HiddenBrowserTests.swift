@@ -54,6 +54,40 @@ struct HiddenBrowserTests {
     #expect(viewModel.items.map(\.isHidden) == [false, false, false])
     #expect(store.hiddenIdentifiers.isEmpty)
   }
+
+  @Test
+  func `an Option-click hides a browser, but never the default one`() throws {
+    let store = HiddenBrowsersStoreMock()
+    let viewModel = try BrowserPanel.ViewModel.mock(system: makeSystem(), hiddenStore: store)
+
+    viewModel.items[2].changeVisibility()
+    #expect(store.hiddenIdentifiers.isEmpty)
+
+    viewModel.items[1].changeVisibility()
+    #expect(store.hiddenIdentifiers == ["Firefox"])
+  }
+
+  @Test
+  func `an Option-click brings a hidden default browser back`() throws {
+    let store = HiddenBrowsersStoreMock()
+    store.hiddenIdentifiers = ["Safari"]
+    let viewModel = try BrowserPanel.ViewModel.mock(system: makeSystem(), hiddenStore: store)
+
+    viewModel.items[2].changeVisibility()
+    #expect(store.hiddenIdentifiers.isEmpty)
+  }
+
+  @Test
+  func `choosing a browser closes the card, and hiding one does not`() throws {
+    let viewModel = try BrowserPanel.ViewModel.mock(system: makeSystem())
+    viewModel.cards.open(.settings)
+
+    viewModel.items[0].hide()
+    #expect(viewModel.card == .settings)
+
+    viewModel.items[0].select()
+    #expect(viewModel.card == nil)
+  }
 }
 
 // MARK: - Private Methods
