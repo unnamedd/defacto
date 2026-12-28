@@ -22,6 +22,7 @@ private struct CardStub: View {
 @Observable
 private final class Size {
   var width: CGFloat = 0
+  var height: CGFloat = 40
 }
 
 // MARK: - GrowingStub
@@ -30,7 +31,7 @@ private struct GrowingStub: View {
   let size: Size
 
   var body: some View {
-    Color.red.frame(width: size.width, height: 40)
+    Color.red.frame(width: size.width, height: size.height)
   }
 }
 
@@ -81,9 +82,10 @@ struct AttachedCardPresenterTests {
     presenter.show(GrowingStub(size: size), isPresented: true)
 
     size.width = 300
-    try await settle { presenter.window.frame.width == 300 }
+    size.height = 90
+    try await settle { presenter.window.frame.size == CGSize(width: 300, height: 90) }
 
-    #expect(presenter.window.frame.width == 300)
+    #expect(presenter.window.frame.size == CGSize(width: 300, height: 90))
     #expect(presenter.window.frame.midX == panel.frame.midX)
     #expect(presenter.window.frame.maxY == panel.frame.minY - 8)
     presenter.detach()

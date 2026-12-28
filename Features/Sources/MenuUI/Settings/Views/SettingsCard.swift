@@ -7,6 +7,8 @@ import Core
 import SwiftUI
 
 struct SettingsCard: View {
+  @Environment(\.accessibilityReduceMotion) private var isMotionReduced
+
   let viewModel: BrowserPanel.ViewModel
 
   var body: some View {
@@ -23,5 +25,6 @@ struct SettingsCard: View {
       Divider()
       AboutSection(info: viewModel.info, style: models.appIcon.style) { cards.push(.changelog) }
     }
+    .animation(isMotionReduced ? nil : .resize, value: viewModel.hiddenItems.map(\.id))
   }
 }

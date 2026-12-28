@@ -12,7 +12,8 @@ import SwiftUI
 ///
 /// A card that stays open moves up into the place of that window when it closes, and back below it when it opens.
 ///
-/// The card slides out from under that window, and changes its height smoothly when its content does.
+/// The card slides out from under that window. When its content or that window changes its height step by step, the
+/// card takes every step at once, so that the gap between the two stays the same.
 @MainActor
 final class AttachedCardPresenter<Content: View>: NSObject {
 
@@ -88,16 +89,16 @@ final class AttachedCardPresenter<Content: View>: NSObject {
 
     // A card that closes keeps its content until it is gone.
     if isPresented {
-      host.rootView = CardSurface(content: content, placement: placement) { [weak self] in self?.update(isAnimated: true) }
+      host.rootView = CardSurface(content: content, placement: placement) { [weak self] in self?.update() }
     }
 
-    update(isAnimated: true)
+    update()
   }
 
   // MARK: - Notifications
 
   @objc private func followParent() {
-    update(isAnimated: false)
+    update()
   }
 }
 
@@ -107,7 +108,7 @@ private extension AttachedCardPresenter {
 
   // MARK: - Placement
 
-  func update(isAnimated: Bool) {
+  func update() {
     guard isPresented
     else {
       return close()
@@ -127,7 +128,7 @@ private extension AttachedCardPresenter {
     let changesPlace = window.isVisible && isAlone != placement.isAlone
     placement.isAlone = isAlone
 
-    move(to: isAlone ? frame(replacing: parent) : frame(below: parent), isAnimated: isAnimated || changesPlace)
+    move(to: isAlone ? frame(replacing: parent) : frame(below: parent), isAnimated: changesPlace)
     order(with: parent)
   }
 
@@ -182,7 +183,7 @@ private extension AttachedCardPresenter {
       place(at: frame.offsetBy(dx: 0, dy: motion.slide))
     }
 
-    guard isOpening || (isAnimated && motion.resizes)
+    guard isOpening || (isAnimated && motion.changesPlace)
     else {
       place(at: frame)
       return

@@ -5,12 +5,13 @@
 
 import AppKit
 
-/// How a card moves when it opens, changes its size and closes.
+/// How a card moves when it opens, changes its place and closes.
 @MainActor
 struct CardMotion {
   /// How far the card slides out from under the panel.
   let slide: CGFloat
-  let resizes: Bool
+  /// Whether the card moves to its new place when the panel closes or comes back.
+  let changesPlace: Bool
   let openingDuration: TimeInterval
   let closingDuration: TimeInterval
 

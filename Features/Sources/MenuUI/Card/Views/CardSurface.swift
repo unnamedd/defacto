@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The material behind a card. It fills the card's window, so it grows and shrinks smoothly with it.
+/// The material behind a card. It fills the card's window, which follows the content's height step by step.
 ///
 /// The window never has the focus, so the content is told to look active. Otherwise its controls would be grey.
 struct CardSurface<Content: View>: View {
@@ -15,7 +15,8 @@ struct CardSurface<Content: View>: View {
 
   var body: some View {
     content
-      .fixedSize()
+      .fixedSize(horizontal: true, vertical: false)
+      .smoothHeight()
       .onGeometryChange(for: CGSize.self, of: \.size) { _ in sizeChanged() }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
       .background(.regularMaterial)

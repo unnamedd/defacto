@@ -12,6 +12,7 @@ struct HiddenBrowserList: View {
   var body: some View {
     if items.isEmpty == false {
       Divider()
+        .transition(.dissolve)
 
       VStack(alignment: .leading, spacing: 8) {
         Text("Hidden Browsers")
@@ -21,8 +22,10 @@ struct HiddenBrowserList: View {
 
         ForEach(items) { item in
           HiddenBrowserRow(item: item)
+            .transition(.dissolve)
         }
       }
+      .transition(.dissolve)
     }
   }
 }

@@ -25,7 +25,8 @@ struct BrowserCollection: View {
     }
     else {
       BrowserGrid(items: items)
-        .fixedSize(horizontal: false, vertical: true)
+        .smoothHeight()
+        .clipped()
     }
   }
 }
