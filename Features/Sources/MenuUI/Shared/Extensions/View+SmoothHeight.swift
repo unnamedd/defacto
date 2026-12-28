@@ -6,7 +6,7 @@
 import SwiftUI
 
 extension View {
-  /// Lets the window around this view grow and shrink smoothly with it. Use it only once in a window.
+  /// Lets the window around this view grow and shrink smoothly with it. Never use it inside another one.
   func smoothHeight() -> some View {
     modifier(SmoothHeight())
   }

@@ -21,11 +21,14 @@ public struct BrowserPanel: View {
       BrowserCollection(items: viewModel.items)
         .simultaneousGesture(TapGesture().onEnded(viewModel.panelClicked))
       Divider()
-      PanelFooter(viewModel: viewModel)
 
-      #if DEBUG
-        NameAnimationBar(animator: viewModel.nameAnimator)
-      #endif
+      VStack(spacing: 0) {
+        PanelFooter(viewModel: viewModel)
+
+        #if DEBUG
+          NameAnimationBar(animator: viewModel.nameAnimator)
+        #endif
+      }
     }
     .padding(Self.padding)
     .frame(width: Self.width)
