@@ -29,5 +29,8 @@ struct BrowserTile: View {
     }
     .buttonStyle(SelectionButtonStyle(isSelected: item.isDefault))
     .help(item.name)
+    .contextMenu {
+      BrowserMenu(item: item)
+    }
   }
 }

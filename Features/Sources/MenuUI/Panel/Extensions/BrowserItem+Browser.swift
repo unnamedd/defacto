@@ -7,16 +7,19 @@ import Core
 
 @MainActor
 extension BrowserItem {
-  init(_ browser: Browser, switcher: BrowserSwitcher, icons: any BrowserIconProvider) {
+  init(_ browser: Browser, models: PanelModels) {
     self.init(
       id: browser.id,
       name: browser.name,
-      icon: icons.icon(for: browser),
-      isDefault: switcher.isDefault(browser),
-    ) {
-      Task {
-        await switcher.switchDefault(to: browser)
-      }
-    }
+      icon: models.icons.icon(for: browser),
+      isDefault: models.switcher.isDefault(browser),
+      select: {
+        Task {
+          await models.switcher.switchDefault(to: browser)
+        }
+      },
+      open: { models.launcher.open(browser) },
+      showInFinder: { models.launcher.showInFinder(browser) },
+    )
   }
 }

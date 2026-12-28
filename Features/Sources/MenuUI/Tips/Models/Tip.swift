@@ -9,5 +9,6 @@ enum Tip: CaseIterable {
   case confirmation
   case login
   case letter
+  case menu
   case icon
 }

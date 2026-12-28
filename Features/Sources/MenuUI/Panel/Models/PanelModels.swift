@@ -13,6 +13,7 @@ public struct PanelModels {
 
   public let switcher: BrowserSwitcher
   let icons: any BrowserIconProvider
+  let launcher: any BrowserLauncher
   public let appIcon: AppIcon
   let launchAtLogin: LaunchAtLogin
   let confirmation: AutomaticConfirmation
@@ -24,6 +25,7 @@ public struct PanelModels {
   public init(
     switcher: BrowserSwitcher,
     icons: any BrowserIconProvider,
+    launcher: any BrowserLauncher,
     appIcon: AppIcon,
     launchAtLogin: LaunchAtLogin,
     confirmation: AutomaticConfirmation,
@@ -32,6 +34,7 @@ public struct PanelModels {
   ) {
     self.switcher = switcher
     self.icons = icons
+    self.launcher = launcher
     self.appIcon = appIcon
     self.launchAtLogin = launchAtLogin
     self.confirmation = confirmation

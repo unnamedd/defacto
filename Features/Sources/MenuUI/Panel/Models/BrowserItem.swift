@@ -5,11 +5,13 @@
 
 import CoreGraphics
 
-/// What a browser's button needs to draw itself.
+/// What a browser's button needs to draw itself, and what it can do.
 struct BrowserItem: Identifiable {
   let id: String
   let name: String
   let icon: CGImage?
   let isDefault: Bool
   let select: () -> Void
+  let open: () -> Void
+  let showInFinder: () -> Void
 }

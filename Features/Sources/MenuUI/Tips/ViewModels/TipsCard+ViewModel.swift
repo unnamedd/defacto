@@ -41,7 +41,8 @@ extension TipsCard {
       case .confirmation: confirmation.isAllowed ? .done : .action("Set Up…", .sliders)
       case .focus: .action("Open Focus Settings", .openElsewhere)
       case .icon: .action("Choose Icon", .brush)
-      case .letter: .nothingToDo
+      case .letter,
+           .menu: .nothingToDo
       case .login: launchAtLogin.isEnabled ? .done : .action("Turn On", .power)
       }
     }
@@ -58,7 +59,8 @@ extension TipsCard {
       case .icon:
         cards.push(.settings)
 
-      case .letter:
+      case .letter,
+           .menu:
         break
 
       case .login:

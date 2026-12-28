@@ -7,16 +7,19 @@ import Core
 import CoreGraphics
 
 /// Stands in for everything the panel reads from macOS.
-final class SystemMock: BrowserCatalog, DefaultBrowserReader, DefaultBrowserWriter, BrowserIconProvider,
+final class SystemMock: BrowserCatalog, DefaultBrowserReader, DefaultBrowserWriter, BrowserIconProvider, BrowserLauncher,
   IconStyleStore, AppIconChanger, LoginItem, DialogPermission
 {
   var style = IconStyle.dial
   var isEnabled = false
   var isGranted = false
+  var browsers: [Browser] = []
+  private(set) var openedBrowsers: [Browser] = []
+  private(set) var shownBrowsers: [Browser] = []
   let dialogOwnerPath = ""
 
   func installedBrowsers() -> [Browser] {
-    []
+    browsers
   }
 
   func defaultBrowserIdentifier() -> String? {
@@ -27,6 +30,14 @@ final class SystemMock: BrowserCatalog, DefaultBrowserReader, DefaultBrowserWrit
 
   func icon(for _: Browser) -> CGImage? {
     nil
+  }
+
+  func open(_ browser: Browser) {
+    openedBrowsers.append(browser)
+  }
+
+  func showInFinder(_ browser: Browser) {
+    shownBrowsers.append(browser)
   }
 
   func apply(_: IconStyle) {}

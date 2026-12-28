@@ -10,10 +10,13 @@ enum Symbol: String, CaseIterable {
   case cancel = "xmark"
   case check = "checkmark.circle.fill"
   case checkmark
+  case checkOutline = "checkmark.circle"
+  case click = "cursorarrow.click.2"
   case close = "xmark.circle.fill"
   case copy = "doc.on.doc"
   case download = "arrow.down.circle"
   case downloadFilled = "arrow.down.circle.fill"
+  case folder
   case gear = "gearshape"
   case globe
   case hand = "hand.raised.fill"

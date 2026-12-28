@@ -42,6 +42,7 @@ final class AppServices {
     models = PanelModels(
       switcher: switcher,
       icons: WorkspaceIconProvider(),
+      launcher: WorkspaceBrowserLauncher(),
       appIcon: AppIcon(store: DefaultsIconStyleStore(), changer: BundleIconChanger()),
       launchAtLogin: LaunchAtLogin(loginItem: MainAppLoginItem()),
       confirmation: AutomaticConfirmation(permission: permission),

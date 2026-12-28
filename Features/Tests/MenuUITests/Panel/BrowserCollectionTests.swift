@@ -31,7 +31,7 @@ struct BrowserCollectionTests {
 
 private extension BrowserCollectionTests {
   func height(count: Int, offered: CGFloat) -> CGFloat {
-    let items = (0 ..< count).map { BrowserItem(id: "\($0)", name: "\($0)", icon: nil, isDefault: false) {} }
+    let items = (0 ..< count).map { BrowserItem(id: "\($0)", name: "\($0)", icon: nil, isDefault: false, select: {}, open: {}, showInFinder: {}) }
     let view = BrowserCollection(items: items).frame(width: 282)
     return NSHostingController(rootView: view).sizeThatFits(in: CGSize(width: 282, height: offered)).height
   }

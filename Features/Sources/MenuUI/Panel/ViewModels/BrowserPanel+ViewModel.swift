@@ -26,7 +26,7 @@ public extension BrowserPanel {
     // MARK: - Computed Properties
 
     var items: [BrowserItem] {
-      models.switcher.browsers.map { BrowserItem($0, switcher: models.switcher, icons: models.icons) }
+      models.switcher.browsers.map { BrowserItem($0, models: models) }
     }
 
     var defaultBrowser: Browser? {

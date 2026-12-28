@@ -13,6 +13,7 @@ extension Tip {
     case .icon: "Make it yours"
     case .letter: "Know before you click"
     case .login: "Always ready"
+    case .menu: "More with a right-click"
     }
   }
 
@@ -28,6 +29,8 @@ extension Tip {
       "The letter in the menu bar is the first letter of your default browser."
     case .login:
       "Open Defacto at login, so that it’s there when a Focus starts."
+    case .menu:
+      "Right-click a browser to open it, or to show it in the Finder."
     }
   }
 
@@ -43,7 +46,8 @@ extension Tip {
     case .confirmation,
          .icon,
          .letter,
-         .login:
+         .login,
+         .menu:
       []
     }
   }

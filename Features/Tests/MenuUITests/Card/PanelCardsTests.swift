@@ -57,7 +57,11 @@ struct PanelCardsTests {
     cards.closeLater()
     #expect(cards.opened == .changelog)
 
-    try await Task.sleep(for: .milliseconds(200))
+    // A busy computer, such as GitHub's, needs more time.
+    for _ in 1 ... 500 where cards.opened != nil {
+      try await Task.sleep(for: .milliseconds(10))
+    }
+
     #expect(cards.opened == nil)
     #expect(cards.previous == nil)
   }

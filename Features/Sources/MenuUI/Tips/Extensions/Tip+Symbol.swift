@@ -11,6 +11,7 @@ extension Tip {
     case .icon: .brush
     case .letter: .letter
     case .login: .power
+    case .menu: .click
     }
   }
 }

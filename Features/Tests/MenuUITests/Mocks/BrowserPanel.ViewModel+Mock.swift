@@ -10,13 +10,12 @@ import Testing
 
 extension BrowserPanel.ViewModel {
   static func mock(
+    system: SystemMock = SystemMock(),
     update: SoftwareUpdate = SoftwareUpdate(),
     quitStore: any QuitConfirmationStore = QuitConfirmationStoreMock(),
     actions: PanelActions = PanelActions(checkForUpdates: {}, openFocusSettings: {}, quit: {}),
   ) throws -> BrowserPanel.ViewModel {
-    let system = SystemMock()
-
-    return try BrowserPanel.ViewModel(
+    try BrowserPanel.ViewModel(
       info: AboutInfo(
         name: "",
         version: "",
@@ -29,6 +28,7 @@ extension BrowserPanel.ViewModel {
       models: PanelModels(
         switcher: BrowserSwitcher(catalog: system, reader: system, writer: system),
         icons: system,
+        launcher: system,
         appIcon: AppIcon(store: system, changer: system),
         launchAtLogin: LaunchAtLogin(loginItem: system),
         confirmation: AutomaticConfirmation(permission: system),
