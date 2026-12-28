@@ -10,6 +10,7 @@ struct IconButton: View {
   let title: LocalizedStringKey
   let symbol: Symbol
   var isSelected = false
+  var tint: Color?
   let side: CGFloat
   let action: () -> Void
 
@@ -18,7 +19,7 @@ struct IconButton: View {
       SymbolIcon(symbol: symbol, side: side / 2)
         .frame(width: side, height: side)
     }
-    .buttonStyle(SelectionButtonStyle(isSelected: isSelected, cornerRadius: 8))
+    .buttonStyle(SelectionButtonStyle(isSelected: isSelected, cornerRadius: 8, tint: tint))
     .accessibilityLabel(title)
   }
 }

@@ -7,8 +7,10 @@ import SwiftUI
 
 // MARK: - FooterButton
 
-/// An icon that lights up under the pointer and reports itself, so that the footer can show its name.
+/// An icon that gets its color under the pointer and reports itself, so that the footer can show its name.
 struct FooterButton: View {
+  @Environment(\.colorScheme) private var colorScheme
+
   let item: FooterItem
   var isSelected = false
   var hasNews = false
@@ -16,21 +18,37 @@ struct FooterButton: View {
   let action: () -> Void
 
   var body: some View {
-    IconButton(title: item.title, symbol: item.symbol, isSelected: isSelected, side: 28, action: action)
-      .foregroundStyle(.secondary)
-      .overlay(alignment: .topTrailing) {
-        if hasNews {
-          NewsDot()
-            .allowsHitTesting(false)
-        }
+    IconButton(
+      title: item.title,
+      symbol: item.symbol,
+      isSelected: isSelected,
+      tint: color,
+      side: 28,
+      action: action,
+    )
+    .foregroundStyle(isActive ? AnyShapeStyle(color) : AnyShapeStyle(.secondary))
+    .animation(.easeOut(duration: 0.15), value: isActive)
+    .overlay(alignment: .topTrailing) {
+      if hasNews {
+        NewsDot()
+          .allowsHitTesting(false)
       }
-      .onHover(perform: report)
+    }
+    .onHover(perform: report)
   }
 }
 
 // MARK: - Private Methods
 
 private extension FooterButton {
+  var color: Color {
+    item.color(in: colorScheme)
+  }
+
+  var isActive: Bool {
+    isSelected || hoveredItem == item
+  }
+
   /// The next icon can report before this one is left, so this only clears itself.
   func report(isHovered: Bool) {
     if isHovered {

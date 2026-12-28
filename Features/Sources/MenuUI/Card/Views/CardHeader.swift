@@ -24,7 +24,7 @@ struct CardHeader: View {
   var body: some View {
     HStack(spacing: 2) {
       if let goBack, canGoBack {
-        IconButton(title: "Back", symbol: .back, side: 24, action: goBack)
+        CardHeaderButton(title: "Back", symbol: .back, color: .accentColor, action: goBack)
           .fontWeight(.semibold)
           .padding(.leading, -7)
       }
@@ -35,8 +35,7 @@ struct CardHeader: View {
       Spacer()
 
       if let close {
-        IconButton(title: "Close", symbol: .close, side: 24, action: close)
-          .foregroundStyle(.secondary)
+        CardHeaderButton(title: "Close", symbol: .close, color: .close, action: close)
           .padding(.trailing, -5)
       }
     }
