@@ -18,6 +18,7 @@ struct SelectionButtonStyle: ButtonStyle {
     configuration.label
       .contentShape(.rect)
       .background(background(isPressed: configuration.isPressed), in: .rect(cornerRadius: cornerRadius))
+      .animation(.easeInOut(duration: 0.3), value: isSelected)
       .onHover { isHovered = $0 }
       .accessibilityAddTraits(isSelected ? .isSelected : [])
   }

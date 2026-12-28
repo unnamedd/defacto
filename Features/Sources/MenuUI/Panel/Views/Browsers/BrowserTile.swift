@@ -13,10 +13,7 @@ struct BrowserTile: View {
       VStack(spacing: 6) {
         ApplicationIcon(image: item.icon, side: 52)
           .overlay(alignment: .bottomTrailing) {
-            if item.isDefault {
-              DefaultCheckmark()
-                .font(.title3)
-            }
+            DefaultCheckmark(isShown: item.isDefault)
           }
 
         Text(item.name)
