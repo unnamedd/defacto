@@ -47,6 +47,48 @@
         }
       }
     },
+    "%@ is hidden from the list. You see it because it’s your default browser." : {
+      "comment" : "Tooltip of a hidden browser, which the panel shows while it is the default one. %@ is the browser.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist in der Liste ausgeblendet. Du siehst den Browser, weil er dein Standardbrowser ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está oculto en la lista. Lo ves porque es tu navegador por omisión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est masqué de la liste. Vous le voyez car c’est votre navigateur par défaut."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is verborgen in de lijst. Je ziet deze browser omdat het je standaardbrowser is."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está oculto na lista. Você o vê porque é o seu navegador padrão."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está oculto na lista. Está visível porque é o seu navegador predefinido."
+          }
+        }
+      }
+    },
     "A browser for each Focus" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1365,6 +1407,90 @@
         }
       }
     },
+    "Hidden Browsers" : {
+      "comment" : "Title above the browsers the user hid, in Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgeblendete Browser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegadores ocultos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navigateurs masqués"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verborgen browsers"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegadores Ocultos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegadores ocultos"
+          }
+        }
+      }
+    },
+    "Hide from the List" : {
+      "comment" : "Menu item: removes the browser from the panel. Settings brings it back.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus der Liste ausblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar de la lista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer de la liste"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verberg uit de lijst"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar da Lista"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar da lista"
+          }
+        }
+      }
+    },
     "Icon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2441,44 +2567,44 @@
         }
       }
     },
-    "Right-click a browser to open it, or to show it in the Finder." : {
+    "Right-click a browser to open it, show it in the Finder, or hide it. Settings brings hidden ones back." : {
       "comment" : "Text of a tip.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klicke mit der rechten Maustaste auf einen Browser, um ihn zu öffnen oder im Finder anzuzeigen."
+            "value" : "Klicke mit der rechten Maustaste auf einen Browser, um ihn zu öffnen, im Finder anzuzeigen oder auszublenden. In den Einstellungen holst du ausgeblendete zurück."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haz clic derecho en un navegador para abrirlo o para mostrarlo en el Finder."
+            "value" : "Haz clic derecho en un navegador para abrirlo, mostrarlo en el Finder u ocultarlo. En Ajustes puedes recuperar los ocultos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faites un clic droit sur un navigateur pour l’ouvrir ou pour l’afficher dans le Finder."
+            "value" : "Faites un clic droit sur un navigateur pour l’ouvrir, l’afficher dans le Finder ou le masquer. Les Réglages permettent de réafficher les navigateurs masqués."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klik met de rechtermuisknop op een browser om hem te openen of in de Finder te tonen."
+            "value" : "Klik met de rechtermuisknop op een browser om hem te openen, in de Finder te tonen of te verbergen. Via Instellingen haal je verborgen browsers terug."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clique com o botão direito em um navegador para abri-lo ou para mostrá-lo no Finder."
+            "value" : "Clique com o botão direito em um navegador para abri-lo, mostrá-lo no Finder ou ocultá-lo. Os Ajustes trazem os ocultos de volta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clique com o botão direito num navegador para o abrir ou para o mostrar no Finder."
+            "value" : "Clique com o botão direito num navegador para o abrir, mostrar no Finder ou ocultar. As Definições trazem os ocultos de volta."
           }
         }
       }
@@ -2772,6 +2898,90 @@
         }
       }
     },
+    "Show" : {
+      "comment" : "Button next to a hidden browser: puts it back in the list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar"
+          }
+        }
+      }
+    },
+    "Show %@" : {
+      "comment" : "What VoiceOver reads for the button that puts a hidden browser back in the list. %@ is the browser.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ einblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar %@"
+          }
+        }
+      }
+    },
     "Show in Finder" : {
       "comment" : "Menu item: shows the browser’s app in the Finder. As in macOS.",
       "extractionState" : "manual",
@@ -2810,6 +3020,48 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar no Finder"
+          }
+        }
+      }
+    },
+    "Show in the List" : {
+      "comment" : "Menu item: puts a hidden browser back in the panel for good.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Liste einblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar en la lista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans la liste"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon in de lijst"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar na Lista"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar na lista"
           }
         }
       }

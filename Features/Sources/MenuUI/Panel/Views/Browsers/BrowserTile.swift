@@ -5,6 +5,8 @@
 
 import SwiftUI
 
+// MARK: - BrowserTile
+
 struct BrowserTile: View {
   let item: BrowserItem
 
@@ -16,18 +18,26 @@ struct BrowserTile: View {
             DefaultCheckmark(isShown: item.isDefault)
           }
 
-        Text(item.name)
-          .font(.callout)
-          .lineLimit(1)
+        BrowserName(name: item.name, isHidden: item.isHidden)
       }
       .padding(.horizontal, 4)
       .padding(.vertical, 10)
       .frame(maxWidth: .infinity)
     }
     .buttonStyle(SelectionButtonStyle(isSelected: item.isDefault))
-    .help(item.name)
+    .help(help)
     .contextMenu {
       BrowserMenu(item: item)
     }
+  }
+}
+
+// MARK: - Private Methods
+
+private extension BrowserTile {
+  var help: Text {
+    item.isHidden
+      ? Text("\(item.name) is hidden from the list. You see it because it’s your default browser.")
+      : Text(verbatim: item.name)
   }
 }

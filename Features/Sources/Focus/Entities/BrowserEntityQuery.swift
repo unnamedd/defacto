@@ -6,12 +6,13 @@
 import AppIntents
 import Core
 
-/// Offers the installed browsers in the Focus settings.
+/// Offers the installed browsers in the Focus settings, without the ones the user hid.
 public struct BrowserEntityQuery: EntityQuery {
 
   // MARK: - Private Properties
 
   @Dependency private var switcher: BrowserSwitcher
+  @Dependency private var hiddenBrowsers: HiddenBrowsers
 
   // MARK: - Initializer
 
@@ -19,13 +20,14 @@ public struct BrowserEntityQuery: EntityQuery {
 
   // MARK: - Methods
 
+  /// Also finds hidden browsers, so that a filter that already uses one keeps working.
   @MainActor
   public func entities(for identifiers: [String]) async throws -> [BrowserEntity] {
-    try await suggestedEntities().filter { identifiers.contains($0.id) }
+    switcher.browsers.filter { identifiers.contains($0.id) }.map { BrowserEntity($0) }
   }
 
   @MainActor
   public func suggestedEntities() async throws -> [BrowserEntity] {
-    switcher.browsers.map { BrowserEntity($0) }
+    switcher.browsers.filter { hiddenBrowsers.contains($0) == false }.map { BrowserEntity($0) }
   }
 }

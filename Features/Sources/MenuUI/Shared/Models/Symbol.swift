@@ -20,6 +20,8 @@ enum Symbol: String, CaseIterable {
   case gear = "gearshape"
   case globe
   case hand = "hand.raised.fill"
+  case hide = "eye.slash"
+  case hideFilled = "eye.slash.fill"
   case letter = "character.square.fill"
   case lightbulb
   case moon = "moon.fill"
@@ -29,6 +31,7 @@ enum Symbol: String, CaseIterable {
   case retry = "arrow.clockwise"
   case seal = "checkmark.seal.fill"
   case search = "magnifyingglass"
+  case show = "eye"
   case sliders = "slider.horizontal.3"
   case sparkles
   case tap = "hand.tap.fill"

@@ -41,6 +41,7 @@ final class AppServices {
 
     models = PanelModels(
       switcher: switcher,
+      hiddenBrowsers: HiddenBrowsers(store: DefaultsHiddenBrowsersStore()),
       icons: WorkspaceIconProvider(),
       launcher: WorkspaceBrowserLauncher(),
       appIcon: AppIcon(store: DefaultsIconStyleStore(), changer: BundleIconChanger()),
@@ -68,7 +69,11 @@ final class AppServices {
   // MARK: - Methods
 
   func start() {
-    FocusIntents.register(switcher: models.switcher, focusSwitcher: focusSwitcher)
+    FocusIntents.register(
+      switcher: models.switcher,
+      hiddenBrowsers: models.hiddenBrowsers,
+      focusSwitcher: focusSwitcher,
+    )
     models.appIcon.restore()
     updateChecker.start()
 

@@ -13,6 +13,7 @@ extension BrowserItem {
       name: browser.name,
       icon: { models.icons.icon(for: browser, pixels: $0) },
       isDefault: models.switcher.isDefault(browser),
+      isHidden: models.hiddenBrowsers.contains(browser),
       select: {
         Task {
           await models.switcher.switchDefault(to: browser)
@@ -20,6 +21,8 @@ extension BrowserItem {
       },
       open: { models.launcher.open(browser) },
       showInFinder: { models.launcher.showInFinder(browser) },
+      hide: { models.hiddenBrowsers.hide(browser) },
+      show: { models.hiddenBrowsers.show(browser) },
     )
   }
 }

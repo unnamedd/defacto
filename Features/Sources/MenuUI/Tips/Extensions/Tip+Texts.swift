@@ -30,7 +30,7 @@ extension Tip {
     case .login:
       "Open Defacto at login, so that it’s there when a Focus starts."
     case .menu:
-      "Right-click a browser to open it, or to show it in the Finder."
+      "Right-click a browser to open it, show it in the Finder, or hide it. Settings brings hidden ones back."
     }
   }
 

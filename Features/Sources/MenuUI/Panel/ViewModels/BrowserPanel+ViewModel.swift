@@ -25,8 +25,17 @@ public extension BrowserPanel {
 
     // MARK: - Computed Properties
 
+    /// A hidden browser is there while it is the default one, so that the panel always shows where links open.
     var items: [BrowserItem] {
-      models.switcher.browsers.map { BrowserItem($0, models: models) }
+      models.switcher.browsers
+        .filter { models.hiddenBrowsers.contains($0) == false || models.switcher.isDefault($0) }
+        .map { BrowserItem($0, models: models) }
+    }
+
+    var hiddenItems: [HiddenBrowserItem] {
+      models.switcher.browsers
+        .filter(models.hiddenBrowsers.contains)
+        .map { HiddenBrowserItem($0, models: models) }
     }
 
     var defaultBrowser: Browser? {

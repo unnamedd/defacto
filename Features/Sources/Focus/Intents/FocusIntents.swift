@@ -9,8 +9,9 @@ import Core
 /// Connects this module's intents to the app's objects.
 public struct FocusIntents: AppIntentsPackage {
   @MainActor
-  public static func register(switcher: BrowserSwitcher, focusSwitcher: FocusSwitcher) {
+  public static func register(switcher: BrowserSwitcher, hiddenBrowsers: HiddenBrowsers, focusSwitcher: FocusSwitcher) {
     AppDependencyManager.shared.add(dependency: switcher)
+    AppDependencyManager.shared.add(dependency: hiddenBrowsers)
     AppDependencyManager.shared.add(dependency: focusSwitcher)
   }
 

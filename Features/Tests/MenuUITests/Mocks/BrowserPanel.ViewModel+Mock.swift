@@ -12,6 +12,7 @@ extension BrowserPanel.ViewModel {
   static func mock(
     system: SystemMock = SystemMock(),
     update: SoftwareUpdate = SoftwareUpdate(),
+    hiddenStore: any HiddenBrowsersStore = HiddenBrowsersStoreMock(),
     quitStore: any QuitConfirmationStore = QuitConfirmationStoreMock(),
     actions: PanelActions = PanelActions(checkForUpdates: {}, openFocusSettings: {}, quit: {}),
   ) throws -> BrowserPanel.ViewModel {
@@ -27,6 +28,7 @@ extension BrowserPanel.ViewModel {
       ),
       models: PanelModels(
         switcher: BrowserSwitcher(catalog: system, reader: system, writer: system),
+        hiddenBrowsers: HiddenBrowsers(store: hiddenStore),
         icons: system,
         launcher: system,
         appIcon: AppIcon(store: system, changer: system),

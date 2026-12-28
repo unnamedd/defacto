@@ -18,6 +18,14 @@ struct BrowserMenu: View {
       Divider()
 
       Button("Show in Finder", symbol: .folder, action: item.showInFinder)
+
+      if item.isHidden {
+        Button("Show in the List", symbol: .show, action: item.show)
+      }
+      else {
+        Button("Hide from the List", symbol: .hide, action: item.hide)
+          .disabled(item.isDefault)
+      }
     }
     .labelStyle(.titleAndIcon)
   }

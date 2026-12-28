@@ -19,6 +19,7 @@ struct SettingsCard: View {
       LaunchAtLoginToggle(launchAtLogin: models.launchAtLogin)
       QuitConfirmationToggle(confirmation: models.quitConfirmation)
       ConfirmationRow(confirmation: models.confirmation) { cards.push(.permission) }
+      HiddenBrowserList(items: viewModel.hiddenItems)
       Divider()
       AboutSection(info: viewModel.info, style: models.appIcon.style) { cards.push(.changelog) }
     }

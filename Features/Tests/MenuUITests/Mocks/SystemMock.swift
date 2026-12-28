@@ -14,6 +14,7 @@ final class SystemMock: BrowserCatalog, DefaultBrowserReader, DefaultBrowserWrit
   var isEnabled = false
   var isGranted = false
   var browsers: [Browser] = []
+  var defaultIdentifier: String?
   private(set) var openedBrowsers: [Browser] = []
   private(set) var shownBrowsers: [Browser] = []
   let dialogOwnerPath = ""
@@ -23,10 +24,12 @@ final class SystemMock: BrowserCatalog, DefaultBrowserReader, DefaultBrowserWrit
   }
 
   func defaultBrowserIdentifier() -> String? {
-    nil
+    defaultIdentifier
   }
 
-  func setDefaultBrowser(_: Browser) async throws {}
+  func setDefaultBrowser(_ browser: Browser) async throws {
+    defaultIdentifier = browser.id
+  }
 
   func icon(for _: Browser, pixels _: Int) -> CGImage? {
     nil
