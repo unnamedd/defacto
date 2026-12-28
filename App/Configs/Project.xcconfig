@@ -9,3 +9,6 @@ MACOSX_DEPLOYMENT_TARGET = 27.0
 SWIFT_VERSION = 6.0
 ALWAYS_SEARCH_USER_PATHS = NO
 ENABLE_USER_SCRIPT_SANDBOXING = YES
+
+// Sparkle is already signed, so Xcode could not strip it while copying, and warned about it.
+COPY_PHASE_STRIP = NO
