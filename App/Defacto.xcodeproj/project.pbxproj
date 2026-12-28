@@ -17,7 +17,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		221C6686E35BF7DE0B089D65 /* Defacto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Defacto.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		221C6686E35BF7DE0B089D65 /* Defacto Debug.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Defacto Debug.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1C4E0D27B3F4A5E9D10C001 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = CHANGELOG.md; path = ../CHANGELOG.md; sourceTree = SOURCE_ROOT; };
 		A1C4E0D27B3F4A5E9D10C003 /* ACKNOWLEDGMENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = ACKNOWLEDGMENTS.md; path = ../ACKNOWLEDGMENTS.md; sourceTree = SOURCE_ROOT; };
 		C535449C0C241D4BE5BFFE5A /* Features */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Features; path = ../Features; sourceTree = SOURCE_ROOT; };
@@ -60,7 +60,7 @@
 		847B599685004B2C868F1529 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				221C6686E35BF7DE0B089D65 /* Defacto.app */,
+				221C6686E35BF7DE0B089D65 /* Defacto Debug.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -114,7 +114,7 @@
 				8FF3EF4F56077922482CB308 /* Updates */,
 			);
 			productName = Defacto;
-			productReference = 221C6686E35BF7DE0B089D65 /* Defacto.app */;
+			productReference = 221C6686E35BF7DE0B089D65 /* Defacto Debug.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

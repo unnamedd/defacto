@@ -19,4 +19,11 @@ struct MenuBarIconTests {
     #expect(image.isTemplate)
     #expect(image.accessibilityDescription == "Safari")
   }
+
+  @Test
+  func `keeps its own color when it has one`() {
+    let icon = MenuBarIcon(style: .dial, letter: "S")
+
+    #expect(NSImage(menuBarIcon: icon, tint: .purple, description: "Safari").isTemplate == false)
+  }
 }

@@ -8,11 +8,11 @@ import SwiftUI
 
 @MainActor
 extension NSImage {
-  /// Draws a view as a menu bar icon, which macOS colors to match the menu bar.
+  /// Draws a view as a menu bar icon. Without a tint, macOS colors it to match the menu bar.
   ///
   /// It is drawn once for normal and once for Retina displays, so that it is sharp on both.
-  convenience init(menuBarIcon view: some View, description: String) {
-    let renderer = ImageRenderer(content: view)
+  convenience init(menuBarIcon view: some View, tint: Color? = nil, description: String) {
+    let renderer = ImageRenderer(content: view.foregroundStyle(tint ?? .black))
     let representations = [1.0, 2.0].compactMap { scale -> NSImageRep? in
       renderer.scale = scale
 
@@ -25,7 +25,7 @@ extension NSImage {
 
     self.init(size: representations.first?.size ?? .zero)
     addRepresentations(representations)
-    isTemplate = true
+    isTemplate = tint == nil
     accessibilityDescription = description
   }
 }

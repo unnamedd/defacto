@@ -8,6 +8,13 @@ import SwiftUI
 
 @main
 struct DefactoApp: App {
+  #if DEBUG
+    /// Tells Defacto Debug from the released app when both are in the menu bar.
+    private static let menuBarTint: Color? = .orange.opacity(0.7)
+  #else
+    private static let menuBarTint: Color? = nil
+  #endif
+
   private let services: AppServices
 
   init() {
@@ -19,7 +26,11 @@ struct DefactoApp: App {
     MenuBarExtra {
       BrowserPanel(viewModel: services.panelViewModel)
     } label: {
-      MenuBarLabel(switcher: services.models.switcher, appIcon: services.models.appIcon)
+      MenuBarLabel(
+        switcher: services.models.switcher,
+        appIcon: services.models.appIcon,
+        tint: Self.menuBarTint,
+      )
     }
     .menuBarExtraStyle(.window)
   }

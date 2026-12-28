@@ -1,1 +1,8 @@
 DEVELOPMENT_TEAM = YOUR_TEAM_ID
+
+// Remove the slashes to build Defacto Debug into a folder of its own in /Applications. System Settings can't find it in
+// Xcode's own folder, so you need this to test the permission. Xcode's Clean deletes that whole folder, so DSTROOT must
+// never be /Applications itself.
+// DEPLOYMENT_LOCATION[config=Debug] = YES
+// DSTROOT[config=Debug] = /Applications/Defacto Debug
+// INSTALL_PATH[config=Debug] = /

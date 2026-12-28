@@ -2,6 +2,12 @@
 
 Thank you for helping! [README.md](README.md) explains how to build the app and what each module does.
 
+## The debug version
+
+Debug builds are an app of their own: **Defacto Debug**, with a badge on each of its app icons and an orange icon in the menu bar. It has its own settings, permission and Focus filter, so it can run next to the Defacto you use every day. It never checks for updates.
+
+Both apps change the same default browser. If you test a Focus, set up the filter of only one of them.
+
 ## Pull request titles
 
 The title of a pull request becomes a line in [CHANGELOG.md](CHANGELOG.md), which people also read in the app. Write it for them, and start it with a type:

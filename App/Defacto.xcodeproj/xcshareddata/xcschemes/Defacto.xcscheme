@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "90DA2148203B8127D1BC6123"
-               BuildableName = "Defacto.app"
+               BuildableName = "Defacto Debug.app"
                BlueprintName = "Defacto"
                ReferencedContainer = "container:Defacto.xcodeproj">
             </BuildableReference>
@@ -32,7 +32,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "90DA2148203B8127D1BC6123"
-            BuildableName = "Defacto.app"
+            BuildableName = "Defacto Debug.app"
             BlueprintName = "Defacto"
             ReferencedContainer = "container:Defacto.xcodeproj">
          </BuildableReference>
@@ -88,7 +88,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "90DA2148203B8127D1BC6123"
-            BuildableName = "Defacto.app"
+            BuildableName = "Defacto Debug.app"
             BlueprintName = "Defacto"
             ReferencedContainer = "container:Defacto.xcodeproj">
          </BuildableReference>
@@ -105,7 +105,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "90DA2148203B8127D1BC6123"
-            BuildableName = "Defacto.app"
+            BuildableName = "Defacto Debug.app"
             BlueprintName = "Defacto"
             ReferencedContainer = "container:Defacto.xcodeproj">
          </BuildableReference>

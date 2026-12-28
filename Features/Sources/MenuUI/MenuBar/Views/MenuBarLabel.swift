@@ -10,14 +10,17 @@ import SwiftUI
 public struct MenuBarLabel: View {
   private let switcher: BrowserSwitcher
   private let appIcon: AppIcon
+  private let tint: Color?
 
-  public init(switcher: BrowserSwitcher, appIcon: AppIcon) {
+  /// Without a tint, macOS colors the icon to match the menu bar.
+  public init(switcher: BrowserSwitcher, appIcon: AppIcon, tint: Color? = nil) {
     self.switcher = switcher
     self.appIcon = appIcon
+    self.tint = tint
   }
 
   public var body: some View {
-    Image(nsImage: NSImage(menuBarIcon: icon, description: description))
+    Image(nsImage: NSImage(menuBarIcon: icon, tint: tint, description: description))
   }
 
   private var icon: MenuBarIcon {

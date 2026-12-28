@@ -1,6 +1,7 @@
 PRODUCT_NAME = Defacto
 PRODUCT_BUNDLE_IDENTIFIER = com.tholanda.Defacto
 CODE_SIGN_STYLE = Automatic
+PRODUCT_MODULE_NAME = Defacto
 ENABLE_HARDENED_RUNTIME = YES
 LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
 
@@ -15,3 +16,13 @@ INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026 Thiago Holanda. MIT L
 
 // The public half of the key that signs updates. Empty means the app does not check for updates.
 SPARKLE_PUBLIC_KEY = Yr/gy9iqDlMCdevcP2d6MIM/ON8z/Dyy0wb62Ll8RfE=
+
+// Debug builds are an app of their own, "Defacto Debug", with their own settings, permission and Focus filter.
+// They can run next to the released app, and never update themselves into it.
+PRODUCT_NAME[config=Debug] = Defacto Debug
+PRODUCT_BUNDLE_IDENTIFIER[config=Debug] = com.tholanda.Defacto.debug
+SPARKLE_PUBLIC_KEY[config=Debug] =
+
+// Each icon has a second version with a badge, of the same name, in Resources/Debug.
+EXCLUDED_SOURCE_FILE_NAMES[config=Debug] = Resources/*.icon
+EXCLUDED_SOURCE_FILE_NAMES[config=Release] = Debug/*.icon
