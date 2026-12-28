@@ -27,7 +27,7 @@ public struct BrowserPanel: View {
     }
     .padding(Self.padding)
     .frame(width: Self.width)
-    .onWindowClose(perform: viewModel.panelClosed)
+    .onWindowVisibilityChange(perform: viewModel.panelChanged)
     .attachedCard(isPresented: viewModel.card != nil, staysOpen: viewModel.cards.staysOpen) {
       CardContent(card: viewModel.card, viewModel: viewModel)
     }

@@ -8,7 +8,7 @@ import Testing
 
 @MainActor
 struct PanelCardsTests {
-  private let cards = PanelCards()
+  private let cards = PanelCards(memory: .milliseconds(20))
 
   @Test
   func `the same button opens and closes a card`() {
@@ -48,5 +48,37 @@ struct PanelCardsTests {
 
     #expect(cards.opened == nil)
     #expect(cards.previous == nil)
+  }
+
+  @Test
+  func `a card closes a while after the panel`() async throws {
+    cards.open(.settings)
+    cards.push(.changelog)
+    cards.closeLater()
+    #expect(cards.opened == .changelog)
+
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(cards.opened == nil)
+    #expect(cards.previous == nil)
+  }
+
+  @Test
+  func `a card stays when the panel opens again in time`() async throws {
+    cards.open(.settings)
+    cards.closeLater()
+    cards.keep()
+
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(cards.opened == .settings)
+  }
+
+  @Test
+  func `the steps for System Settings stay without the panel`() async throws {
+    cards.open(.permission)
+    cards.keepOpen()
+    cards.closeLater()
+
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(cards.opened == .permission)
   }
 }

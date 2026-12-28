@@ -11,11 +11,27 @@ import Observation
 @MainActor
 @Observable
 final class PanelCards {
+
+  // MARK: - Properties
+
   private(set) var opened: PanelCard?
   private(set) var previous: PanelCard?
 
   /// Whether the card stays on screen when the panel closes, because it guides the user through System Settings.
   private(set) var staysOpen = false
+
+  // MARK: - Private Properties
+
+  @ObservationIgnored private var closing: Task<Void, Never>?
+  private let memory: Duration
+
+  // MARK: - Initializer
+
+  init(memory: Duration = .cardMemory) {
+    self.memory = memory
+  }
+
+  // MARK: - Methods
 
   func open(_ card: PanelCard) {
     show(card, previous: nil)
@@ -46,11 +62,35 @@ final class PanelCards {
   func close() {
     show(nil, previous: nil)
   }
+
+  /// The panel closed. Someone who comes back soon finds the card again, and later only the browsers.
+  func closeLater() {
+    closing?.cancel()
+    closing = Task { [weak self, memory] in
+      try? await Task.sleep(for: memory)
+
+      if Task.isCancelled == false {
+        self?.closeForgotten()
+      }
+    }
+  }
+
+  /// The panel is open again, so its card stays.
+  func keep() {
+    closing?.cancel()
+  }
 }
 
 // MARK: - Private Methods
 
 private extension PanelCards {
+  /// The steps for System Settings are still on screen without the panel.
+  func closeForgotten() {
+    if staysOpen == false {
+      close()
+    }
+  }
+
   func show(_ card: PanelCard?, previous: PanelCard?) {
     opened = card
     self.previous = previous

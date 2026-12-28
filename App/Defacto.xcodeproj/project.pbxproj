@@ -10,44 +10,32 @@
 		01F6A7B03C34D28AFE26D6ED /* Platform in Frameworks */ = {isa = PBXBuildFile; productRef = 14DBCB64D6EACD7DECEAB0BD /* Platform */; };
 		27D0381AE868E3F4782170B0 /* Updates in Frameworks */ = {isa = PBXBuildFile; productRef = 8FF3EF4F56077922482CB308 /* Updates */; };
 		2FE019511F9003D65E901EE4 /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = D34B09DD69D2AB9E348F2127 /* Core */; };
-		DE70EDBBC9DB64B4F5DC9C99 /* Focus in Frameworks */ = {isa = PBXBuildFile; productRef = D08BCB53A75738F1BA30383C /* Focus */; };
-		E2967852588AC6128D9679BE /* MenuUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2BA92F164913E22F1935D809 /* MenuUI */; };
 		A1C4E0D27B3F4A5E9D10C002 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = A1C4E0D27B3F4A5E9D10C001 /* CHANGELOG.md */; };
 		A1C4E0D27B3F4A5E9D10C004 /* ACKNOWLEDGMENTS.md in Resources */ = {isa = PBXBuildFile; fileRef = A1C4E0D27B3F4A5E9D10C003 /* ACKNOWLEDGMENTS.md */; };
+		DE70EDBBC9DB64B4F5DC9C99 /* Focus in Frameworks */ = {isa = PBXBuildFile; productRef = D08BCB53A75738F1BA30383C /* Focus */; };
+		E2967852588AC6128D9679BE /* MenuUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2BA92F164913E22F1935D809 /* MenuUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		221C6686E35BF7DE0B089D65 /* Defacto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Defacto.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C535449C0C241D4BE5BFFE5A /* Features */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Features; path = ../Features; sourceTree = SOURCE_ROOT; };
 		A1C4E0D27B3F4A5E9D10C001 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = CHANGELOG.md; path = ../CHANGELOG.md; sourceTree = SOURCE_ROOT; };
 		A1C4E0D27B3F4A5E9D10C003 /* ACKNOWLEDGMENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = ACKNOWLEDGMENTS.md; path = ../ACKNOWLEDGMENTS.md; sourceTree = SOURCE_ROOT; };
+		C535449C0C241D4BE5BFFE5A /* Features */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Features; path = ../Features; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		6C527E37175E1A51EF7817EC /* Resources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = Resources;
 			sourceTree = "<group>";
 		};
 		F05382977A27D6F67DE1716B /* Configs */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = Configs;
 			sourceTree = "<group>";
 		};
 		F9821293526DF2CF91240F21 /* Sources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = Sources;
 			sourceTree = "<group>";
 		};
@@ -136,7 +124,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1600;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					90DA2148203B8127D1BC6123 = {
 						ProvisioningStyle = Automatic;
@@ -197,16 +185,20 @@
 		2224E85176F7FAFB956CC5B0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = F05382977A27D6F67DE1716B /* Configs */;
-			baseConfigurationReferenceRelativePath = "Defacto.xcconfig";
+			baseConfigurationReferenceRelativePath = Defacto.xcconfig;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				DEAD_CODE_STRIPPING = YES;
 			};
 			name = Debug;
 		};
 		2E9FBEA63922904E0AFAFC0E /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = F05382977A27D6F67DE1716B /* Configs */;
-			baseConfigurationReferenceRelativePath = "Defacto.xcconfig";
+			baseConfigurationReferenceRelativePath = Defacto.xcconfig;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				DEAD_CODE_STRIPPING = YES;
 			};
 			name = Release;
 		};
@@ -215,6 +207,35 @@
 			baseConfigurationReferenceAnchor = F05382977A27D6F67DE1716B /* Configs */;
 			baseConfigurationReferenceRelativePath = "Project-Release.xcconfig";
 			buildSettings = {
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 			};
 			name = Release;
 		};
@@ -223,6 +244,35 @@
 			baseConfigurationReferenceAnchor = F05382977A27D6F67DE1716B /* Configs */;
 			baseConfigurationReferenceRelativePath = "Project-Debug.xcconfig";
 			buildSettings = {
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 			};
 			name = Debug;
 		};

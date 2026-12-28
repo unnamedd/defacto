@@ -84,8 +84,14 @@ public extension BrowserPanel {
       actions.checkForUpdates()
     }
 
-    func panelClosed() {
-      models.update.leave()
+    func panelChanged(isVisible: Bool) {
+      if isVisible {
+        cards.keep()
+      }
+      else {
+        models.update.leave()
+        cards.closeLater()
+      }
     }
 
     /// Quits right away if the user chose not to be asked.

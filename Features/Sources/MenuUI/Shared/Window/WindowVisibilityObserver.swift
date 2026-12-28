@@ -6,13 +6,13 @@
 import AppKit
 import SwiftUI
 
-/// Notices when the window that a view is in closes. SwiftUI keeps the menu bar panel’s views alive, so `onDisappear`
-/// is not reliable there.
-struct WindowCloseObserver: NSViewRepresentable {
-  let action: () -> Void
+/// Notices when the window that a view is in opens and closes. SwiftUI keeps the menu bar panel’s views alive, so
+/// `onAppear` and `onDisappear` are not reliable there.
+struct WindowVisibilityObserver: NSViewRepresentable {
+  let action: (Bool) -> Void
 
-  func makeCoordinator() -> WindowCloseCoordinator {
-    WindowCloseCoordinator(action: action)
+  func makeCoordinator() -> WindowVisibilityCoordinator {
+    WindowVisibilityCoordinator(action: action)
   }
 
   func makeNSView(context: Context) -> WindowObservingView {

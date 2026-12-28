@@ -45,7 +45,7 @@ struct UpdateVisibilityTests {
   @Test
   func `a result goes away when the panel closes`() {
     update.show(.failed(message: "No connection"))
-    panel.panelClosed()
+    panel.panelChanged(isVisible: false)
     #expect(panel.card == nil)
   }
 
@@ -62,7 +62,7 @@ struct UpdateVisibilityTests {
 
   @Test
   func `a check the user left says nothing if there is no update`() {
-    panel.panelClosed()
+    panel.panelChanged(isVisible: false)
     #expect(panel.card == nil)
 
     update.show(.upToDate)
@@ -75,24 +75,33 @@ struct UpdateVisibilityTests {
     update.show(phase)
     panel.toggle(.settings)
     panel.toggle(.settings)
-    panel.panelClosed()
+    panel.panelChanged(isVisible: false)
 
     #expect(panel.card == .update)
   }
 
   @Test
-  func `notices when a window closes`() {
-    var closed = 0
+  func `notices when a window opens and closes`() {
+    var changes: [Bool] = []
     let window = NSWindow(contentRect: .zero, styleMask: .borderless, backing: .buffered, defer: false)
     window.isReleasedWhenClosed = false
-    let coordinator = WindowCloseCoordinator { closed += 1 }
+    let coordinator = WindowVisibilityCoordinator { changes.append($0) }
+    let occlusionChanged = Notification(name: NSWindow.didChangeOcclusionStateNotification, object: window)
     coordinator.observe(window)
 
-    NotificationCenter.default.post(name: NSWindow.didChangeOcclusionStateNotification, object: window)
-    #expect(closed == 1)
+    window.orderFront(nil)
+    NotificationCenter.default.post(occlusionChanged)
+    NotificationCenter.default.post(occlusionChanged)
+    #expect(changes == [true])
+
+    window.orderOut(nil)
+    NotificationCenter.default.post(occlusionChanged)
+    #expect(changes == [true, false])
 
     coordinator.observe(nil)
-    NotificationCenter.default.post(name: NSWindow.didChangeOcclusionStateNotification, object: window)
-    #expect(closed == 1)
+    window.orderFront(nil)
+    NotificationCenter.default.post(occlusionChanged)
+    #expect(changes == [true, false])
+    window.close()
   }
 }

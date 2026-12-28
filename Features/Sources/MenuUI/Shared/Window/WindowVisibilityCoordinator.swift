@@ -5,23 +5,24 @@
 
 import AppKit
 
-// MARK: - WindowCloseCoordinator
+// MARK: - WindowVisibilityCoordinator
 
 @MainActor
-final class WindowCloseCoordinator: NSObject {
+final class WindowVisibilityCoordinator: NSObject {
 
   // MARK: - Properties
 
-  var action: () -> Void
+  var action: (Bool) -> Void
 
   // MARK: - Private Properties
 
   private static let change = NSWindow.didChangeOcclusionStateNotification
   private weak var window: NSWindow?
+  private var isVisible = false
 
   // MARK: - Initializer
 
-  init(action: @escaping () -> Void) {
+  init(action: @escaping (Bool) -> Void) {
     self.action = action
   }
 
@@ -33,6 +34,7 @@ final class WindowCloseCoordinator: NSObject {
     }
 
     self.window = window
+    isVisible = window?.isVisible == true
 
     if let window {
       NotificationCenter.default.addObserver(self, selector: #selector(visibilityChanged), name: Self.change, object: window)
@@ -42,10 +44,14 @@ final class WindowCloseCoordinator: NSObject {
 
 // MARK: - Private Methods
 
-private extension WindowCloseCoordinator {
+private extension WindowVisibilityCoordinator {
   @objc func visibilityChanged() {
-    if window?.isVisible == false {
-      action()
+    guard let window, window.isVisible != isVisible
+    else {
+      return
     }
+
+    isVisible = window.isVisible
+    action(isVisible)
   }
 }
