@@ -16,11 +16,9 @@ enum Symbol: String, CaseIterable {
   case downloadFilled = "arrow.down.circle.fill"
   case gear = "gearshape"
   case globe
-  case grid = "square.grid.2x2"
   case hand = "hand.raised.fill"
   case letter = "character.square.fill"
   case lightbulb
-  case list = "list.bullet"
   case moon = "moon.fill"
   case openElsewhere = "arrow.up.forward.app"
   case package = "shippingbox.fill"

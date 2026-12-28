@@ -5,34 +5,27 @@
 
 import SwiftUI
 
-/// Shows the browsers in the chosen layout, and scrolls only when there are many.
+/// Shows the browsers, and scrolls only when there are many.
 ///
 /// The menu bar panel takes its height from its content, so the content must never depend on the height it is offered.
 struct BrowserCollection: View {
+  /// How many browsers fit before the panel scrolls.
+  private static let visibleLimit = 12
   private static let scrollingHeight: CGFloat = 420
 
   let items: [BrowserItem]
-  let layout: BrowserLayout
 
   var body: some View {
-    if items.count > layout.visibleLimit {
+    if items.count > Self.visibleLimit {
       ScrollView {
-        content
+        BrowserGrid(items: items)
       }
-      .edgeToEdgeScroll()
+      .edgeToEdgeScroll([.horizontal, .top])
       .frame(height: Self.scrollingHeight)
     }
     else {
-      content
+      BrowserGrid(items: items)
         .fixedSize(horizontal: false, vertical: true)
-    }
-  }
-
-  @ViewBuilder
-  private var content: some View {
-    switch layout {
-    case .grid: BrowserGrid(items: items)
-    case .list: BrowserList(items: items)
     }
   }
 }

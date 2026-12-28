@@ -10,8 +10,6 @@ public struct BrowserPanel: View {
   static let width: CGFloat = 310
   static let padding: CGFloat = 14
 
-  @AppStorage(BrowserLayout.storageKey) private var layout = BrowserLayout.grid
-
   private let viewModel: ViewModel
 
   public init(viewModel: ViewModel) {
@@ -20,8 +18,7 @@ public struct BrowserPanel: View {
 
   public var body: some View {
     VStack(spacing: 12) {
-      PanelHeader(appName: viewModel.info.name, browserName: viewModel.browserName, layout: $layout)
-      BrowserCollection(items: viewModel.items, layout: layout)
+      BrowserCollection(items: viewModel.items)
       Divider()
       PanelFooter(viewModel: viewModel)
     }

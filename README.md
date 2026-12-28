@@ -17,7 +17,7 @@ Defacto puts that choice in your menu bar. Click it, pick a browser, and every l
 
 ## What you get
 
-- **All your browsers in one place.** See them as a grid or a list, with the current one highlighted.
+- **All your browsers in one place.** Click the menu bar icon to see them, with the current one highlighted.
 - **The answer at a glance.** The menu bar icon shows the first letter of your default browser, so you know where links will open before you click.
 - **A browser for each Focus.** Turn on Work and your work browser takes over. Turn it off and your own browser comes back.
 - **A look you choose.** Pick from three icons, for the app and the menu bar. The original one follows light and dark mode.
