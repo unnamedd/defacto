@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import AppKit
 import SwiftUI
 
 // MARK: - FooterButton
@@ -24,7 +25,7 @@ struct FooterButton: View {
       isSelected: isSelected,
       tint: color,
       side: 28,
-      action: action,
+      action: press,
     )
     .foregroundStyle(isActive ? AnyShapeStyle(color) : AnyShapeStyle(.secondary))
     .animation(.easeOut(duration: 0.15), value: isActive)
@@ -47,6 +48,13 @@ private extension FooterButton {
 
   var isActive: Bool {
     isSelected || hoveredItem == item
+  }
+
+  /// Holding the keys of a shortcut down would open and close the card again and again.
+  func press() {
+    if NSApplication.shared.currentEvent?.isRepeatedKey != true {
+      action()
+    }
   }
 
   /// The next icon can report before this one is left, so this only clears itself.

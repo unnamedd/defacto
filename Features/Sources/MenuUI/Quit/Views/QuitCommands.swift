@@ -6,8 +6,6 @@
 import AppKit
 import SwiftUI
 
-// MARK: - QuitCommands
-
 /// Takes the place of the Quit command that macOS gives every app, because that one quits without asking.
 public struct QuitCommands: Commands {
   private let viewModel: BrowserPanel.ViewModel
@@ -21,15 +19,7 @@ public struct QuitCommands: Commands {
       Button("Quit Defacto") {
         viewModel.quitShortcutPressed(isRepeat: NSApplication.shared.currentEvent?.isRepeatedKey == true)
       }
-      .keyboardShortcut("q")
+      .keyboardShortcut(FooterItem.quit.shortcut)
     }
-  }
-}
-
-// MARK: - NSEvent Extension
-
-private extension NSEvent {
-  var isRepeatedKey: Bool {
-    type == .keyDown && isARepeat
   }
 }

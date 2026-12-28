@@ -26,7 +26,7 @@ struct FooterHint: View {
         .animation(animation(isAppearing: item == nil), value: item)
 
       ForEach(FooterItem.allCases, id: \.self) { candidate in
-        Text(candidate.title)
+        FooterItemName(item: candidate)
           .opacity(candidate == item ? 1 : 0)
           .animation(animation(isAppearing: candidate == item), value: item)
           .accessibilityHidden(true)
