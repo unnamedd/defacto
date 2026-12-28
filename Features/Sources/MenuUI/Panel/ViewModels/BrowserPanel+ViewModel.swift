@@ -112,13 +112,28 @@ public extension BrowserPanel {
       }
     }
 
-    /// Quits right away if the user chose not to be asked.
+    /// Quits right away if the user chose not to be asked. While the question is open, it only closes it: the user may
+    /// just have changed that choice there.
     func requestQuit() {
-      if models.quitConfirmation.isNeeded {
+      if models.quitConfirmation.isNeeded || card == .quit {
         toggle(.quit)
       }
       else {
         quit()
+      }
+    }
+
+    /// Asks first, and takes a second press as the answer. Holding the keys down is not a second press.
+    func quitShortcutPressed(isRepeat: Bool) {
+      if isRepeat {
+        return
+      }
+
+      if card == .quit {
+        quit()
+      }
+      else {
+        requestQuit()
       }
     }
 

@@ -44,7 +44,6 @@ struct PanelFooter: View {
         hoveredItem: $hoveredItem,
         action: viewModel.requestQuit,
       )
-      .keyboardShortcut("q")
     }
     .padding(.horizontal, -6)
     .padding(.vertical, -4)

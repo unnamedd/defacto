@@ -201,16 +201,17 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perguntar Antes de Encerrar"
+            "value" : "Perguntar ao Encerrar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perguntar antes de encerrar"
+            "value" : "Perguntar ao encerrar"
           }
         }
-      }
+      },
+      "comment" : "The switch in Settings, and the checkbox in the question before the app quits. Both are the same setting."
     },
     "Back" : {
       "extractionState" : "manual",
@@ -1238,47 +1239,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feito"
-          }
-        }
-      }
-    },
-    "Don’t ask again" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nicht mehr fragen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No volver a preguntar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ne plus demander"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vraag dit niet meer"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não perguntar novamente"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não voltar a perguntar"
           }
         }
       }

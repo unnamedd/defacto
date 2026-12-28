@@ -38,23 +38,44 @@ struct QuitTests {
   }
 
   @Test
-  func `keeps asking unless told otherwise`() {
-    card().quit()
+  func `keeps asking unless told otherwise`() throws {
+    let panel = try panel()
+    panel.requestQuit()
+    panel.quit()
 
     #expect(store.isQuitConfirmationNeeded)
     #expect(counter.quits == 1)
   }
 
   @Test
-  func `remembers not to ask again, but only when the user quits`() {
-    let cards = PanelCards()
-    let card = card(cards: cards)
-    card.stopsAsking = true
-    cards.close()
-    #expect(store.isQuitConfirmationNeeded)
-
-    card.quit()
+  func `closes the question without quitting, also when the user just chose not to be asked`() throws {
+    let panel = try panel()
+    panel.requestQuit()
+    panel.models.quitConfirmation.isNeeded = false
     #expect(store.isQuitConfirmationNeeded == false)
+
+    panel.requestQuit()
+    #expect(panel.card == nil)
+    #expect(counter.quits == 0)
+
+    panel.requestQuit()
+    #expect(counter.quits == 1)
+  }
+
+  @Test
+  func `the shortcut asks first, and quits when it is pressed again`() throws {
+    let panel = try panel()
+    panel.cards.open(.settings)
+
+    panel.quitShortcutPressed(isRepeat: false)
+    #expect(panel.card == .quit)
+
+    panel.quitShortcutPressed(isRepeat: true)
+    #expect(panel.card == .quit)
+    #expect(counter.quits == 0)
+
+    panel.quitShortcutPressed(isRepeat: false)
+    #expect(counter.quits == 1)
   }
 }
 
@@ -66,9 +87,5 @@ private extension QuitTests {
       quitStore: store,
       actions: PanelActions(checkForUpdates: {}, openFocusSettings: {}, quit: { counter.quits += 1 }),
     )
-  }
-
-  func card(cards: PanelCards = PanelCards()) -> QuitCard.ViewModel {
-    QuitCard.ViewModel(cards: cards, confirmation: QuitConfirmation(store: store)) { counter.quits += 1 }
   }
 }

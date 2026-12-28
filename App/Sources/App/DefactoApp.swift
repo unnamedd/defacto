@@ -33,5 +33,8 @@ struct DefactoApp: App {
       )
     }
     .menuBarExtraStyle(.window)
+    .commands {
+      QuitCommands(viewModel: services.panelViewModel)
+    }
   }
 }
