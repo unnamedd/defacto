@@ -13,10 +13,13 @@ extension BrowserPanel.ViewModel {
     system: SystemMock = SystemMock(),
     update: SoftwareUpdate = SoftwareUpdate(),
     hiddenStore: any HiddenBrowsersStore = HiddenBrowsersStoreMock(),
+    focusStore: any FocusRuleStore = FocusRuleStoreMock(),
     quitStore: any QuitConfirmationStore = QuitConfirmationStoreMock(),
     actions: PanelActions = PanelActions(checkForUpdates: {}, openFocusSettings: {}, quit: {}),
   ) throws -> BrowserPanel.ViewModel {
-    try BrowserPanel.ViewModel(
+    let switcher = BrowserSwitcher(catalog: system, reader: system, writer: system)
+
+    return try BrowserPanel.ViewModel(
       info: AboutInfo(
         name: "",
         version: "",
@@ -27,8 +30,9 @@ extension BrowserPanel.ViewModel {
         changelog: Changelog(markdown: ""),
       ),
       models: PanelModels(
-        switcher: BrowserSwitcher(catalog: system, reader: system, writer: system),
+        switcher: switcher,
         hiddenBrowsers: HiddenBrowsers(store: hiddenStore),
+        focusSwitcher: FocusSwitcher(switcher: switcher, store: focusStore),
         icons: system,
         launcher: system,
         appIcon: AppIcon(store: system, changer: system),

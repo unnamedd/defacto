@@ -13,6 +13,7 @@ struct BrowserItem: Identifiable {
   let name: String
   let icon: (_ pixels: Int) -> CGImage?
   let isDefault: Bool
+  let isChosenByFocus: Bool
   let isHidden: Bool
   let select: () -> Void
   let open: () -> Void

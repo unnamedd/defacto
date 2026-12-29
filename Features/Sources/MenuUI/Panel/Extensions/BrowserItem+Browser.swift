@@ -13,6 +13,7 @@ extension BrowserItem {
       name: browser.name,
       icon: { models.icons.icon(for: browser, pixels: $0) },
       isDefault: models.switcher.isDefault(browser),
+      isChosenByFocus: models.focusSwitcher.isChosen(browser),
       isHidden: models.hiddenBrowsers.contains(browser),
       select: {
         selected()

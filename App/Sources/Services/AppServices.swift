@@ -23,7 +23,6 @@ final class AppServices {
 
   // MARK: - Private Properties
 
-  private let focusSwitcher: FocusSwitcher
   private let updateChecker: SparkleUpdateChecker
 
   // MARK: - Initializer
@@ -42,6 +41,7 @@ final class AppServices {
     models = PanelModels(
       switcher: switcher,
       hiddenBrowsers: HiddenBrowsers(store: DefaultsHiddenBrowsersStore()),
+      focusSwitcher: FocusSwitcher(switcher: switcher, store: DefaultsFocusRuleStore()),
       icons: WorkspaceIconProvider(),
       launcher: WorkspaceBrowserLauncher(),
       appIcon: AppIcon(store: DefaultsIconStyleStore(), changer: BundleIconChanger()),
@@ -50,7 +50,6 @@ final class AppServices {
       update: update,
       quitConfirmation: QuitConfirmation(store: DefaultsQuitConfirmationStore()),
     )
-    focusSwitcher = FocusSwitcher(switcher: switcher, store: DefaultsFocusRuleStore())
 
     let updateChecker = SparkleUpdateChecker(update: update)
     self.updateChecker = updateChecker
@@ -72,13 +71,13 @@ final class AppServices {
     FocusIntents.register(
       switcher: models.switcher,
       hiddenBrowsers: models.hiddenBrowsers,
-      focusSwitcher: focusSwitcher,
+      focusSwitcher: models.focusSwitcher,
     )
     models.appIcon.restore()
     updateChecker.start()
 
     Task {
-      await FocusIntents.catchUp(focusSwitcher)
+      await FocusIntents.catchUp(models.focusSwitcher)
     }
 
     Task {

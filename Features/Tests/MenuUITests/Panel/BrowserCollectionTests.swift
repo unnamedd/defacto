@@ -37,6 +37,7 @@ private extension BrowserCollectionTests {
         name: "\($0)",
         icon: { _ in nil },
         isDefault: false,
+        isChosenByFocus: false,
         isHidden: false,
         select: {},
         open: {},

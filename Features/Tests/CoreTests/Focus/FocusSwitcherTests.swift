@@ -69,6 +69,22 @@ struct FocusSwitcherTests {
   }
 
   @Test
+  func `knows the browser of the Focus, also after another one is picked by hand and the app restarts`() async throws {
+    let crest = try #require(switcher.browsers.first { $0.id == "crest" })
+    let safari = try #require(switcher.browsers.first { $0.id == "safari" })
+
+    await focusSwitcher.apply(FocusRule(duringIdentifier: "crest", outsideIdentifier: nil))
+    await switcher.switchDefault(to: safari)
+
+    #expect(focusSwitcher.isChosen(crest))
+    #expect(focusSwitcher.isChosen(safari) == false)
+    #expect(FocusSwitcher(switcher: switcher, store: store).isChosen(crest))
+
+    await focusSwitcher.apply(nil)
+    #expect(focusSwitcher.isChosen(crest) == false)
+  }
+
+  @Test
   func `does nothing when no Focus was active`() async {
     await focusSwitcher.apply(nil)
 

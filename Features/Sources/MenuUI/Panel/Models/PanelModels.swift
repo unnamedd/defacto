@@ -13,6 +13,7 @@ public struct PanelModels {
 
   public let switcher: BrowserSwitcher
   public let hiddenBrowsers: HiddenBrowsers
+  public let focusSwitcher: FocusSwitcher
   let icons: any BrowserIconProvider
   let launcher: any BrowserLauncher
   public let appIcon: AppIcon
@@ -26,6 +27,7 @@ public struct PanelModels {
   public init(
     switcher: BrowserSwitcher,
     hiddenBrowsers: HiddenBrowsers,
+    focusSwitcher: FocusSwitcher,
     icons: any BrowserIconProvider,
     launcher: any BrowserLauncher,
     appIcon: AppIcon,
@@ -36,6 +38,7 @@ public struct PanelModels {
   ) {
     self.switcher = switcher
     self.hiddenBrowsers = hiddenBrowsers
+    self.focusSwitcher = focusSwitcher
     self.icons = icons
     self.launcher = launcher
     self.appIcon = appIcon

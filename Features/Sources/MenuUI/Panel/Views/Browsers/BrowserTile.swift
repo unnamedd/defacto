@@ -20,6 +20,9 @@ struct BrowserTile: View {
           .overlay(alignment: .bottomTrailing) {
             DefaultCheckmark(isShown: item.isDefault)
           }
+          .overlay(alignment: .topTrailing) {
+            FocusMoon(isShown: item.isChosenByFocus)
+          }
 
         BrowserName(name: item.name, isHidden: showsEye)
       }
@@ -54,8 +57,10 @@ private extension BrowserTile {
   }
 
   var help: Text {
-    item.isHidden
-      ? Text("\(item.name) is hidden from the list. You see it because it’s your default browser.")
-      : Text(verbatim: item.name)
+    if item.isHidden {
+      return Text("\(item.name) is hidden from the list. You see it because it’s your default browser.")
+    }
+
+    return item.isChosenByFocus ? Text("Your Focus chose \(item.name).") : Text(verbatim: item.name)
   }
 }

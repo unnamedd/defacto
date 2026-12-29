@@ -42,6 +42,8 @@ This is what Defacto was made for. You can also find these steps in the app: cli
 2. Click **Add Filter** and choose **Set Default Browser**.
 3. Pick a browser for **During this Focus**. If you want to go back to a certain browser afterwards, pick one for **Outside this Focus** too.
 
+While the Focus is on, a small moon marks the browser it chose.
+
 Keep Defacto running so it can make the switch. **Open at Login**, in the settings under the gear button, takes care of that.
 
 ## Good to know
