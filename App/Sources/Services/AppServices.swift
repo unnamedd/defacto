@@ -36,7 +36,7 @@ final class AppServices {
     let defaultBrowser = WorkspaceDefaultBrowser()
     let writer = ConfirmingBrowserWriter(writer: defaultBrowser, permission: permission) {
       let identifier = defaultBrowser.defaultBrowserIdentifier()
-      return catalog.installedBrowsers().first { $0.id == identifier }?.name
+      return catalog.installedBrowsers().first { $0.id == identifier }
     }
     let switcher = BrowserSwitcher(catalog: catalog, reader: defaultBrowser, writer: writer)
 

@@ -18,7 +18,7 @@ public struct ConfirmingBrowserWriter: DefaultBrowserWriter {
 
   private let writer: any DefaultBrowserWriter
   private let permission: any DialogPermission
-  private let currentName: () -> String?
+  private let currentBrowser: () -> Browser?
   private let dialog = ConfirmationDialog()
 
   // MARK: - Initializer
@@ -26,22 +26,22 @@ public struct ConfirmingBrowserWriter: DefaultBrowserWriter {
   public init(
     writer: any DefaultBrowserWriter,
     permission: any DialogPermission,
-    currentName: @escaping () -> String?,
+    currentBrowser: @escaping () -> Browser?,
   ) {
     self.writer = writer
     self.permission = permission
-    self.currentName = currentName
+    self.currentBrowser = currentBrowser
   }
 
   // MARK: - Methods
 
   public func setDefaultBrowser(_ browser: Browser) async throws {
-    guard permission.isGranted, let currentName = currentName()
+    guard permission.isGranted, let currentBrowser = currentBrowser()
     else {
       return try await writer.setDefaultBrowser(browser)
     }
 
-    let buttons = ConfirmationButtons(newName: browser.name, currentName: currentName)
+    let buttons = ConfirmationButtons(newName: browser.dialogName, currentName: currentBrowser.dialogName)
     let confirmation = Task { await confirm(buttons) }
     defer { confirmation.cancel() }
 
