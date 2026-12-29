@@ -7,7 +7,7 @@ import AppKit
 
 /// A panel that closes like the one of a menu bar icon: with a click anywhere else, with Escape, and when it loses the
 /// focus.
-final class HangingPanelWindow: NSPanel {
+final class HangingPanelWindow: BorderlessPanel {
 
   // MARK: - Private Properties
 
@@ -23,15 +23,7 @@ final class HangingPanelWindow: NSPanel {
   // MARK: - Initializer
 
   init() {
-    super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
-    isOpaque = false
-    backgroundColor = .clear
-    hasShadow = true
-    isReleasedWhenClosed = false
-    hidesOnDeactivate = false
-    animationBehavior = .none
-    level = .popUpMenu
-    collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+    super.init(level: .popUpMenu, collectionBehavior: [.canJoinAllSpaces, .fullScreenAuxiliary])
   }
 
   // MARK: - Methods

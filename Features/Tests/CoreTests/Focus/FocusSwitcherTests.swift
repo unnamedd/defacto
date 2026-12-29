@@ -99,6 +99,21 @@ struct FocusSwitcherTests {
   }
 
   @Test
+  func `reports only a browser that really changed`() async {
+    var changes: [String] = []
+    focusSwitcher.browserChanged = { changes.append($0.id) }
+
+    await focusSwitcher.apply(FocusRule(duringIdentifier: "safari", outsideIdentifier: "helium"))
+    #expect(changes.isEmpty)
+
+    await focusSwitcher.apply(nil)
+    #expect(changes == ["helium"])
+
+    await focusSwitcher.apply(FocusRule(duringIdentifier: "gone", outsideIdentifier: nil))
+    #expect(changes == ["helium"])
+  }
+
+  @Test
   func `does nothing when no Focus was active`() async {
     await focusSwitcher.apply(nil)
 

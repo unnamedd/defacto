@@ -64,13 +64,18 @@ public final class BrowserSwitcher {
     }
   }
 
-  /// Does nothing when that browser is no longer installed.
-  public func switchDefault(toBrowserWith identifier: String) async {
+  /// Does nothing when that browser is no longer installed. Returns the browser if it is the new default one.
+  @discardableResult
+  public func switchDefault(toBrowserWith identifier: String) async -> Browser? {
     refresh()
 
-    if let browser = browsers.first(where: { $0.id == identifier }) {
-      await switchDefault(to: browser)
+    guard let browser = browsers.first(where: { $0.id == identifier }), isDefault(browser) == false
+    else {
+      return nil
     }
+
+    await switchDefault(to: browser)
+    return isDefault(browser) ? browser : nil
   }
 
   /// Makes `browser` the default one. The user may decline, so the result is always read back from the system.

@@ -181,26 +181,16 @@ private extension AttachedCardPresenter {
 
     if isOpening, window.isVisible == false {
       window.alphaValue = 0
-      place(at: frame.offsetBy(dx: 0, dy: motion.slide))
+      window.place(at: frame.offsetBy(dx: 0, dy: motion.slide))
     }
 
     guard isOpening || (isAnimated && motion.changesPlace)
     else {
-      place(at: frame)
+      window.place(at: frame)
       return
     }
 
     animate(to: frame, alpha: 1, duration: motion.openingDuration, curve: motion.openingCurve)
-  }
-
-  /// Moves the card at once. An animation that is still running would put it back, so a new one without a duration
-  /// takes its place.
-  func place(at frame: CGRect) {
-    NSAnimationContext.runAnimationGroup { context in
-      context.duration = 0
-      window.animator().setFrame(frame, display: true)
-    }
-    window.setFrame(frame, display: true)
   }
 
   func close() {
@@ -228,15 +218,8 @@ private extension AttachedCardPresenter {
   }
 
   func animate(to frame: CGRect, alpha: CGFloat, duration: TimeInterval, curve: CAMediaTimingFunction) {
-    NSAnimationContext.runAnimationGroup { context in
-      context.duration = duration
-      context.timingFunction = curve
-      window.animator().setFrame(frame, display: true)
-      window.animator().alphaValue = alpha
-    } completionHandler: { [weak self] in
-      MainActor.assumeIsolated {
-        self?.finishClosing()
-      }
+    window.move(to: frame, alpha: alpha, duration: duration, curve: curve) { [weak self] in
+      self?.finishClosing()
     }
   }
 

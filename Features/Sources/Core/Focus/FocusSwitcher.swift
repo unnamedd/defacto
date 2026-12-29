@@ -10,6 +10,11 @@ import Observation
 @Observable
 public final class FocusSwitcher {
 
+  // MARK: - Properties
+
+  /// Runs when a Focus that started or ended really changed the default browser.
+  @ObservationIgnored public var browserChanged: (Browser) -> Void = { _ in }
+
   // MARK: - Private Properties
 
   /// The rule of the Focus that is on now.
@@ -58,8 +63,10 @@ public final class FocusSwitcher {
 
     activeRule = rule
 
-    if let identifier = rule?.duringIdentifier ?? previousRule?.outsideIdentifier {
-      await switcher.switchDefault(toBrowserWith: identifier)
+    if let identifier = rule?.duringIdentifier ?? previousRule?.outsideIdentifier,
+       let browser = await switcher.switchDefault(toBrowserWith: identifier)
+    {
+      browserChanged(browser)
     }
   }
 }

@@ -25,6 +25,7 @@ final class AppServices {
 
   private let updateChecker: SparkleUpdateChecker
   private let hangingPanel: HangingPanelPresenter
+  private let announcer: Announcer
 
   // MARK: - Initializer
 
@@ -65,7 +66,10 @@ final class AppServices {
         quit: AppServices.quit,
       ),
     )
-    hangingPanel = HangingPanelPresenter(viewModel: panelViewModel)
+
+    let hangingPanel = HangingPanelPresenter(viewModel: panelViewModel)
+    self.hangingPanel = hangingPanel
+    announcer = Announcer(models: models, store: DefaultsAnnouncedUpdateStore(), openPanel: hangingPanel.open)
   }
 
   // MARK: - Methods
@@ -76,6 +80,7 @@ final class AppServices {
       hiddenBrowsers: models.hiddenBrowsers,
       focusSwitcher: models.focusSwitcher,
     )
+    models.focusSwitcher.browserChanged = announcer.browserChanged
     models.appIcon.restore()
     updateChecker.start()
 
@@ -84,7 +89,14 @@ final class AppServices {
     }
 
     Task {
-      await SystemChanges().observe(models.refresh)
+      await SystemChanges().observe { [models, announcer] in
+        models.refresh()
+        announcer.announceUpdate()
+      }
+    }
+
+    Task {
+      await announcer.observeUpdates()
     }
   }
 }
