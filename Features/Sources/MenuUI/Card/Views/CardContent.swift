@@ -28,6 +28,9 @@ struct CardContent: View {
     case .focusGuide:
       FocusGuideCard(viewModel: viewModel.tips)
 
+    case .hideIcon:
+      HideIconCard(cards: viewModel.cards, hideIcon: viewModel.hideIcon)
+
     case .permission:
       PermissionCard(confirmation: viewModel.models.confirmation, cards: viewModel.cards)
 

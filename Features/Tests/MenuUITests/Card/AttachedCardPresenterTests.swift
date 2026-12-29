@@ -151,6 +151,18 @@ struct AttachedCardPresenterTests {
   }
 
   @Test
+  func `a card that stays open does not appear below a panel that was closed all along`() {
+    panel.orderOut(nil)
+    let presenter = AttachedCardPresenter(content: CardStub(), gap: 8) { .full }
+    presenter.attach(to: panel)
+    presenter.show(CardStub(), isPresented: true, staysOpen: true)
+
+    #expect(presenter.window.isVisible == false)
+    presenter.detach()
+    panel.close()
+  }
+
+  @Test
   func `slides out from under the panel`() async throws {
     #expect(presenter.window.alphaValue < 1)
     #expect(presenter.window.frame.maxY > panel.frame.minY - 8)

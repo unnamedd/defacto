@@ -57,6 +57,8 @@ Keep Defacto running so it can make the switch. **Open at Login**, in the settin
 
 Whichever you choose, Defacto only looks for the default browser dialog and presses the button with your new browser's name. It never reads your messages, photos or passwords. You can check that in [`ConfirmationDialog.swift`](Features/Sources/Platform/Confirmation/ConfirmationDialog.swift), and you can remove the permission at any time. Switching keeps working without it.
 
+**Can I hide the menu bar icon?** Yes: click the gear and turn off **Show in Menu Bar**. Defacto keeps running, so a Focus still changes your browser. When you need the panel, open Defacto again, for example with Spotlight. The icon is there while the panel is open, and leaves with it. To keep it, turn the switch back on.
+
 **Why is one of my apps missing?** Defacto lists only real web browsers. Apps that can open a link but aren't browsers are left out, and so are private copies that other apps keep in hidden folders.
 
 ## Help make it better

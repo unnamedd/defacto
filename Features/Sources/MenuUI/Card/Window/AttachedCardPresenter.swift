@@ -114,7 +114,8 @@ private extension AttachedCardPresenter {
       return close()
     }
 
-    guard let parent, parent.isVisible || staysOpen
+    // The same panel can be in two windows. Only the card below the open one stays when that one closes.
+    guard let parent, parent.isVisible || (staysOpen && window.isVisible)
     else {
       return hide()
     }

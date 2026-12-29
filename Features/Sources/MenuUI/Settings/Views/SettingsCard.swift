@@ -19,6 +19,7 @@ struct SettingsCard: View {
       IconPicker(appIcon: models.appIcon)
       Divider()
       LaunchAtLoginToggle(launchAtLogin: models.launchAtLogin)
+      MenuBarToggle(presence: models.menuBarPresence) { cards.push(.hideIcon) }
       QuitConfirmationToggle(confirmation: models.quitConfirmation)
       ConfirmationRow(confirmation: models.confirmation) { cards.push(.permission) }
       HiddenBrowserList(items: viewModel.hiddenItems)

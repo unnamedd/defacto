@@ -100,7 +100,20 @@ public extension BrowserPanel {
       actions.checkForUpdates()
     }
 
+    /// The panel closes, and takes the icon with it.
+    func hideIcon() {
+      cards.close()
+      models.menuBarPresence.hide()
+    }
+
+    /// The icon has to be in the menu bar before the panel can hang from it.
+    func panelWillOpen() {
+      models.menuBarPresence.isPanelOpen = true
+    }
+
     func panelChanged(isVisible: Bool) {
+      models.menuBarPresence.isPanelOpen = isVisible
+
       if isVisible {
         cards.keep()
         nameAnimator.panelOpened()

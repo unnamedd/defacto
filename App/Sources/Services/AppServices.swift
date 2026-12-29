@@ -24,6 +24,7 @@ final class AppServices {
   // MARK: - Private Properties
 
   private let updateChecker: SparkleUpdateChecker
+  private let hangingPanel: HangingPanelPresenter
 
   // MARK: - Initializer
 
@@ -45,6 +46,7 @@ final class AppServices {
       icons: WorkspaceIconProvider(),
       launcher: WorkspaceBrowserLauncher(),
       appIcon: AppIcon(store: DefaultsIconStyleStore(), changer: BundleIconChanger()),
+      menuBarPresence: MenuBarPresence(store: DefaultsMenuBarPresenceStore()),
       launchAtLogin: LaunchAtLogin(loginItem: MainAppLoginItem()),
       confirmation: AutomaticConfirmation(permission: permission),
       update: update,
@@ -63,6 +65,7 @@ final class AppServices {
         quit: AppServices.quit,
       ),
     )
+    hangingPanel = HangingPanelPresenter(viewModel: panelViewModel)
   }
 
   // MARK: - Methods
@@ -82,6 +85,17 @@ final class AppServices {
 
     Task {
       await SystemChanges().observe(models.refresh)
+    }
+  }
+}
+
+// MARK: - Opening
+
+extension AppServices {
+  /// Someone who hid the icon opens the app to get to the panel.
+  func openedByUser() {
+    if models.menuBarPresence.isWanted == false {
+      hangingPanel.open()
     }
   }
 }

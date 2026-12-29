@@ -955,6 +955,47 @@
         }
       }
     },
+    "Defacto keeps running, so a Focus can still change your browser. When you need the panel, **open Defacto again**, for example with Spotlight." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defacto läuft weiter, damit ein Fokus deinen Browser weiterhin wechseln kann. Wenn du das Fenster brauchst, **öffne Defacto erneut**, zum Beispiel mit Spotlight."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defacto sigue abierto, así que un modo de concentración aún puede cambiar tu navegador. Cuando necesites el panel, **abre Defacto de nuevo**, por ejemplo con Spotlight."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defacto reste ouvert : un mode de concentration peut toujours changer votre navigateur. Quand vous avez besoin du panneau, **ouvrez Defacto à nouveau**, par exemple avec Spotlight."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Defacto blijft actief, zodat een focus je browser nog steeds kan wijzigen. Heb je het paneel nodig, **open Defacto dan opnieuw**, bijvoorbeeld met Spotlight."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Defacto continua aberto, então um Foco ainda pode mudar o seu navegador. Quando precisar do painel, **abra o Defacto de novo**, por exemplo com o Spotlight."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Defacto continua aberto, por isso um modo de concentração ainda pode mudar o seu navegador. Quando precisar do painel, **abra o Defacto novamente**, por exemplo com o Spotlight."
+          }
+        }
+      }
+    },
     "Defacto leaves the menu bar. Your default browser stays the same." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1409,6 +1450,47 @@
         }
       }
     },
+    "Hide Icon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbol ausblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar icono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer l’icône"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verberg symbool"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar Ícone"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar ícone"
+          }
+        }
+      }
+    },
     "Hide from the List" : {
       "comment" : "Menu item: removes the browser from the panel. Settings brings it back.",
       "extractionState" : "manual",
@@ -1447,6 +1529,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ocultar da lista"
+          }
+        }
+      }
+    },
+    "Hide the Icon?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbol ausblenden?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Ocultar el icono?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer l’icône ?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbool verbergen?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar o Ícone?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar o ícone?"
           }
         }
       }
@@ -2980,6 +3103,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar no Finder"
+          }
+        }
+      }
+    },
+    "Show in Menu Bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Menüleiste anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar en la barra de menús"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans la barre des menus"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon in menubalk"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar na Barra de Menus"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar na barra de menus"
           }
         }
       }

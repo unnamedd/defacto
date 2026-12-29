@@ -36,6 +36,7 @@ extension BrowserPanel.ViewModel {
         icons: system,
         launcher: system,
         appIcon: AppIcon(store: system, changer: system),
+        menuBarPresence: MenuBarPresence(store: MenuBarPresenceStoreMock()),
         launchAtLogin: LaunchAtLogin(loginItem: system),
         confirmation: AutomaticConfirmation(permission: system),
         update: update,

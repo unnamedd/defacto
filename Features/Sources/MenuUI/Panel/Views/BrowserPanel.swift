@@ -10,10 +10,19 @@ public struct BrowserPanel: View {
   static let width: CGFloat = 310
   static let padding: CGFloat = 14
 
+  @Environment(\.dismiss) private var dismiss
+
   private let viewModel: ViewModel
+  private let close: (() -> Void)?
 
   public init(viewModel: ViewModel) {
+    self.init(viewModel: viewModel, close: nil)
+  }
+
+  /// Without `close`, the menu bar closes the panel.
+  init(viewModel: ViewModel, close: (() -> Void)?) {
     self.viewModel = viewModel
+    self.close = close
   }
 
   public var body: some View {
@@ -36,6 +45,11 @@ public struct BrowserPanel: View {
     .modifier(OptionKeyReader())
     .onWindowVisibilityChange(perform: viewModel.panelChanged)
     .onChange(of: viewModel.defaultBrowser, viewModel.defaultBrowserChanged)
+    .onChange(of: viewModel.models.menuBarPresence.isWanted) { _, isWanted in
+      if isWanted == false {
+        close?() ?? dismiss()
+      }
+    }
     .attachedCard(isPresented: viewModel.card != nil, staysOpen: viewModel.cards.staysOpen) {
       CardContent(card: viewModel.card, viewModel: viewModel)
     }

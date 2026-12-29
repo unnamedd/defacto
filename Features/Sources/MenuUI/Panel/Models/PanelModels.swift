@@ -17,6 +17,7 @@ public struct PanelModels {
   let icons: any BrowserIconProvider
   let launcher: any BrowserLauncher
   public let appIcon: AppIcon
+  public let menuBarPresence: MenuBarPresence
   let launchAtLogin: LaunchAtLogin
   let confirmation: AutomaticConfirmation
   let update: SoftwareUpdate
@@ -31,6 +32,7 @@ public struct PanelModels {
     icons: any BrowserIconProvider,
     launcher: any BrowserLauncher,
     appIcon: AppIcon,
+    menuBarPresence: MenuBarPresence,
     launchAtLogin: LaunchAtLogin,
     confirmation: AutomaticConfirmation,
     update: SoftwareUpdate,
@@ -42,6 +44,7 @@ public struct PanelModels {
     self.icons = icons
     self.launcher = launcher
     self.appIcon = appIcon
+    self.menuBarPresence = menuBarPresence
     self.launchAtLogin = launchAtLogin
     self.confirmation = confirmation
     self.update = update

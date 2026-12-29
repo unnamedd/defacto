@@ -7,6 +7,7 @@
 enum PanelCard {
   case changelog
   case focusGuide
+  case hideIcon
   case permission
   case quit
   case settings

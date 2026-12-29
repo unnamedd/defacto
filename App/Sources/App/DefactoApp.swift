@@ -19,13 +19,19 @@ struct DefactoApp: App {
 
   private let services: AppServices
 
+  private var isIconVisible: Binding<Bool> {
+    let presence = services.models.menuBarPresence
+    return Binding(get: { presence.isVisible }, set: presence.iconChanged)
+  }
+
   init() {
     services = AppServices()
     services.start()
+    appDelegate.openedByUser = services.openedByUser
   }
 
   var body: some Scene {
-    MenuBarExtra {
+    MenuBarExtra(isInserted: isIconVisible) {
       BrowserPanel(viewModel: services.panelViewModel)
     } label: {
       MenuBarLabel(
