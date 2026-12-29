@@ -4,6 +4,34 @@ What changed in each version of Defacto, newest first. You can read it in the ap
 
 `python3 scripts/changelog write` adds a section from the merged pull requests, to edit as you like. A release on GitHub takes its section as its notes.
 
+## v0.2.0
+
+### New
+
+- Hide the browsers you never use. Right-click one and choose **Hide from the List**, or just Option-click it. You can bring it back in the settings.
+- Right-click a browser to open it or show it in the Finder, without making it your default.
+- See which browser your Focus chose. It has a small moon while the Focus is on.
+- Use the keyboard: `Command+?` opens the tips, `Command+U` checks for updates, and Return answers the question before quitting. Point at an icon to see its keys.
+- Hide the menu bar icon in the settings if you only use Defacto with a Focus. Open Defacto again when you need the panel.
+- See a small bubble when a new version is here. If you hid the menu bar icon, it also tells you when your Focus changed the browser.
+- Keep an eye on the name below your browsers. It moves a little now and then.
+
+### Improved
+
+- The panel is simpler: just your browsers in a grid, with the app's name below. The list is gone.
+- Browser icons are as sharp as in the Dock, and the menu bar icon is narrower and sharper.
+- The checkmark moves to your new default browser with a small animation, and browsers come and go smoothly.
+- Point at an icon below the browsers, and it lights up in its own color. The tips have colorful icons too.
+- Cards are made of the same glass as the panel above them, so the two look like one.
+- Click anywhere in the panel to close a card, or press Escape. Press it again to close the panel.
+- When you quit during a Focus, Defacto tells you if your browser can't change back until you open it again.
+
+### Fixed
+
+- The panel opens again after System Settings started Defacto, for example when you add its filter to a Focus. Before, a click on the icon seemed to do nothing.
+- `Command+Q` asks before quitting too, like the button does.
+- A card is still there when you close the panel and open it again soon after.
+
 ## v0.1.1
 
 ### Improved
