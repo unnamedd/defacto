@@ -32,7 +32,12 @@ struct CardContent: View {
       PermissionCard(confirmation: viewModel.models.confirmation, cards: viewModel.cards)
 
     case .quit:
-      QuitCard(cards: viewModel.cards, confirmation: viewModel.models.quitConfirmation, quitApp: viewModel.quit)
+      QuitCard(
+        cards: viewModel.cards,
+        confirmation: viewModel.models.quitConfirmation,
+        changesBackAfterFocus: viewModel.models.focusSwitcher.changesBack,
+        quitApp: viewModel.quit,
+      )
 
     case .settings:
       SettingsCard(viewModel: viewModel)

@@ -3806,6 +3806,47 @@
         }
       }
     },
+    "When your Focus ends, your default browser changes back only once you open Defacto again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn dein Fokus endet, wechselt dein Standardbrowser erst zurück, wenn du Defacto wieder öffnest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando termine tu modo de concentración, tu navegador por omisión no volverá a cambiar hasta que abras Defacto de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la fin de votre mode de concentration, votre navigateur par défaut ne sera rétabli que lorsque vous rouvrirez Defacto."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je focus eindigt, verandert je standaardbrowser pas terug wanneer je Defacto weer opent."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando o seu Foco terminar, o navegador padrão só voltará ao anterior quando você abrir o Defacto de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando o seu modo de concentração terminar, o navegador predefinido só volta ao anterior quando abrir o Defacto novamente."
+          }
+        }
+      }
+    },
     "You have %@. Updating takes a moment, and Defacto reopens by itself." : {
       "extractionState" : "manual",
       "localizations" : {

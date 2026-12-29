@@ -44,7 +44,7 @@ This is what Defacto was made for. You can also find these steps in the app: cli
 
 While the Focus is on, a small moon marks the browser it chose.
 
-Keep Defacto running so it can make the switch. **Open at Login**, in the settings under the gear button, takes care of that.
+Keep Defacto running so it can make the switch. **Open at Login**, in the settings under the gear button, takes care of that. If Defacto is closed when a Focus starts or ends, it catches up the next time you open it.
 
 ## Good to know
 

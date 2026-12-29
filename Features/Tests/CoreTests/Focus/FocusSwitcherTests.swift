@@ -85,6 +85,20 @@ struct FocusSwitcherTests {
   }
 
   @Test
+  func `changes back only after a Focus with an outside browser`() async {
+    #expect(focusSwitcher.changesBack == false)
+
+    await focusSwitcher.apply(FocusRule(duringIdentifier: "crest", outsideIdentifier: nil))
+    #expect(focusSwitcher.changesBack == false)
+
+    await focusSwitcher.apply(FocusRule(duringIdentifier: "crest", outsideIdentifier: "helium"))
+    #expect(focusSwitcher.changesBack)
+
+    await focusSwitcher.apply(nil)
+    #expect(focusSwitcher.changesBack == false)
+  }
+
+  @Test
   func `does nothing when no Focus was active`() async {
     await focusSwitcher.apply(nil)
 

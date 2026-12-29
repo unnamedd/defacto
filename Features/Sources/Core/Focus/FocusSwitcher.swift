@@ -22,6 +22,13 @@ public final class FocusSwitcher {
   private let switcher: BrowserSwitcher
   private let store: any FocusRuleStore
 
+  // MARK: - Computed Properties
+
+  /// Whether the default browser changes again when the Focus that is on now ends.
+  public var changesBack: Bool {
+    activeRule?.outsideIdentifier != nil
+  }
+
   // MARK: - Initializer
 
   public init(switcher: BrowserSwitcher, store: any FocusRuleStore) {
