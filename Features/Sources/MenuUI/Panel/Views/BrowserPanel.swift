@@ -41,6 +41,11 @@ public struct BrowserPanel: View {
     .padding(Self.padding)
     .frame(width: Self.width)
     .contentShape(.rect)
+    .background {
+      PanelKey(title: "Quit", shortcut: .defaultAction, isActive: viewModel.card == .quit, action: viewModel.quit)
+      // Without a card to close, Escape closes the panel.
+      PanelKey(title: "Close", shortcut: .cancelAction, isActive: viewModel.canCloseCard, action: viewModel.closeCard)
+    }
     .onTapGesture(perform: viewModel.panelClicked)
     .modifier(OptionKeyReader())
     .onWindowVisibilityChange(perform: viewModel.panelChanged)

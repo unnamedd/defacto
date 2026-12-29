@@ -47,6 +47,15 @@ public extension BrowserPanel {
       cards.opened ?? (models.update.isVisible ? .update : nil)
     }
 
+    /// Whether Escape closes the card first, and not the whole panel.
+    var canCloseCard: Bool {
+      switch card {
+      case nil: false
+      case .update: models.update.phase.closesWithEscape
+      default: true
+      }
+    }
+
     var tips: TipsCard.ViewModel {
       TipsCard.ViewModel(
         cards: cards,
@@ -76,6 +85,16 @@ public extension BrowserPanel {
     func panelClicked() {
       models.update.leave()
       cards.closeUnlessGuiding()
+    }
+
+    /// Closes only the card on top. An update can wait behind it.
+    func closeCard() {
+      if card == .update {
+        models.update.declineStep()
+      }
+      else {
+        cards.close()
+      }
     }
 
     /// Checks for updates, or shows the update that is already going on. Another click puts a result away.

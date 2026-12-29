@@ -47,9 +47,6 @@ struct PanelFooter: View {
         hoveredItem: $hoveredItem,
         action: viewModel.requestQuit,
       )
-      .background {
-        QuitReturnKey(isAsking: viewModel.card == .quit, quitApp: viewModel.quit)
-      }
     }
     .padding(.horizontal, -6)
     .padding(.vertical, -4)

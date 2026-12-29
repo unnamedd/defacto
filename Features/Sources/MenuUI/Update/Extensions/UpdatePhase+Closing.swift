@@ -19,4 +19,14 @@ extension UpdatePhase {
          .upToDate: true
     }
   }
+
+  /// Someone who presses Escape twice to close the panel must not stop a download.
+  var closesWithEscape: Bool {
+    if case .downloading = self {
+      false
+    }
+    else {
+      isClosable
+    }
+  }
 }
