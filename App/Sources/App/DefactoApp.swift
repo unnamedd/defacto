@@ -15,6 +15,8 @@ struct DefactoApp: App {
     private static let menuBarTint: Color? = nil
   #endif
 
+  @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
   private let services: AppServices
 
   init() {
