@@ -10,7 +10,7 @@ import AppKit
 /// SwiftUI does that, without moving smoothly, when its view is the window’s content view. It also animates rounded
 /// corners along with the content, so for a moment they would be square.
 final class CardContainerView: NSView {
-  init(content: NSView, cornerRadius: CGFloat = 16) {
+  init(content: NSView, cornerRadius: CGFloat = PanelGlass.cornerRadius) {
     super.init(frame: .zero)
     wantsLayer = true
     layer?.cornerRadius = cornerRadius

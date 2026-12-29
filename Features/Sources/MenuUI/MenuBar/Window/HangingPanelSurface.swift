@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The panel on the material that macOS puts behind it in the menu bar.
+/// The panel on the glass that macOS puts behind it in the menu bar.
 struct HangingPanelSurface: View {
   let viewModel: BrowserPanel.ViewModel
   let sizeChanged: () -> Void
@@ -16,6 +16,6 @@ struct HangingPanelSurface: View {
       .fixedSize()
       .onGeometryChange(for: CGSize.self, of: \.size) { _ in sizeChanged() }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-      .background(.regularMaterial)
+      .modifier(PanelGlass())
   }
 }
