@@ -4,6 +4,12 @@ What changed in each version of Defacto, newest first. You can read it in the ap
 
 `python3 scripts/changelog write` adds a section from the merged pull requests, to edit as you like. A release on GitHub takes its section as its notes.
 
+## v0.2.1
+
+### Fixed
+
+- Answer the macOS question for browsers like Brave, whose name there is shorter (#1) (Thanks @breferrari)
+
 ## v0.2.0
 
 ### New
