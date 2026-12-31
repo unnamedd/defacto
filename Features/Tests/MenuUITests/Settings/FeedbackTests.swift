@@ -6,6 +6,7 @@
 import Core
 import Foundation
 @testable import MenuUI
+import ReleaseNotes
 import Testing
 
 struct FeedbackTests {

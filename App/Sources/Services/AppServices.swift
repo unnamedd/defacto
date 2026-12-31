@@ -8,7 +8,8 @@ import Core
 import Focus
 import MenuUI
 import Platform
-import Updates
+import SparkleUpdates
+import UpdateFlow
 
 // MARK: - AppServices
 

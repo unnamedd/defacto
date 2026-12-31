@@ -4,7 +4,9 @@
 //
 
 import MenuBar
+import ReleaseNotes
 import SwiftUI
+import UpdateFlow
 
 // MARK: - CardContent
 
@@ -25,7 +27,7 @@ private extension CardContent {
   func view(for card: PanelCard) -> some View {
     switch card {
     case .changelog:
-      ChangelogCard(changelog: viewModel.info.changelog, cards: viewModel.cards)
+      ChangelogCard(changelog: viewModel.info.changelog, close: viewModel.cards.close)
 
     case .focusGuide:
       FocusGuideCard(viewModel: viewModel.tips)
@@ -52,7 +54,7 @@ private extension CardContent {
 
     case .update:
       UpdateCard(
-        version: viewModel.info.version,
+        app: viewModel.info.updatedApp,
         update: viewModel.models.update,
         checkForUpdates: viewModel.checkForUpdates,
       )

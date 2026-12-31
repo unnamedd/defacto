@@ -13,9 +13,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "App/Resources/Localizable.xcstrings"
 
-# Headings that come from CHANGELOG.md, so the compiler does not know them.
-CHANGELOG_HEADINGS = {"New", "Improved", "Fixed"}
-
 # What a translation has to keep: the places for values, and the names in bold.
 MARKS = re.compile(r"%(?:\d+\$)?(?:@|lld)|\*\*")
 
@@ -61,7 +58,7 @@ def main():
     if not texts:
         raise SystemExit(f"No texts in {sys.argv[1]}. Build the app into that folder first.")
 
-    found = problems(json.loads(CATALOG.read_text()), texts | CHANGELOG_HEADINGS)
+    found = problems(json.loads(CATALOG.read_text()), texts)
     if found:
         raise SystemExit("\n".join(found))
     print("Every text is translated.")

@@ -7,6 +7,7 @@ import Core
 import Foundation
 @testable import MenuUI
 import Testing
+import UpdateFlow
 
 @MainActor
 struct AnnouncerTests {

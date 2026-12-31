@@ -50,6 +50,9 @@ Most of them come from [Design System](https://github.com/unnamedd/design-system
 - **`ActionButton`** is a button with a title. **`IconButton`** is one with only an icon. **`WebLink`** opens a page. All of them light up under the pointer.
 - **`Symbol`** is a name for an SF Symbol. Add new ones to `Symbol+Defacto.swift`, instead of writing a symbol's name in a view.
 - **`AccentSwitchStyle`**, **`AccentCheckboxStyle`** and **`AccentBarStyle`** replace the controls that macOS draws grey in a card.
+- **`ChangelogCard`** and **`UpdateCard`** show what's new and the steps of an update. Defacto only passes in its changelog, name and version.
+
+A new version of Design System goes into two places: `Features/Package.swift`, and the project's **Package Dependencies** in Xcode. If they differ, the project doesn't build.
 
 Colors follow the user's accent color. Only a permission that is on is green.
 

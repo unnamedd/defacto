@@ -119,7 +119,7 @@ Defacto is a small app, but macOS doesn't make all of it easy. If you like to re
 - **A filter in System Settings.** [`BrowserFocusFilter`](Features/Sources/Focus/Intents/BrowserFocusFilter.swift) uses App Intents, so you pick your browsers right where you set up a Focus.
 - **One dialog, one button.** [`ConfirmationDialog`](Features/Sources/Platform/Confirmation/ConfirmationDialog.swift) is all it takes to answer the macOS question. It looks into a single system process and nowhere else.
 - **A panel that opens by itself.** An app can't open the panel of its own menu bar icon, so [`HangingPanelPresenter`](Features/Sources/MenuUI/MenuBar/Window/HangingPanelPresenter.swift) shows the same SwiftUI view in a window that looks and behaves like it.
-- **A bubble that follows your hand.** [`Swipe`](Features/Sources/MenuUI/Notice/Models/Swipe.swift) measures the speed of your fingers, and [`SwipeExit`](Features/Sources/MenuUI/Notice/Models/SwipeExit.swift) lets the bubble leave at that speed.
+- **A bubble that follows your hand.** [`Swipe`](https://github.com/unnamedd/design-system/blob/main/Sources/DesignSystem/Swipe/Models/Swipe.swift) measures the speed of your fingers, and [`SwipeExit`](https://github.com/unnamedd/design-system/blob/main/Sources/DesignSystem/Swipe/Models/SwipeExit.swift) lets the bubble leave at that speed.
 
 The Xcode project in `App` only connects the pieces. The code lives in the Swift package in `Features`:
 
@@ -129,9 +129,8 @@ The Xcode project in `App` only connects the pieces. The code lives in the Swift
 | `Platform` | The macOS calls behind Core's protocols |
 | `MenuUI` | The panel, its cards and the menu bar icon, in SwiftUI |
 | `Focus` | The filter shown in System Settings |
-| `Updates` | Checks for new versions with [Sparkle](https://sparkle-project.org) |
 
-Buttons, cards and windows come from [Design System](https://github.com/unnamedd/design-system), which Defacto shares with other apps. Together with Sparkle, it's the only dependency.
+Buttons, cards, windows, the changelog and the update card come from [Design System](https://github.com/unnamedd/design-system), which Defacto shares with other apps. It's the only dependency, and it brings [Sparkle](https://sparkle-project.org), which checks for new versions.
 
 ### Build it yourself
 

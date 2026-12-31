@@ -1,13 +1,13 @@
 {
-  "originHash" : "a7625358587f89a1164a423994fa9c991787d1a4480591420435abc24ef9f507",
+  "originHash" : "b3ed81491e631c117c17dd8df8b558fa658cccd5559bd4f91f22af5284173a8d",
   "pins" : [
     {
       "identity" : "design-system",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/unnamedd/design-system",
       "state" : {
-        "revision" : "6b7ca866c6033fa80bce1acd9b8718bd671fefd2",
-        "version" : "0.1.0"
+        "revision" : "8ca99698f4c1a97767c5b6a3e6189f0a9b2271a6",
+        "version" : "0.2.0"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sparkle-project/Sparkle",
       "state" : {
-        "revision" : "7653e0fd5fedeac1951de8059ca891396f8b808c",
-        "version" : "2.11.1"
+        "revision" : "436ee087635f9632a2337e3f8ad0d91a6daeff65",
+        "version" : "2.11.2"
       }
     }
   ],

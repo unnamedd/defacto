@@ -4,6 +4,7 @@
 //
 
 import Core
+import UpdateFlow
 
 /// The objects the panel shows.
 @MainActor

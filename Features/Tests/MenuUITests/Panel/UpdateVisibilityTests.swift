@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Core
 @testable import MenuUI
 import Testing
+import UpdateFlow
 
 @MainActor
 struct UpdateVisibilityTests {

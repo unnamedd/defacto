@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Core
 import Foundation
+import ReleaseNotes
 
 /// The facts about the app shown in Settings.
 public struct AboutInfo: Sendable {

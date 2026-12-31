@@ -5,6 +5,7 @@
 
 import Core
 import Observation
+import UpdateFlow
 
 public extension BrowserPanel {
   /// Decides what the panel and the card below it show.

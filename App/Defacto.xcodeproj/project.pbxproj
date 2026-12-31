@@ -8,12 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		01F6A7B03C34D28AFE26D6ED /* Platform in Frameworks */ = {isa = PBXBuildFile; productRef = 14DBCB64D6EACD7DECEAB0BD /* Platform */; };
-		27D0381AE868E3F4782170B0 /* Updates in Frameworks */ = {isa = PBXBuildFile; productRef = 8FF3EF4F56077922482CB308 /* Updates */; };
+		27D0381AE868E3F4782170B0 /* SparkleUpdates in Frameworks */ = {isa = PBXBuildFile; productRef = 8FF3EF4F56077922482CB308 /* SparkleUpdates */; };
 		2FE019511F9003D65E901EE4 /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = D34B09DD69D2AB9E348F2127 /* Core */; };
 		A1C4E0D27B3F4A5E9D10C002 /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = A1C4E0D27B3F4A5E9D10C001 /* CHANGELOG.md */; };
 		A1C4E0D27B3F4A5E9D10C004 /* ACKNOWLEDGMENTS.md in Resources */ = {isa = PBXBuildFile; fileRef = A1C4E0D27B3F4A5E9D10C003 /* ACKNOWLEDGMENTS.md */; };
 		DE70EDBBC9DB64B4F5DC9C99 /* Focus in Frameworks */ = {isa = PBXBuildFile; productRef = D08BCB53A75738F1BA30383C /* Focus */; };
 		E2967852588AC6128D9679BE /* MenuUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2BA92F164913E22F1935D809 /* MenuUI */; };
+		B7D2C41E5A9F4C0E8D31F003 /* ReleaseNotes in Frameworks */ = {isa = PBXBuildFile; productRef = B7D2C41E5A9F4C0E8D31F002 /* ReleaseNotes */; };
+		B7D2C41E5A9F4C0E8D31F005 /* UpdateFlow in Frameworks */ = {isa = PBXBuildFile; productRef = B7D2C41E5A9F4C0E8D31F004 /* UpdateFlow */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,7 +52,9 @@
 				01F6A7B03C34D28AFE26D6ED /* Platform in Frameworks */,
 				E2967852588AC6128D9679BE /* MenuUI in Frameworks */,
 				DE70EDBBC9DB64B4F5DC9C99 /* Focus in Frameworks */,
-				27D0381AE868E3F4782170B0 /* Updates in Frameworks */,
+				B7D2C41E5A9F4C0E8D31F003 /* ReleaseNotes in Frameworks */,
+				B7D2C41E5A9F4C0E8D31F005 /* UpdateFlow in Frameworks */,
+				27D0381AE868E3F4782170B0 /* SparkleUpdates in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -111,7 +115,9 @@
 				14DBCB64D6EACD7DECEAB0BD /* Platform */,
 				2BA92F164913E22F1935D809 /* MenuUI */,
 				D08BCB53A75738F1BA30383C /* Focus */,
-				8FF3EF4F56077922482CB308 /* Updates */,
+				B7D2C41E5A9F4C0E8D31F002 /* ReleaseNotes */,
+				B7D2C41E5A9F4C0E8D31F004 /* UpdateFlow */,
+				8FF3EF4F56077922482CB308 /* SparkleUpdates */,
 			);
 			productName = Defacto;
 			productReference = 221C6686E35BF7DE0B089D65 /* Defacto Debug.app */;
@@ -148,6 +154,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				8AA4F0FAE5CDF3FD4B3D43F6 /* XCLocalSwiftPackageReference "../Features" */,
+				B7D2C41E5A9F4C0E8D31F001 /* XCRemoteSwiftPackageReference "design-system" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 847B599685004B2C868F1529 /* Products */;
@@ -306,6 +313,17 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		B7D2C41E5A9F4C0E8D31F001 /* XCRemoteSwiftPackageReference "design-system" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/unnamedd/design-system";
+			requirement = {
+				kind = exactVersion;
+				version = 0.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		14DBCB64D6EACD7DECEAB0BD /* Platform */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -315,9 +333,10 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = MenuUI;
 		};
-		8FF3EF4F56077922482CB308 /* Updates */ = {
+		8FF3EF4F56077922482CB308 /* SparkleUpdates */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = Updates;
+			package = B7D2C41E5A9F4C0E8D31F001 /* XCRemoteSwiftPackageReference "design-system" */;
+			productName = SparkleUpdates;
 		};
 		D08BCB53A75738F1BA30383C /* Focus */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -326,6 +345,16 @@
 		D34B09DD69D2AB9E348F2127 /* Core */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Core;
+		};
+		B7D2C41E5A9F4C0E8D31F002 /* ReleaseNotes */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B7D2C41E5A9F4C0E8D31F001 /* XCRemoteSwiftPackageReference "design-system" */;
+			productName = ReleaseNotes;
+		};
+		B7D2C41E5A9F4C0E8D31F004 /* UpdateFlow */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B7D2C41E5A9F4C0E8D31F001 /* XCRemoteSwiftPackageReference "design-system" */;
+			productName = UpdateFlow;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

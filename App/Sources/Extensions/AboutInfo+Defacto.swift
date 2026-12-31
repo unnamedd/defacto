@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Core
 import Foundation
 import MenuUI
+import ReleaseNotes
 
 extension AboutInfo {
   static let defacto = AboutInfo(

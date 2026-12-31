@@ -6,6 +6,7 @@
 import Core
 @testable import MenuUI
 import Testing
+import UpdateFlow
 
 @MainActor
 struct EscapeTests {
