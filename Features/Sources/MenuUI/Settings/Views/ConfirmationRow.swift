@@ -4,6 +4,7 @@
 //
 
 import Core
+import DesignSystem
 import SwiftUI
 
 /// Shows whether switching works without the macOS confirmation, and leads to the guide if it doesn't.

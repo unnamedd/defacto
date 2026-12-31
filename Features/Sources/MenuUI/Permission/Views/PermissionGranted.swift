@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
 import SwiftUI
 
 struct PermissionGranted: View {

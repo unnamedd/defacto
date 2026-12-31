@@ -4,6 +4,7 @@
 //
 
 import Core
+import DesignSystem
 import SwiftUI
 
 struct IconTile: View {

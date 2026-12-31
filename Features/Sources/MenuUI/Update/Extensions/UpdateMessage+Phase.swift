@@ -4,6 +4,7 @@
 //
 
 import Core
+import DesignSystem
 import Foundation
 
 extension UpdateMessage {

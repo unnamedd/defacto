@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT
 //
 
-import AppKit
 import Core
 @testable import MenuUI
 import Testing
@@ -86,30 +85,5 @@ struct UpdateVisibilityTests {
     panel.panelChanged(isVisible: false)
 
     #expect(panel.card == .update)
-  }
-
-  @Test
-  func `notices when a window opens and closes`() {
-    var changes: [Bool] = []
-    let window = NSWindow(contentRect: .zero, styleMask: .borderless, backing: .buffered, defer: false)
-    window.isReleasedWhenClosed = false
-    let coordinator = WindowVisibilityCoordinator { changes.append($0) }
-    let occlusionChanged = Notification(name: NSWindow.didChangeOcclusionStateNotification, object: window)
-    coordinator.observe(window)
-
-    window.orderFront(nil)
-    NotificationCenter.default.post(occlusionChanged)
-    NotificationCenter.default.post(occlusionChanged)
-    #expect(changes == [true])
-
-    window.orderOut(nil)
-    NotificationCenter.default.post(occlusionChanged)
-    #expect(changes == [true, false])
-
-    coordinator.observe(nil)
-    window.orderFront(nil)
-    NotificationCenter.default.post(occlusionChanged)
-    #expect(changes == [true, false])
-    window.close()
   }
 }

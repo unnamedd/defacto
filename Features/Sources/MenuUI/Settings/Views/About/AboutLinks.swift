@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
 import SwiftUI
 
 struct AboutLinks: View {
@@ -15,7 +16,7 @@ struct AboutLinks: View {
       WebLink(title: "License", destination: info.licenseURL)
     }
     .font(.callout)
-    .padding(.leading, -LinkButtonStyle.inset)
+    .padding(.leading, -AccentLinkStyle.inset)
     .padding(.vertical, -4)
   }
 }

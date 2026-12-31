@@ -44,11 +44,11 @@ Each module has a folder for each feature, such as `Browser` or `Settings`. Insi
 
 ## Shared views
 
-Look in `MenuUI/Card` and `MenuUI/Shared` before you write a new view:
+Most of them come from [Design System](https://github.com/unnamedd/design-system), a package that Defacto shares with other apps. Look there and in `MenuUI/Shared` before you write a new view. A change to one of these belongs in that package:
 
 - **`Card`** is every card below the panel, with its title, back arrow and close button. **`CardScrollView`** is for long content.
 - **`ActionButton`** is a button with a title. **`IconButton`** is one with only an icon. **`WebLink`** opens a page. All of them light up under the pointer.
-- **`Symbol`** lists every SF Symbol the app uses. Add new ones there, instead of writing a symbol's name in a view.
+- **`Symbol`** is a name for an SF Symbol. Add new ones to `Symbol+Defacto.swift`, instead of writing a symbol's name in a view.
 - **`AccentSwitchStyle`**, **`AccentCheckboxStyle`** and **`AccentBarStyle`** replace the controls that macOS draws grey in a card.
 
 Colors follow the user's accent color. Only a permission that is on is green.

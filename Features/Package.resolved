@@ -1,6 +1,15 @@
 {
-  "originHash" : "09e9b276dbfa86385cf846c312009d7218e609693901ac0d322b6daf5c9c88ba",
+  "originHash" : "a7625358587f89a1164a423994fa9c991787d1a4480591420435abc24ef9f507",
   "pins" : [
+    {
+      "identity" : "design-system",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/unnamedd/design-system",
+      "state" : {
+        "revision" : "6b7ca866c6033fa80bce1acd9b8718bd671fefd2",
+        "version" : "0.1.0"
+      }
+    },
     {
       "identity" : "sparkle",
       "kind" : "remoteSourceControl",

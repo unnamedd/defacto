@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
+import MenuBar
 import SwiftUI
 
 /// Shows the browsers, and scrolls only when there are many.

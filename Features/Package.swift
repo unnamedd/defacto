@@ -15,12 +15,21 @@ let package = Package(
     .library(name: "Updates", targets: ["Updates"]),
   ],
   dependencies: [
+    .package(url: "https://github.com/unnamedd/design-system", exact: "0.1.0"),
     .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.11.1"),
   ],
   targets: [
     .target(name: "Core"),
     .target(name: "Platform", dependencies: ["Core"]),
-    .target(name: "MenuUI", dependencies: ["Core"], resources: [.process("Resources")]),
+    .target(
+      name: "MenuUI",
+      dependencies: [
+        "Core",
+        .product(name: "DesignSystem", package: "design-system"),
+        .product(name: "MenuBar", package: "design-system"),
+      ],
+      resources: [.process("Resources")],
+    ),
     .target(name: "Focus", dependencies: ["Core"]),
     .target(name: "Updates", dependencies: ["Core", .product(name: "Sparkle", package: "Sparkle")]),
     .testTarget(name: "CoreTests", dependencies: ["Core"]),

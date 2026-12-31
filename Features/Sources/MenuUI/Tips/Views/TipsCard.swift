@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import MenuBar
 import SwiftUI
 
 struct TipsCard: View {

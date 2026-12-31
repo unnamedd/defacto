@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
 import SwiftUI
 
 /// Sits on the edge of a notice, like the button of a macOS notification.

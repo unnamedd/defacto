@@ -129,7 +129,9 @@ The Xcode project in `App` only connects the pieces. The code lives in the Swift
 | `Platform` | The macOS calls behind Core's protocols |
 | `MenuUI` | The panel, its cards and the menu bar icon, in SwiftUI |
 | `Focus` | The filter shown in System Settings |
-| `Updates` | Checks for new versions with [Sparkle](https://sparkle-project.org), the only dependency |
+| `Updates` | Checks for new versions with [Sparkle](https://sparkle-project.org) |
+
+Buttons, cards and windows come from [Design System](https://github.com/unnamedd/design-system), which Defacto shares with other apps. Together with Sparkle, it's the only dependency.
 
 ### Build it yourself
 

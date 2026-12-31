@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
 import SwiftUI
 
 struct PermissionGuide: View {
@@ -15,8 +16,8 @@ struct PermissionGuide: View {
 
     if #available(macOS 27.3, *) {
       Button(viewModel.scope.switchTitle, action: viewModel.switchScope)
-        .buttonStyle(LinkButtonStyle())
-        .padding(.leading, -LinkButtonStyle.inset)
+        .buttonStyle(AccentLinkStyle())
+        .padding(.leading, -AccentLinkStyle.inset)
         .padding(.vertical, -4)
     }
 

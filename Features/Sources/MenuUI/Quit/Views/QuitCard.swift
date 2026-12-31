@@ -4,6 +4,8 @@
 //
 
 import Core
+import DesignSystem
+import MenuBar
 import SwiftUI
 
 // MARK: - QuitCard

@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
+
 extension Tip {
   var symbol: Symbol {
     switch self {

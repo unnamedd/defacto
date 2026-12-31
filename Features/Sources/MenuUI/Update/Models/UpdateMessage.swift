@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
+
 /// The words and symbol for each update step.
 struct UpdateMessage {
   let symbol: Symbol

@@ -4,12 +4,13 @@
 //
 
 import AppKit
+import DesignSystem
 @testable import MenuUI
 import Testing
 
 struct SymbolTests {
-  @Test(arguments: Symbol.allCases)
+  @Test(arguments: Symbol.own)
   func `macOS has every symbol`(symbol: Symbol) {
-    #expect(NSImage(systemSymbolName: symbol.rawValue, accessibilityDescription: nil) != nil)
+    #expect(NSImage(systemSymbolName: symbol.name, accessibilityDescription: nil) != nil)
   }
 }

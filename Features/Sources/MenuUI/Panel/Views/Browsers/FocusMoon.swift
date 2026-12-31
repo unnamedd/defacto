@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
 import SwiftUI
 
 /// Marks the browser that the active Focus chose. It has the size of the checkmark, and a color like the Focus tip.

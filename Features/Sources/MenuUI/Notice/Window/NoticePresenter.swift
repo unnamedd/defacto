@@ -4,6 +4,8 @@
 //
 
 import AppKit
+import DesignSystem
+import MenuBar
 import SwiftUI
 
 // MARK: - NoticePresenter

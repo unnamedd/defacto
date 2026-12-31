@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
+import MenuBar
 import SwiftUI
 
 /// Only the steps of the Focus tip, to follow them next to System Settings.

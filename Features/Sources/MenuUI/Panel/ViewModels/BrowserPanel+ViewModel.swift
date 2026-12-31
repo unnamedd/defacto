@@ -84,7 +84,7 @@ public extension BrowserPanel {
     /// A click next to the card puts it away. An update that is not over still waits for the user.
     func panelClicked() {
       models.update.leave()
-      cards.closeUnlessGuiding()
+      cards.closeUnlessStaying()
     }
 
     /// Closes only the card on top. An update can wait behind it.

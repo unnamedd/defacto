@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import MenuBar
 import SwiftUI
 
 // MARK: - HangingPanelPresenter

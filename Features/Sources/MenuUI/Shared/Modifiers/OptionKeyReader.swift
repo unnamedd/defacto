@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import DesignSystem
 import SwiftUI
 
 /// Tells the views inside whether the user holds Option. The key can change while the window is closed, so it is read

@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import DesignSystem
 import SwiftUI
 
 // MARK: - FooterButton

@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import DesignSystem
 @testable import MenuUI
 import SwiftUI
 import Testing

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
 import SwiftUI
 
 /// A browser's name, with a crossed-out eye if the user hid the browser and it is there only as the default one.

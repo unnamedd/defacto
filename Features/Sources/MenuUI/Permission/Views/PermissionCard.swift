@@ -4,6 +4,7 @@
 //
 
 import Core
+import MenuBar
 import SwiftUI
 
 struct PermissionCard: View {

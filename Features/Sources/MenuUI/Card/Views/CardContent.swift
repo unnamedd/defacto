@@ -3,24 +3,26 @@
 // SPDX-License-Identifier: MIT
 //
 
+import MenuBar
 import SwiftUI
 
-/// Shows the right card, or nothing. One card dissolves into the next.
+// MARK: - CardContent
+
+/// Shows the right card, or nothing.
 struct CardContent: View {
   let card: PanelCard?
   let viewModel: BrowserPanel.ViewModel
 
-  @Environment(\.accessibilityReduceMotion) private var reducesMotion
-
   var body: some View {
-    ZStack(alignment: .top) {
-      currentCard
-        .transition(reducesMotion ? .opacity : .dissolve)
-    }
-    .animation(.smooth, value: card)
+    CardNavigation(card: card, path: viewModel.cards, content: view)
   }
+}
 
-  @ViewBuilder private var currentCard: some View {
+// MARK: - Private Views
+
+private extension CardContent {
+  @ViewBuilder
+  func view(for card: PanelCard) -> some View {
     switch card {
     case .changelog:
       ChangelogCard(changelog: viewModel.info.changelog, cards: viewModel.cards)
@@ -54,9 +56,6 @@ struct CardContent: View {
         update: viewModel.models.update,
         checkForUpdates: viewModel.checkForUpdates,
       )
-
-    case nil:
-      EmptyView()
     }
   }
 }

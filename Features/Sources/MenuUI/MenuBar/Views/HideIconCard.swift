@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
+import MenuBar
 import SwiftUI
 
 /// Tells how to get to the panel before it goes away, because the card disappears with it.

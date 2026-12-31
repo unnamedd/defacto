@@ -26,7 +26,9 @@ def texts_in_code(derived_data):
     for path in derived_data.rglob("*.stringsdata"):
         data = json.loads(path.read_text())
         source = Path(data.get("source", ""))
-        if source.is_relative_to(ROOT) and source.exists():
+        # Packages from GitHub are downloaded into the build folder, and bring their own translations.
+        is_own = source.is_relative_to(ROOT) and "SourcePackages" not in source.parts
+        if is_own and source.exists():
             texts |= {entry["key"] for entries in data["tables"].values() for entry in entries}
     return texts
 

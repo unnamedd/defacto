@@ -3,13 +3,12 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
+import MenuBar
 import SwiftUI
 
 /// The panel that opens from the menu bar. Everything else the app shows is in a card below it.
 public struct BrowserPanel: View {
-  static let width: CGFloat = 310
-  static let padding: CGFloat = 14
-
   @Environment(\.dismiss) private var dismiss
 
   private let viewModel: ViewModel
@@ -38,8 +37,8 @@ public struct BrowserPanel: View {
         #endif
       }
     }
-    .padding(Self.padding)
-    .frame(width: Self.width)
+    .padding(PanelMetrics.padding)
+    .frame(width: PanelMetrics.width)
     .contentShape(.rect)
     .background {
       PanelKey(title: "Quit", shortcut: .defaultAction, isActive: viewModel.card == .quit, action: viewModel.quit)
