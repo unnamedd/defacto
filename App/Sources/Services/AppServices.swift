@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import AppSettings
 import Core
 import Focus
 import MenuUI

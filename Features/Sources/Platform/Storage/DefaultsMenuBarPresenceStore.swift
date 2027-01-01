@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Core
+import AppSettings
 import Foundation
 
 public final class DefaultsMenuBarPresenceStore: MenuBarPresenceStore {

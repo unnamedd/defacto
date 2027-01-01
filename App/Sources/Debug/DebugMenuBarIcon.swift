@@ -5,7 +5,7 @@
 
 #if DEBUG
   import AppKit
-  import Core
+  import AppSettings
   import SwiftUI
 
   // MARK: - DebugMenuBarIcon

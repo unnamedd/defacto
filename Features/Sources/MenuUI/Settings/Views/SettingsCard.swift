@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import AppSettings
 import Core
 import DesignSystem
 import MenuBar

@@ -4,7 +4,7 @@
 //
 
 import AppKit
-import Platform
+import AppSettings
 
 /// Tells how the app was opened, and makes the panel show in every case.
 ///

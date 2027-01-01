@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
-import Core
+import AppSettings
 
 final class QuitConfirmationStoreMock: QuitConfirmationStore {
   var isQuitConfirmationNeeded = true

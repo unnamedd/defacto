@@ -6,17 +6,13 @@
 import DesignSystem
 import SwiftUI
 
+/// The pages about the app. `AboutSection` puts them in a row.
 struct AboutLinks: View {
   let info: AboutInfo
 
   var body: some View {
-    HStack(spacing: 4) {
-      WebLink(title: "Source Code", destination: info.repositoryURL)
-      WebLink(title: "Send Feedback", destination: info.feedbackURL)
-      WebLink(title: "License", destination: info.licenseURL)
-    }
-    .font(.callout)
-    .padding(.leading, -AccentLinkStyle.inset)
-    .padding(.vertical, -4)
+    WebLink(title: "Source Code", destination: info.repositoryURL)
+    WebLink(title: "Send Feedback", destination: info.feedbackURL)
+    WebLink(title: "License", destination: info.licenseURL)
   }
 }

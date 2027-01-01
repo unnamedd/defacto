@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import AppSettings
 import MenuBar
 import ReleaseNotes
 import SwiftUI
@@ -33,18 +34,17 @@ private extension CardContent {
       FocusGuideCard(viewModel: viewModel.tips)
 
     case .hideIcon:
-      HideIconCard(cards: viewModel.cards, hideIcon: viewModel.hideIcon)
+      HideIconCard(
+        message: "Defacto keeps running, so a Focus can still change your browser. When you need the panel, **open Defacto again**, for example with Spotlight.",
+        close: viewModel.cards.close,
+        hideIcon: viewModel.hideIcon,
+      )
 
     case .permission:
       PermissionCard(confirmation: viewModel.models.confirmation, cards: viewModel.cards)
 
     case .quit:
-      QuitCard(
-        cards: viewModel.cards,
-        confirmation: viewModel.models.quitConfirmation,
-        changesBackAfterFocus: viewModel.models.focusSwitcher.changesBack,
-        quitApp: viewModel.quit,
-      )
+      QuitCard(viewModel: viewModel)
 
     case .settings:
       SettingsCard(viewModel: viewModel)

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import AppSettings
 import Core
 @testable import MenuUI
 import Testing

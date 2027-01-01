@@ -18,11 +18,15 @@ let package = Package(
   ],
   targets: [
     .target(name: "Core"),
-    .target(name: "Platform", dependencies: ["Core"]),
+    .target(
+      name: "Platform",
+      dependencies: ["Core", .product(name: "AppSettings", package: "design-system")],
+    ),
     .target(
       name: "MenuUI",
       dependencies: [
         "Core",
+        .product(name: "AppSettings", package: "design-system"),
         .product(name: "DesignSystem", package: "design-system"),
         .product(name: "MenuBar", package: "design-system"),
         .product(name: "Notices", package: "design-system"),
