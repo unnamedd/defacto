@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: MIT
 //
 
+import MenuBar
+
 /// The small ways the app's name in the footer comes alive. Every one ends where it began.
-enum NameAnimation: CaseIterable {
+enum NameAnimation: LetterAnimation, CaseIterable {
   case breathe
   case flip
   case nudge

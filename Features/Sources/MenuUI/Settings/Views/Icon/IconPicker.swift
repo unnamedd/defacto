@@ -4,6 +4,7 @@
 //
 
 import Core
+import DesignSystem
 import SwiftUI
 
 struct IconPicker: View {
@@ -12,7 +13,7 @@ struct IconPicker: View {
   var body: some View {
     HStack(spacing: 6) {
       ForEach(IconStyle.allCases, id: \.self) { style in
-        IconTile(style: style, isSelected: style == appIcon.style) { appIcon.choose(style) }
+        PictureTile(title: style.title, picture: style.artwork, isSelected: style == appIcon.style) { appIcon.choose(style) }
       }
     }
     .accessibilityElement(children: .contain)

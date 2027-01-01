@@ -4,6 +4,7 @@
 //
 
 import Core
+import MenuBar
 import Observation
 import UpdateFlow
 
@@ -18,7 +19,7 @@ public extension BrowserPanel {
     let info: AboutInfo
     let models: PanelModels
     let cards = PanelCards()
-    let nameAnimator = NameAnimator()
+    let nameAnimator = NameAnimator(animations: NameAnimation.allCases, calmest: .breathe)
 
     // MARK: - Private Properties
 
@@ -147,7 +148,7 @@ public extension BrowserPanel {
 
     func defaultBrowserChanged() {
       if let name = defaultBrowser?.name {
-        nameAnimator.browserChanged(to: name)
+        nameAnimator.show(name)
       }
     }
 

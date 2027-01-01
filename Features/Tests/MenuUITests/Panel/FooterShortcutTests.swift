@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
+import MenuBar
 @testable import MenuUI
 import SwiftUI
 import Testing
@@ -20,8 +22,12 @@ struct FooterShortcutTests {
   }
 
   @Test
+  func `only the shortcut for Quit belongs to a menu command`() {
+    #expect(FooterItem.allCases.filter { $0.reactsToShortcut == false } == [.quit])
+  }
+
+  @Test
   func `the keys look like the ones in a menu`() {
     #expect(FooterItem.allCases.map(\.shortcut.symbols) == ["⌘,", "⌘?", "⌘U", "⌘Q"])
-    #expect(KeyboardShortcut("g", modifiers: [.command, .shift]).symbols == "⇧⌘G")
   }
 }

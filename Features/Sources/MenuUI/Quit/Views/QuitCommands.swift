@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import DesignSystem
 import SwiftUI
 
 /// Takes the place of the Quit command that macOS gives every app, because that one quits without asking.

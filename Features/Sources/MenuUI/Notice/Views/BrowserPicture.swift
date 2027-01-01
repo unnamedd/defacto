@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import DesignSystem
 import Notices
 import SwiftUI
 
@@ -12,7 +13,7 @@ struct BrowserPicture: View {
   let badge: Image
 
   var body: some View {
-    ApplicationIcon(image: icon, side: Notice.pictureSide)
+    ApplicationIcon(image: icon, side: Notice.pictureSide, placeholder: .globe)
       .modifier(NoticeBadge(image: badge))
   }
 }

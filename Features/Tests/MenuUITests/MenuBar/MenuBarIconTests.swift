@@ -5,6 +5,7 @@
 
 import AppKit
 import Core
+import MenuBar
 @testable import MenuUI
 import Testing
 

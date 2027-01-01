@@ -12,7 +12,8 @@ struct PermissionGuide: View {
   var body: some View {
     NumberedSteps(steps: viewModel.scope.steps)
 
-    PermissionNote(text: viewModel.scope.explanation)
+    // Says plainly what the permission allows.
+    NoteBox(text: viewModel.scope.explanation, symbol: .hand)
 
     if #available(macOS 27.3, *) {
       Button(viewModel.scope.switchTitle, action: viewModel.switchScope)

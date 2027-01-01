@@ -118,7 +118,7 @@ Defacto is a small app, but macOS doesn't make all of it easy. If you like to re
 
 - **A filter in System Settings.** [`BrowserFocusFilter`](Features/Sources/Focus/Intents/BrowserFocusFilter.swift) uses App Intents, so you pick your browsers right where you set up a Focus.
 - **One dialog, one button.** [`ConfirmationDialog`](Features/Sources/Platform/Confirmation/ConfirmationDialog.swift) is all it takes to answer the macOS question. It looks into a single system process and nowhere else.
-- **A panel that opens by itself.** An app can't open the panel of its own menu bar icon, so [`HangingPanelPresenter`](Features/Sources/MenuUI/MenuBar/Window/HangingPanelPresenter.swift) shows the same SwiftUI view in a window that looks and behaves like it.
+- **A panel that opens by itself.** An app can't open the panel of its own menu bar icon, so [`HangingPanelPresenter`](https://github.com/unnamedd/design-system/blob/main/Sources/MenuBar/Panel/Window/HangingPanelPresenter.swift) shows the same SwiftUI view in a window that looks and behaves like it.
 - **A bubble that follows your hand.** [`Swipe`](https://github.com/unnamedd/design-system/blob/main/Sources/DesignSystem/Swipe/Models/Swipe.swift) measures the speed of your fingers, and [`SwipeExit`](https://github.com/unnamedd/design-system/blob/main/Sources/DesignSystem/Swipe/Models/SwipeExit.swift) lets the bubble leave at that speed.
 
 The Xcode project in `App` only connects the pieces. The code lives in the Swift package in `Features`:

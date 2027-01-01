@@ -15,4 +15,9 @@ extension FooterItem {
     case .update: KeyboardShortcut("u")
     }
   }
+
+  /// The one for Quit is in `QuitCommands`, because macOS would quit without asking.
+  var reactsToShortcut: Bool {
+    self != .quit
+  }
 }

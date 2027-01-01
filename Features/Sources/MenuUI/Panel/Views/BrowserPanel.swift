@@ -25,28 +25,22 @@ public struct BrowserPanel: View {
   }
 
   public var body: some View {
-    VStack(spacing: 12) {
+    PanelLayout {
       BrowserCollection(items: viewModel.items)
-      Divider()
+    } footer: {
+      BrowserPanelFooter(viewModel: viewModel)
 
-      VStack(spacing: 0) {
-        PanelFooter(viewModel: viewModel)
-
-        #if DEBUG
-          NameAnimationBar(animator: viewModel.nameAnimator)
-        #endif
-      }
+      #if DEBUG
+        NameAnimationBar(animator: viewModel.nameAnimator)
+      #endif
     }
-    .padding(PanelMetrics.padding)
-    .frame(width: PanelMetrics.width)
-    .contentShape(.rect)
     .background {
       PanelKey(title: "Quit", shortcut: .defaultAction, isActive: viewModel.card == .quit, action: viewModel.quit)
       // Without a card to close, Escape closes the panel.
       PanelKey(title: "Close", shortcut: .cancelAction, isActive: viewModel.canCloseCard, action: viewModel.closeCard)
     }
     .onTapGesture(perform: viewModel.panelClicked)
-    .modifier(OptionKeyReader())
+    .readsOptionKey()
     .onWindowVisibilityChange(perform: viewModel.panelChanged)
     .onChange(of: viewModel.defaultBrowser, viewModel.defaultBrowserChanged)
     .onChange(of: viewModel.models.menuBarPresence.isWanted) { _, isWanted in

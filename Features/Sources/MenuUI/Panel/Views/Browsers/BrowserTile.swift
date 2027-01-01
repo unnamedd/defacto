@@ -17,7 +17,7 @@ struct BrowserTile: View {
   var body: some View {
     Button(action: click) {
       VStack(spacing: 6) {
-        ApplicationIcon(image: item.icon, side: 52)
+        ApplicationIcon(image: item.icon, side: 52, placeholder: .globe)
           .overlay(alignment: .bottomTrailing) {
             DefaultCheckmark(isShown: item.isDefault)
           }

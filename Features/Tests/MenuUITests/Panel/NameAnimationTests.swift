@@ -4,6 +4,7 @@
 //
 
 import CoreGraphics
+import MenuBar
 @testable import MenuUI
 import Testing
 

@@ -4,6 +4,7 @@
 //
 
 import Core
+import MenuBar
 import SwiftUI
 
 /// The menu bar item. A menu bar label only shows plain images and text, so the icon is drawn into an image first.

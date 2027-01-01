@@ -25,7 +25,7 @@ final class AppServices {
   // MARK: - Private Properties
 
   private let updateChecker: SparkleUpdateChecker
-  private let hangingPanel: HangingPanelPresenter
+  private let hangingPanel: HangingBrowserPanel
   private let announcer: Announcer
 
   // MARK: - Initializer
@@ -68,7 +68,7 @@ final class AppServices {
       ),
     )
 
-    let hangingPanel = HangingPanelPresenter(viewModel: panelViewModel)
+    let hangingPanel = HangingBrowserPanel(viewModel: panelViewModel)
     self.hangingPanel = hangingPanel
     announcer = Announcer(models: models, store: DefaultsAnnouncedUpdateStore(), openPanel: hangingPanel.open)
   }

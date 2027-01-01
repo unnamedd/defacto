@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import CoreGraphics
+import DesignSystem
+import MenuBar
+import SwiftUI
 
 // MARK: - Poses
 

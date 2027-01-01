@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: MIT
 //
 
+import MenuBar
+
 /// The icons at the bottom of the panel.
-enum FooterItem: CaseIterable {
+enum FooterItem: PanelFooterItem, CaseIterable {
   case settings
   case tips
   case update

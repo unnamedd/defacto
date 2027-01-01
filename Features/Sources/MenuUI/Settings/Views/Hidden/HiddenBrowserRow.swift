@@ -11,7 +11,7 @@ struct HiddenBrowserRow: View {
 
   var body: some View {
     HStack(spacing: 8) {
-      ApplicationIcon(image: item.icon, side: 20)
+      ApplicationIcon(image: item.icon, side: 20, placeholder: .globe)
 
       Text(item.name)
         .lineLimit(1)
