@@ -1,13 +1,13 @@
 {
-  "originHash" : "b3ed81491e631c117c17dd8df8b558fa658cccd5559bd4f91f22af5284173a8d",
+  "originHash" : "917d556a3a770d8d703b69eccfca14b7eec16fb0d60989477a7d6fae8587eaf5",
   "pins" : [
     {
       "identity" : "design-system",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/unnamedd/design-system",
       "state" : {
-        "revision" : "8ca99698f4c1a97767c5b6a3e6189f0a9b2271a6",
-        "version" : "0.2.0"
+        "revision" : "0374c697ab08e92837fa07acd34f5aa40f8baeb2",
+        "version" : "0.3.0"
       }
     },
     {

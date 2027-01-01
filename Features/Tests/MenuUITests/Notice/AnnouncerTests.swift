@@ -6,6 +6,7 @@
 import Core
 import Foundation
 @testable import MenuUI
+import Notices
 import Testing
 import UpdateFlow
 
@@ -47,7 +48,7 @@ struct AnnouncerTests {
     announcer.browserChanged(to: browser)
     #expect(shown.notices.map(\.title) == ["Safari"])
     #expect(shown.notices.first?.detail.contains("Defacto") == true)
-    #expect(shown.notices.first?.isChosenByFocus == false)
+    #expect(shown.notices.first?.mark == nil)
 
     presence.isPanelOpen = true
     announcer.browserChanged(to: browser)
