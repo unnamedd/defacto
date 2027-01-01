@@ -28,6 +28,10 @@ final class AppServices {
   private let hangingPanel: HangingBrowserPanel
   private let announcer: Announcer
 
+  #if DEBUG
+    private let debugIcon: DebugMenuBarIcon
+  #endif
+
   // MARK: - Initializer
 
   init() {
@@ -71,6 +75,10 @@ final class AppServices {
     let hangingPanel = HangingBrowserPanel(viewModel: panelViewModel)
     self.hangingPanel = hangingPanel
     announcer = Announcer(models: models, store: DefaultsAnnouncedUpdateStore(), openPanel: hangingPanel.open)
+
+    #if DEBUG
+      debugIcon = DebugMenuBarIcon(presence: models.menuBarPresence, action: hangingPanel.open)
+    #endif
   }
 
   // MARK: - Methods
@@ -99,6 +107,12 @@ final class AppServices {
     Task {
       await announcer.observeUpdates()
     }
+
+    #if DEBUG
+      Task {
+        await debugIcon.observe()
+      }
+    #endif
   }
 }
 

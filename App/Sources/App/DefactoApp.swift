@@ -10,7 +10,7 @@ import SwiftUI
 struct DefactoApp: App {
   #if DEBUG
     /// Tells Defacto Debug from the released app when both are in the menu bar.
-    private static let menuBarTint: Color? = .orange.opacity(0.7)
+    private static let menuBarTint: Color? = DebugMenuBarIcon.tint
   #else
     private static let menuBarTint: Color? = nil
   #endif

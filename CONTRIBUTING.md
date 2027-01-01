@@ -6,6 +6,8 @@ Thank you for helping! [README.md](README.md) explains how to build the app and 
 
 Debug builds are an app of their own: **Defacto Debug**, with a badge on each of its app icons and an orange icon in the menu bar. It has its own settings, permission and Focus filter, so it can run next to the Defacto you use every day. It never checks for updates.
 
+If you hide its icon, an orange ladybug takes its place, so that you don't forget it is running. Click it to open the panel. Two ladybugs, or a ladybug next to the orange icon, mean that two copies are running. Quit one, because macOS doesn't tell either of them about a Focus then.
+
 Both apps change the same default browser. If you test a Focus, set up the filter of only one of them.
 
 ## Pull request titles
