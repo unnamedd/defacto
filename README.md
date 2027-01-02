@@ -83,6 +83,12 @@ Defacto needs macOS 27 or later.
 1. Download the zip file from the [latest release](https://github.com/unnamedd/defacto/releases/latest) and open it.
 2. Move **Defacto** to your **Applications** folder and open it. It appears in the menu bar.
 
+Or install it with [Homebrew](https://brew.sh), then open it from your **Applications** folder:
+
+```sh
+brew install --cask unnamedd/apps/defacto
+```
+
 Defacto checks for new versions by itself and shows them below the panel.
 
 ## Your Mac stays yours
