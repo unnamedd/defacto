@@ -51,16 +51,19 @@ Most of them come from [Design System](https://github.com/unnamedd/design-system
 - **`Card`** is every card below the panel, with its title, back arrow and close button. **`CardScrollView`** is for long content.
 - **`ActionButton`** is a button with a title. **`IconButton`** is one with only an icon. **`WebLink`** opens a page. All of them light up under the pointer.
 - **`Symbol`** is a name for an SF Symbol. Add new ones to `Symbol+Defacto.swift`, instead of writing a symbol's name in a view.
+- **`SettingsGroup`** holds settings that belong together, with a **`SettingsRow`** or **`SettingsSwitch`** for each.
+- **`TipsCard`** lists the tips, and **`GuideCard`** shows steps to follow next to System Settings.
+- **`.secondaryText()`** and **`.accentText()`** keep text easy to read on glass. Use them instead of `.foregroundStyle` for a `Text` in a card.
 - **`AccentSwitchStyle`**, **`AccentCheckboxStyle`** and **`AccentBarStyle`** replace the controls that macOS draws grey in a card.
 - **`ChangelogCard`** and **`UpdateCard`** show what's new and the steps of an update. Defacto only passes in its changelog, name and version.
 
-A new version of Design System goes into two places: `Features/Package.swift`, and the project's **Package Dependencies** in Xcode. If they differ, the project doesn't build.
+A new version of Design System goes into two places: `Features/Package.swift`, and the project's **Package Dependencies** in Xcode. If they differ, the project doesn't build. Commit `Features/Package.resolved` with them.
 
 Colors follow the user's accent color. Only a permission that is on is green.
 
 ## Translations
 
-Every text is in `App/Resources/Localizable.xcstrings`, for the whole app. Open it in Xcode to improve a translation or to add a language. Names from System Settings, such as **Add Filter**, need the exact words macOS uses in that language.
+Defacto's own texts are all in `App/Resources/Localizable.xcstrings`. Shared ones, such as **Open at Login**, are in Design System. Open the catalog in Xcode to improve a translation or to add a language. Names from System Settings, such as **Add Filter**, need the exact words macOS uses in that language.
 
 When you add or change a text in the code, add it to the catalog too, with its translations. Xcode doesn't do that by itself, because the views are in a package. This tells you what is missing:
 

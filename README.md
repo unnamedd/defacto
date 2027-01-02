@@ -37,7 +37,7 @@ This is what Defacto was made for. Turn on Work, and your work browser takes ove
 
 </div>
 
-You set it up once. The steps are in the app too: click the light bulb.
+You set it up once. The steps are in the app too: click the light bulb, then **Set Up…** below the first tip.
 
 1. Open **System Settings > Focus** and choose a Focus, such as Work.
 2. Click **Add Filter** and choose **Set Default Browser**.
@@ -101,7 +101,7 @@ To press a button in a macOS dialog, an app needs **System & App Protection Over
 
 Whichever you choose, Defacto only looks for the default browser dialog and presses the button with your new browser's name. It never reads your messages, photos or passwords. You can check that in [`ConfirmationDialog.swift`](Features/Sources/Platform/Confirmation/ConfirmationDialog.swift), and you can remove the permission at any time. Switching keeps working without it.
 
-To set it up, click the gear, then **Set Up…**, and follow the steps.
+To set it up, click the gear, then **Set Up…** next to **Skip Confirmation**, and follow the steps.
 
 </details>
 
@@ -130,7 +130,7 @@ The Xcode project in `App` only connects the pieces. The code lives in the Swift
 | `MenuUI` | The panel, its cards and the menu bar icon, in SwiftUI |
 | `Focus` | The filter shown in System Settings |
 
-Buttons, cards, windows, the changelog and the update card come from [Design System](https://github.com/unnamedd/design-system), which Defacto shares with other apps. It's the only dependency, and it brings [Sparkle](https://sparkle-project.org), which checks for new versions.
+The glass, the cards, the bubble and many parts inside them, such as the settings and the tips, come from [Design System](https://github.com/unnamedd/design-system), which Defacto shares with other apps. It's the only dependency, and it brings [Sparkle](https://sparkle-project.org), which checks for new versions.
 
 ### Build it yourself
 
