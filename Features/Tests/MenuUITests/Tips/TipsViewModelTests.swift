@@ -16,14 +16,25 @@ struct TipsViewModelTests {
   private let system = SystemMock()
 
   @Test
-  func `the Focus tip comes first, and its steps stay open next to System Settings`() {
+  func `the Focus tip comes first, and only shows its steps`() {
     var isOpened = false
     viewModel { isOpened = true }.follow(.focus)
 
     #expect(Tip.allCases.first == .focus)
-    #expect(isOpened)
+    #expect(isOpened == false)
     #expect(cards.opened == .focusGuide)
     #expect(cards.previous == .tips)
+  }
+
+  @Test
+  func `the steps stay open next to System Settings`() {
+    var isOpened = false
+    let viewModel = viewModel { isOpened = true }
+    viewModel.follow(.focus)
+    viewModel.showFocusSettings()
+
+    #expect(isOpened)
+    #expect(cards.opened == .focusGuide)
     #expect(cards.staysOpen)
   }
 

@@ -33,17 +33,7 @@ private extension CardContent {
       ChangelogCard(changelog: viewModel.info.changelog, close: viewModel.cards.close)
 
     case .focusGuide:
-      GuideCard(
-        title: Tip.focus.title,
-        steps: Tip.focus.steps,
-        button: ActionButton(
-          title: "Open Focus Settings",
-          symbol: .openElsewhere,
-          tint: .accentColor,
-          action: viewModel.tips.showFocusSettings,
-        ),
-        close: viewModel.cards.close,
-      )
+      FocusGuideCard(close: viewModel.cards.close, openFocusSettings: viewModel.tips.showFocusSettings)
 
     case .hideIcon:
       HideIconCard(

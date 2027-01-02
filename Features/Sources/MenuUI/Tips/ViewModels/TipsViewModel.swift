@@ -40,7 +40,7 @@ struct TipsViewModel {
   func status(of tip: Tip) -> TipStatus {
     switch tip {
     case .confirmation: confirmation.isAllowed ? .done : .action("Set Up…", .sliders)
-    case .focus: .action("Open Focus Settings", .openElsewhere)
+    case .focus: .action("Set Up…", .sliders)
     case .icon: .action("Choose Icon", .brush)
     case .letter,
          .menu: .nothingToDo
@@ -55,7 +55,6 @@ struct TipsViewModel {
 
     case .focus:
       cards.push(.focusGuide)
-      showFocusSettings()
 
     case .icon:
       cards.push(.settings)

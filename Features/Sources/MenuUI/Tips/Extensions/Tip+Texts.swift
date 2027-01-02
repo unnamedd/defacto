@@ -33,22 +33,4 @@ extension Tip {
       "Right-click a browser to open it, show it in the Finder, or hide it. An Option-click hides it right away, and Settings brings it back."
     }
   }
-
-  var steps: [LocalizedStringKey] {
-    switch self {
-    case .focus:
-      [
-        "Open Focus Settings and pick a Focus, such as **Work**.",
-        "Click **Add Filter** and choose **Set Default Browser**.",
-        "Pick a browser for **During this Focus**, and one for **Outside this Focus** to return to.",
-      ]
-
-    case .confirmation,
-         .icon,
-         .letter,
-         .login,
-         .menu:
-      []
-    }
-  }
 }
