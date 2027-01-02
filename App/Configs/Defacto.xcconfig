@@ -12,7 +12,7 @@ GENERATE_INFOPLIST_FILE = YES
 INFOPLIST_FILE = Configs/Info.plist
 INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
 INFOPLIST_KEY_LSUIElement = YES
-INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026 Thiago Holanda. MIT License.
+INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026-2027 Thiago Holanda. MIT License.
 
 // The public half of the key that signs updates. Empty means the app does not check for updates.
 SPARKLE_PUBLIC_KEY = Yr/gy9iqDlMCdevcP2d6MIM/ON8z/Dyy0wb62Ll8RfE=
