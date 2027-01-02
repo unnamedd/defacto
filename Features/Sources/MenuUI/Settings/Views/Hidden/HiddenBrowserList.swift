@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 
+import AppSettings
 import DesignSystem
 import SwiftUI
 
@@ -12,19 +13,8 @@ struct HiddenBrowserList: View {
 
   var body: some View {
     if items.isEmpty == false {
-      Divider()
-        .transition(.dissolve)
-
-      VStack(alignment: .leading, spacing: 8) {
-        Text("Hidden Browsers")
-          .font(.callout)
-          .foregroundStyle(.secondary)
-          .accessibilityAddTraits(.isHeader)
-
-        ForEach(items) { item in
-          HiddenBrowserRow(item: item)
-            .transition(.dissolve)
-        }
+      SettingsGroup(title: "Hidden Browsers") {
+        ForEach(items, content: HiddenBrowserRow.init)
       }
       .transition(.dissolve)
     }

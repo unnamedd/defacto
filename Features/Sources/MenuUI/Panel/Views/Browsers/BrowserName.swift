@@ -24,7 +24,7 @@ struct BrowserName: View {
       }
 
       Text(name)
-        .font(.callout)
+        .font(.body)
         .lineLimit(1)
     }
     .animation(isMotionReduced ? nil : .resize, value: isHidden)

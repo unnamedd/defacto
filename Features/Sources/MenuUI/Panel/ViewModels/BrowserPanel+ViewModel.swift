@@ -3,10 +3,13 @@
 // SPDX-License-Identifier: MIT
 //
 
+import AppSettings
 import Core
 import MenuBar
 import Observation
 import UpdateFlow
+
+// MARK: - BrowserPanel.ViewModel
 
 public extension BrowserPanel {
   /// Decides what the panel and the card below it show.
@@ -152,33 +155,29 @@ public extension BrowserPanel {
       }
     }
 
-    /// Quits right away if the user chose not to be asked. While the question is open, it only closes it: the user may
-    /// just have changed that choice there.
     func requestQuit() {
-      if models.quitConfirmation.isNeeded || card == .quit {
-        toggle(.quit)
-      }
-      else {
-        quit()
-      }
+      respond(models.quitConfirmation.responseToClick(isAsking: card == .quit))
     }
 
-    /// Asks first, and takes a second press as the answer. Holding the keys down is not a second press.
     func quitShortcutPressed(isRepeat: Bool) {
-      if isRepeat {
-        return
-      }
-
-      if card == .quit {
-        quit()
-      }
-      else {
-        requestQuit()
-      }
+      respond(models.quitConfirmation.responseToShortcut(isAsking: card == .quit, isRepeat: isRepeat))
     }
 
     func quit() {
       actions.quit()
+    }
+  }
+}
+
+// MARK: - Private Methods
+
+private extension BrowserPanel.ViewModel {
+  func respond(_ response: QuitResponse) {
+    switch response {
+    case .ask,
+         .closeQuestion: toggle(.quit)
+    case .ignore: break
+    case .quit: quit()
     }
   }
 }
