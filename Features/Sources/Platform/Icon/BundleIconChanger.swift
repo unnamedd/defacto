@@ -4,56 +4,34 @@
 //
 
 import AppKit
+import AppSettings
 import Core
 
 // MARK: - BundleIconChanger
 
-/// Changes the app's icon in Finder. The original icon follows light and dark mode, so it is used as it is.
+/// Changes the app's icon in Finder to one of the pictures in its bundle.
 public struct BundleIconChanger: AppIconChanger {
 
   // MARK: - Private Properties
 
-  private static let customIconFile = "Icon\r"
-
   private let bundle: Bundle
-  private let workspace: NSWorkspace
-  private let iconChanged: @MainActor (URL) -> Void
-
-  // MARK: - Computed Properties
-
-  private var hasCustomIcon: Bool {
-    FileManager.default.fileExists(atPath: bundle.bundleURL.appending(path: Self.customIconFile).path)
-  }
+  private let icon: BundleIcon
 
   // MARK: - Initializer
 
-  public init(bundle: Bundle = .main, workspace: NSWorkspace = .shared) {
-    self.init(bundle: bundle, workspace: workspace, iconChanged: AppRegistration(workspace: workspace).renew)
-  }
-
-  init(bundle: Bundle, workspace: NSWorkspace = .shared, iconChanged: @escaping @MainActor (URL) -> Void) {
+  public init(bundle: Bundle = .main) {
     self.bundle = bundle
-    self.workspace = workspace
-    self.iconChanged = iconChanged
+    icon = BundleIcon(application: bundle.bundleURL)
   }
 
   // MARK: - Methods
 
   public func apply(_ style: IconStyle) {
-    let image = alternateImage(for: style)
-
-    if image != nil || hasCustomIcon {
-      workspace.setIcon(image, forFile: bundle.bundlePath)
-      iconChanged(bundle.bundleURL)
-    }
+    icon.apply(alternateImage(for: style))
   }
 
   public func restore(_ style: IconStyle) {
-    let needsCustomIcon = alternateImage(for: style) != nil
-
-    if needsCustomIcon != hasCustomIcon {
-      apply(style)
-    }
+    icon.restore(alternateImage(for: style))
   }
 }
 

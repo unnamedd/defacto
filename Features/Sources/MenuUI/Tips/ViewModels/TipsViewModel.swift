@@ -65,7 +65,7 @@ struct TipsViewModel {
       break
 
     case .login:
-      launchAtLogin.toggle()
+      launchAtLogin.change(to: true)
     }
   }
 
