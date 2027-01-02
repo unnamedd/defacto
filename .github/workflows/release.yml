@@ -114,3 +114,39 @@ jobs:
           shasum -a 256 "$archive" > "$archive.sha256"
           gh release create "$GITHUB_REF_NAME" "$archive" "$archive.sha256" appcast.xml --verify-tag \
             --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+
+  # A job of its own, so that it can run again without publishing the release a second time.
+  homebrew:
+    needs: release
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: unnamedd/homebrew-apps
+          ssh-key: ${{ secrets.HOMEBREW_APPS_DEPLOY_KEY }}
+
+      - name: Update the version for Homebrew
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --pattern "Defacto-$version.zip.sha256" --dir "$RUNNER_TEMP"
+          checksum="$(cut -d ' ' -f 1 "$RUNNER_TEMP/Defacto-$version.zip.sha256")"
+          [[ "$checksum" =~ ^[0-9a-f]{64}$ ]]
+          sed -i \
+            -e "s/^  version \".*\"/  version \"$version\"/" \
+            -e "s/^  sha256 \".*\"/  sha256 \"$checksum\"/" \
+            Casks/defacto.rb
+          if git diff --quiet; then
+            echo "Homebrew already has $version."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --all --message "defacto $version"
+          git push

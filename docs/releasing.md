@@ -7,6 +7,8 @@
 
 The tag starts `.github/workflows/release.yml`. It stops right away if `CHANGELOG.md` has no section for the version. Otherwise it tests, signs and notarizes the app, then publishes it with that section as its notes. The build number is the number of the workflow's run.
 
+After that, it writes the new version and its checksum to `Casks/defacto.rb` in [homebrew-apps](https://github.com/unnamedd/homebrew-apps), for people who install Defacto with Homebrew. If only that part fails, the release is out already: fix the cause and choose **Re-run failed jobs**.
+
 ## Test run
 
 To check signing and notarization without publishing anything, open **Actions > Release** on GitHub and click **Run workflow**, or run `gh workflow run release.yml`. It takes the version from `App/Configs/Project.xcconfig`, which needs its section in `CHANGELOG.md`.
@@ -26,6 +28,7 @@ The workflow reads these from **Settings > Secrets and variables > Actions**:
 | `APP_STORE_CONNECT_API_KEY_ID` | The ID of that key |
 | `APP_STORE_CONNECT_API_ISSUER_ID` | The issuer ID shown above the team keys |
 | `SPARKLE_PRIVATE_KEY` | The private half of `SPARKLE_PUBLIC_KEY` in `App/Configs/Defacto.xcconfig`, which signs the updates |
+| `HOMEBREW_APPS_DEPLOY_KEY` | The private half of a deploy key with write access to `homebrew-apps`, and to nothing else |
 
 The certificate expires on 26 January 2028. Apps that are already out keep working, but signing a new version needs a new certificate, and both of its secrets replaced.
 
