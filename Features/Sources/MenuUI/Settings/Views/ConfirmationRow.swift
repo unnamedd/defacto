@@ -14,7 +14,7 @@ struct ConfirmationRow: View {
   let setUp: () -> Void
 
   var body: some View {
-    SettingsRow(title: "Switch Without Confirming", icon: SettingsIcon(symbol: .tap, color: .indigo)) {
+    SettingsRow(title: "Skip Confirmation", icon: SettingsIcon(symbol: .tap, color: .indigo)) {
       if confirmation.isAllowed {
         ActionButton(title: "On", symbol: .check, tint: .green, action: confirmation.openSettings)
           .help("Open System Settings")

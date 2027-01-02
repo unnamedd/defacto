@@ -61,8 +61,8 @@ public extension BrowserPanel {
       }
     }
 
-    var tips: TipsCard.ViewModel {
-      TipsCard.ViewModel(
+    var tips: TipsViewModel {
+      TipsViewModel(
         cards: cards,
         confirmation: models.confirmation,
         launchAtLogin: models.launchAtLogin,

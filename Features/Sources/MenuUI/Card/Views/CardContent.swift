@@ -4,9 +4,11 @@
 //
 
 import AppSettings
+import DesignSystem
 import MenuBar
 import ReleaseNotes
 import SwiftUI
+import Tips
 import UpdateFlow
 
 // MARK: - CardContent
@@ -31,7 +33,17 @@ private extension CardContent {
       ChangelogCard(changelog: viewModel.info.changelog, close: viewModel.cards.close)
 
     case .focusGuide:
-      FocusGuideCard(viewModel: viewModel.tips)
+      GuideCard(
+        title: Tip.focus.title,
+        steps: Tip.focus.steps,
+        button: ActionButton(
+          title: "Open Focus Settings",
+          symbol: .openElsewhere,
+          tint: .accentColor,
+          action: viewModel.tips.showFocusSettings,
+        ),
+        close: viewModel.cards.close,
+      )
 
     case .hideIcon:
       HideIconCard(
@@ -50,7 +62,12 @@ private extension CardContent {
       SettingsCard(viewModel: viewModel)
 
     case .tips:
-      TipsCard(viewModel: viewModel.tips)
+      TipsCard(
+        tips: Tip.allCases,
+        status: viewModel.tips.status,
+        close: viewModel.cards.close,
+        follow: viewModel.tips.follow,
+      )
 
     case .update:
       UpdateCard(

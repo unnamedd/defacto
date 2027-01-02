@@ -31,6 +31,7 @@ let package = Package(
         .product(name: "MenuBar", package: "design-system"),
         .product(name: "Notices", package: "design-system"),
         .product(name: "ReleaseNotes", package: "design-system"),
+        .product(name: "Tips", package: "design-system"),
         .product(name: "UpdateFlow", package: "design-system"),
       ],
       resources: [.process("Resources")],

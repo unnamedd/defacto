@@ -15,7 +15,7 @@ struct PermissionCard: View {
   }
 
   var body: some View {
-    Card(title: "Switch Without Confirming", cards: viewModel.cards) {
+    Card(title: "Skip Confirmation", cards: viewModel.cards) {
       if viewModel.isAllowed {
         PermissionGranted()
       }

@@ -8,10 +8,10 @@ import Core
 @testable import MenuUI
 import Testing
 
-// MARK: - TipsCardViewModelTests
+// MARK: - TipsViewModelTests
 
 @MainActor
-struct TipsCardViewModelTests {
+struct TipsViewModelTests {
   private let cards = PanelCards()
   private let system = SystemMock()
 
@@ -48,10 +48,10 @@ struct TipsCardViewModelTests {
 
 // MARK: - Private Methods
 
-private extension TipsCardViewModelTests {
-  func viewModel(openFocusSettings: @escaping () -> Void = {}) -> TipsCard.ViewModel {
+private extension TipsViewModelTests {
+  func viewModel(openFocusSettings: @escaping () -> Void = {}) -> TipsViewModel {
     cards.open(.tips)
-    return TipsCard.ViewModel(
+    return TipsViewModel(
       cards: cards,
       confirmation: AutomaticConfirmation(permission: system),
       launchAtLogin: LaunchAtLogin(loginItem: system),
