@@ -1,6 +1,6 @@
 #include? "../../User.xcconfig"
 
-MARKETING_VERSION = 0.2.1
+MARKETING_VERSION = 0.3.0
 CURRENT_PROJECT_VERSION = 19
 
 SDKROOT = macosx

@@ -4,6 +4,23 @@ What changed in each version of Defacto, newest first. You can read it in the ap
 
 `python3 scripts/changelog write` adds a section from the merged pull requests, to edit as you like. A release on GitHub takes its section as its notes.
 
+## v0.3.0
+
+### New
+
+- Find your way around the settings faster. They are in groups now, each with a small symbol in front.
+- Move between cards more naturally. They slide, and you can swipe back with two fingers.
+
+### Improved
+
+- Text in the cards is sharper and easier to read, in light and dark mode, whatever is behind the glass.
+- The tips are shorter. The steps for a Focus are in a card of their own, one click away.
+- **Switch Without Confirming** is now called **Skip Confirmation**.
+
+### Fixed
+
+- Defacto stays in the list when you add a filter to a Focus, also after you choose another icon. Before, it could be missing.
+
 ## v0.2.1
 
 ### Fixed
