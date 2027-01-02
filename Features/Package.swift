@@ -14,7 +14,7 @@ let package = Package(
     .library(name: "Focus", targets: ["Focus"]),
   ],
   dependencies: [
-    .package(path: "../../design-system"),
+    .package(url: "https://github.com/unnamedd/design-system", exact: "0.4.0"),
   ],
   targets: [
     .target(name: "Core"),
