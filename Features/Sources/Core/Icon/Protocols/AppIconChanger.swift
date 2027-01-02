@@ -7,4 +7,7 @@
 @MainActor
 public protocol AppIconChanger {
   func apply(_ style: IconStyle)
+
+  /// Changes the icon only if the system doesn’t show it already.
+  func restore(_ style: IconStyle)
 }

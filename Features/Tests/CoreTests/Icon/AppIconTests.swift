@@ -16,6 +16,7 @@ struct AppIconTests {
     #expect(mock.style == .crown)
 
     AppIcon(store: mock, changer: mock).restore()
-    #expect(mock.applied == [.crown, .crown])
+    #expect(mock.applied == [.crown])
+    #expect(mock.restored == [.crown])
   }
 }

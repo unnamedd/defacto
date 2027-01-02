@@ -37,6 +37,6 @@ public final class AppIcon {
 
   /// Installing an update restores the original icon, so this puts the chosen one back.
   public func restore() {
-    changer.apply(style)
+    changer.restore(style)
   }
 }

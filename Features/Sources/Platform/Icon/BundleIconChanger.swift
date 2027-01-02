@@ -17,6 +17,7 @@ public struct BundleIconChanger: AppIconChanger {
 
   private let bundle: Bundle
   private let workspace: NSWorkspace
+  private let iconChanged: @MainActor (URL) -> Void
 
   // MARK: - Computed Properties
 
@@ -27,8 +28,13 @@ public struct BundleIconChanger: AppIconChanger {
   // MARK: - Initializer
 
   public init(bundle: Bundle = .main, workspace: NSWorkspace = .shared) {
+    self.init(bundle: bundle, workspace: workspace, iconChanged: AppRegistration(workspace: workspace).renew)
+  }
+
+  init(bundle: Bundle, workspace: NSWorkspace = .shared, iconChanged: @escaping @MainActor (URL) -> Void) {
     self.bundle = bundle
     self.workspace = workspace
+    self.iconChanged = iconChanged
   }
 
   // MARK: - Methods
@@ -38,6 +44,15 @@ public struct BundleIconChanger: AppIconChanger {
 
     if image != nil || hasCustomIcon {
       workspace.setIcon(image, forFile: bundle.bundlePath)
+      iconChanged(bundle.bundleURL)
+    }
+  }
+
+  public func restore(_ style: IconStyle) {
+    let needsCustomIcon = alternateImage(for: style) != nil
+
+    if needsCustomIcon != hasCustomIcon {
+      apply(style)
     }
   }
 }

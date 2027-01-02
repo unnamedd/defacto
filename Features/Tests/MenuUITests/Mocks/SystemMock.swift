@@ -46,6 +46,8 @@ final class SystemMock: BrowserCatalog, DefaultBrowserReader, DefaultBrowserWrit
 
   func apply(_: IconStyle) {}
 
+  func restore(_: IconStyle) {}
+
   func enable() {
     isEnabled = true
   }
